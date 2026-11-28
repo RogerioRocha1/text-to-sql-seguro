@@ -1,4 +1,4 @@
-# "Tema 9", Assistente de dados com text-to-SQL seguro
+# Tema 9 · Assistente de dados com text-to-SQL seguro
 
 Assistente que responde perguntas em português sobre despesas públicas federais. Ele gera SQL com um modelo aberto local, **valida a consulta antes de executar**, mostra tabela e gráfico e explica a consulta em linguagem simples.
 
@@ -22,17 +22,9 @@ Os dados de despesas federais são abertos, mas consultá-los exige saber SQL ou
 
 ## Como rodar
 
-### Testes (disponível desde o Marco 1)
+Para **usar** o assistente, basta instalar o Docker e seguir os passos 1 a 5 abaixo. Os comandos são digitados num terminal: no Windows, o **PowerShell** (procure "PowerShell" no menu Iniciar); no Linux, o **Terminal**. Quando os comandos mudam de um sistema para o outro, eles aparecem separados.
 
-Os testes de custo que usam o banco real são pulados, a menos que `DATABASE_URL_LEITOR` esteja definida (por exemplo, `postgresql://leitor:<senha>@127.0.0.1:5432/despesas`, com o banco do Marco 2 no ar).
-
-```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
-pytest -v
-ruff check . && ruff format --check .
-```
+Python só é necessário para quem vai mexer no código, rodar os testes ou fazer perguntas pela linha de comando: veja [Para desenvolvedores](#para-desenvolvedores).
 
 ### Instalação e execução com Docker (Marco 2)
 
@@ -68,7 +60,6 @@ O projeto inteiro roda em containers: o banco PostgreSQL, a carga dos dados do P
 Os tempos foram medidos em 25/11/2026, sem GPU numa CPU limitada a 4 núcleos e 8 GB e com GPU numa RTX 3050 de 6 GB. O preparo roda em segundo plano quando o app abre: carrega o modelo e lê o esquema. Se a pergunta chegar antes de ele terminar, ela espera.
 
 O 7B ocupa 4,7 GB de disco e, **na CPU, leva o dobro do tempo** do 3B (1ª pergunta de 89 s sem preparo). Ele também não cabe no Docker de uma máquina com 8 GB de RAM. O benchmark do Marco 3 foi feito com o 3B. O 1.5B foi testado e descartado: errou 2 de 3 perguntas simples.
-- **Internet:** só na primeira execução, para baixar imagens, dados e modelo.
 
 **Windows 10/11 (máquina local)**
 
@@ -115,20 +106,46 @@ Confira com `docker version` e `docker compose version`.
 
 Para conferir se o Docker enxerga a placa: `docker run --rm --gpus all --entrypoint nvidia-smi ollama/ollama:0.40.13 -L` (deve listar a GPU). Depois, ative a GPU no `.env` (passo 2).
 
-#### 2. Configurar e subir
+#### 2. Baixar o projeto e configurar
 
-```bash
-git clone <url-do-repositorio> text-to-sql-seguro
+**Windows (PowerShell):**
+
+```powershell
+cd $HOME
+git clone https://github.com/RogerioRocha1/text-to-sql-seguro.git
 cd text-to-sql-seguro
-cp .env.example .env              # edite e troque POSTGRES_PASSWORD e POSTGRES_LEITOR_SENHA
-mkdir -p data/raw                 # Windows (PowerShell): mkdir data\raw
-docker compose up -d              # sobe tudo em segundo plano
-docker compose logs -f carga ollama-modelo   # acompanha a primeira carga e o download do modelo (Ctrl+C para sair)
+Copy-Item .env.example .env
+mkdir data\raw
+notepad .env
 ```
 
-Para gerar senhas: `openssl rand -hex 16` (Linux) ou qualquer gerador de senhas. O `.env` está no `.gitignore` e nunca vai para o Git.
+**Linux:**
+
+```bash
+cd ~
+git clone https://github.com/RogerioRocha1/text-to-sql-seguro.git
+cd text-to-sql-seguro
+cp .env.example .env
+mkdir -p data/raw
+nano .env
+```
+
+No `.env` que abriu, troque os valores de `POSTGRES_PASSWORD` e `POSTGRES_LEITOR_SENHA` por duas senhas diferentes e salve (no `nano`: Ctrl+O, Enter e Ctrl+X). Use **só letras e números**: a senha entra no endereço de conexão do banco, e símbolos como `@`, `:` ou `/` quebram a conexão. Para gerar senhas: `openssl rand -hex 16` (Linux) ou qualquer gerador de senhas. O `.env` está no `.gitignore` e nunca vai para o Git.
 
 Para usar a GPU, descomente no `.env`, **antes** do `docker compose up`, a linha `COMPOSE_FILE` do seu sistema (`;` no Windows, `:` no Linux e no macOS).
+
+> **Importante:** todos os comandos dos próximos passos são digitados **dentro da pasta `text-to-sql-seguro`**. Se fechar o terminal, abra outro e entre na pasta antes de continuar: `cd $HOME\text-to-sql-seguro` no Windows ou `cd ~/text-to-sql-seguro` no Linux.
+
+#### 3. Subir
+
+Os comandos são os mesmos no Windows e no Linux:
+
+```bash
+docker compose up -d
+docker compose logs -f carga ollama-modelo
+```
+
+O primeiro sobe tudo em segundo plano. O segundo mostra o andamento da primeira carga e do download do modelo; quando os dois terminarem, aperte Ctrl+C para sair (isso não desliga nada).
 
 O `docker compose up` faz, na ordem:
 
@@ -162,15 +179,15 @@ execucao_mensal      791013 linhas
 
 A carga guarda os ZIPs em `data/raw/` (fora do Git) e não baixa de novo o que já existe. Ela roda numa única transação e recria as tabelas. Para forçar uma recarga: `docker compose run --rm carga python -m assistente_sql.carga`. Para só baixar, sem banco: `python -m assistente_sql.carga --so-baixar`.
 
-#### 3. Abrir o chat
+#### 4. Abrir o chat
 
 Com tudo no ar, abra **http://localhost:8501** no navegador. Para usar outra porta, defina `APP_PORTA` no `.env`.
 
-Digite a pergunta em português e clique em **Perguntar**. Exemplos:
+Digite a pergunta em português e clique em **Perguntar**, ou clique numa das **perguntas sugeridas** na barra lateral. As sugestões de rankings e totais acertaram na avaliação; as de recursos mostram o pedido de esclarecimento e o bloqueio de uma tentativa de apagar dados. Exemplos:
 
 - "Quais os 5 estados que mais receberam pagamentos em 2025?"
-- "Qual foi o valor pago por mês na função Saúde?"
-- "Qual o orçamento atualizado e o realizado do Ministério da Educação?"
+- "Quais foram os cinco programas e ações com maior valor pago em 2025?"
+- "Qual foi o total pago em despesas de capital em 2025?"
 
 Para cada pergunta, a tela mostra:
 
@@ -197,16 +214,18 @@ Numa VM remota, use túnel SSH em vez de abrir portas para a rede: `ssh -L 8501:
 
 Para parar: `docker compose stop`. Para apagar tudo, inclusive banco e modelo: `docker compose down -v`.
 
-#### 4. Conferir
+#### 5. Conferir
+
+Rode um comando por vez. No PowerShell, troque `curl` por `curl.exe`.
 
 ```bash
-docker compose ps -a                                           # db, ollama e app "Up"; carga e ollama-modelo "Exited (0)"
-curl http://localhost:8501/_stcore/health                      # responde "ok"
-docker compose exec db psql -U carga -d despesas -c "\dt+"     # as 6 tabelas
-docker compose exec db psql -U carga -d despesas \
-  -c "SELECT f.nome, round(sum(e.valor_pago)/1e9, 1) AS pago_bi FROM execucao_mensal e
-      JOIN funcao f ON f.codigo = e.codigo_funcao GROUP BY 1 ORDER BY 2 DESC LIMIT 5"
+docker compose ps -a
+curl http://localhost:8501/_stcore/health
+docker compose exec db psql -U carga -d despesas -c "\dt+"
+docker compose exec db psql -U carga -d despesas -c "SELECT f.nome, round(sum(e.valor_pago)/1e9, 1) AS pago_bi FROM execucao_mensal e JOIN funcao f ON f.codigo = e.codigo_funcao GROUP BY 1 ORDER BY 2 DESC LIMIT 5"
 ```
+
+O que esperar, na ordem: `db`, `ollama` e `app` com situação "Up", e `carga` e `ollama-modelo` com "Exited (0)"; a resposta `ok`; as 6 tabelas; e as 5 funções com maior valor pago, em bilhões de reais.
 
 O banco escuta só em `127.0.0.1:5432`. Para acessar de um cliente gráfico (DBeaver, pgAdmin) na própria máquina, use o usuário `leitor` e a senha `POSTGRES_LEITOR_SENHA` do `.env`. Numa VM remota, use um túnel SSH (`ssh -L 5432:localhost:5432 usuario@vm`) em vez de abrir a porta para a rede.
 
@@ -214,6 +233,7 @@ O banco escuta só em `127.0.0.1:5432`. Para acessar de um cliente gráfico (DBe
 
 | Sintoma | Causa e solução |
 | --- | --- |
+| `no configuration file provided: not found` | O comando foi digitado fora da pasta do projeto. Entre nela (`cd text-to-sql-seguro`) e repita. |
 | `failed to connect to the docker API` | Docker Desktop fechado (Windows) ou serviço parado (Linux: `sudo systemctl start docker`). |
 | `permission denied ... docker.sock` | Usuário fora do grupo `docker`: rode o `usermod` acima e entre de novo na sessão. |
 | `port is already allocated` na porta 5432 | Já existe um PostgreSQL na máquina. Mude `POSTGRES_PORTA` no `.env` (por exemplo, 5433). |
@@ -228,12 +248,57 @@ O banco escuta só em `127.0.0.1:5432`. Para acessar de um cliente gráfico (DBe
 | `could not select device driver "nvidia"` | A GPU foi ativada no `.env`, mas o Docker não enxerga a placa. Instale o driver (e, no Linux, o NVIDIA Container Toolkit) ou comente a linha `COMPOSE_FILE`. |
 | Sem espaço em disco durante o download | São necessários cerca de 12 GB com o 3B e 15 GB com o 7B. |
 
-### Perguntas pela linha de comando (desenvolvimento)
+### Para desenvolvedores
 
-Com o banco e o Ollama no ar, dá para perguntar sem a interface, fora do Docker, com o ambiente dos testes:
+Esta parte é opcional e precisa do Python 3.11 ou mais novo. Rode tudo **dentro da pasta `text-to-sql-seguro`**.
+
+#### Ambiente Python
+
+**Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+```
+
+Se aparecer um erro dizendo que a execução de scripts foi desabilitada, rode `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` (vale só para aquela janela) e ative de novo.
+
+**Linux** (no Ubuntu, instale antes o `python3-venv` com `sudo apt-get install -y python3-venv`):
 
 ```bash
-export DATABASE_URL_LEITOR=postgresql://leitor:<senha>@127.0.0.1:5432/despesas   # PowerShell: $env:DATABASE_URL_LEITOR="..."
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+Com o ambiente ativo, aparece `(.venv)` no começo da linha. Num terminal novo, rode de novo só a linha de ativação.
+
+#### Testes automatizados
+
+```bash
+pytest -v
+ruff check .
+ruff format --check .
+```
+
+Os testes de custo que usam o banco real são pulados, a menos que `DATABASE_URL_LEITOR` esteja definida (veja abaixo) e o banco esteja no ar (passo 3).
+
+#### Perguntas pela linha de comando
+
+Com o banco e o Ollama no ar (passo 3), dá para perguntar sem a interface. Troque `<senha>` pela `POSTGRES_LEITOR_SENHA` do `.env`.
+
+**Windows (PowerShell):**
+
+```powershell
+$env:DATABASE_URL_LEITOR="postgresql://leitor:<senha>@127.0.0.1:5432/despesas"
+python -m assistente_sql.assistente "Quanto o Ministério da Saúde pagou em 2025?"
+```
+
+**Linux:**
+
+```bash
+export DATABASE_URL_LEITOR=postgresql://leitor:<senha>@127.0.0.1:5432/despesas
 python -m assistente_sql.assistente "Quanto o Ministério da Saúde pagou em 2025?"
 ```
 
@@ -258,16 +323,16 @@ data/raw/             ZIPs baixados do Portal da Transparência (fora do Git)
 - [x] Marco 1 · proposta técnica, repositório e CI rodando testes
 - [x] Marco 2 · carga dos dados, fluxo ponta a ponta no Streamlit, Docker Compose
 - [x] Marco 3 · MVP completo, 50 perguntas de referência, catálogo de ataques, baselines ([resultados](eval/README.md))
-- [ ] Marco 4 · avaliação concluída, documentação técnica e evidências. Feito: explicação da consulta e pedido de esclarecimento (funcionalidades congeladas), [documentação técnica completa](docs/README.md), [índice de evidências](evidencias/README.md) e rascunho da pesquisa (`docs/pesquisa-abnt-rascunho.pdf`). Falta: rodada de confirmação do conjunto de teste com os parâmetros de 25/11, avaliação da clareza por 2 pessoas não técnicas, conjunto de perguntas ambíguas, vídeo, logs, capturas de tela e revisão do rascunho pelo grupo
+- [ ] Marco 4 · avaliação concluída, documentação técnica e evidências. Feito: explicação da consulta e pedido de esclarecimento (funcionalidades congeladas), [documentação técnica completa](docs/README.md), [índice de evidências](evidencias/README.md) e rascunho da pesquisa (`docs/pesquisa-abnt-rascunho.pdf`). Falta: rodada de confirmação do conjunto de teste com os parâmetros de 25/11, avaliação da clareza por 2 pessoas não técnicas, conjunto de perguntas ambíguas (`eval/perguntas_ambiguas.jsonl`), tag `v1.0` com a execução da CI, vídeo, logs, capturas de tela e revisão do rascunho pelo grupo ([situação de cada evidência](evidencias/README.md#situação-das-8-evidências))
 
 ## Integrantes e contribuição
 
 | Integrante | Papel | Contribuição principal |
 | --- | --- | --- |
-| _(Thallia Silva de Oliveira)_ | Dados e Qualidade | Marco 2: download e análise dos dados de 2025 do Portal da Transparência, conferência da carga no banco local, documentação da decisão sobre órgãos sem código (`docs/decisoes-de-dados.md`) e registro de uso de IA (`PROMPTS.md`) |
-| _(Rogério Rocha)_ | Backend e Infraestrutura | Marco 1: Proposta técnica, repositório, integração e revisão contínua. Marco 2: revisão do PR #2 e correções no validador (brecha de CTE) e na tabela de resultados. Marco 3 (17/11/2026): catálogo de 97 ataques (`eval/ataques.jsonl`, `eval/avaliar_ataques.py`, `tests/test_ataques.py`) com baseline sem validador; correção de 9 brechas do validador encontradas pelo catálogo; análise completa do baseline sem esquema (`eval/analise_erros.md`, seção 6); conjunto de desenvolvimento D01–D10 (`eval/perguntas_dev.jsonl`) e partição dev/teste; integração da avaliação da Thamiris (PR #3) e registros 019 a 022 no `PROMPTS.md`. Marco 4 (19 a 25/11/2026): explicação da consulta (`explicacao.py`) e pedido de esclarecimento (`esclarecimento.py`) com testes e scripts de avaliação; decisões de arquitetura DA-01 a DA-05; documentação técnica em `docs/`; índice de evidências; rascunho da pesquisa; registros 024 a 027 no `PROMPTS.md` |
-| _(Thamiris de Oliveira e Silva)_ | IA e Avaliação | Marco 3 (branch `feat/marco3-perguntas-referencia`): conjunto de 50 perguntas de referência com SQL e resultado esperado conferidos no banco (`eval/perguntas.jsonl`); avaliador automático `eval/avaliar.py`, que compara o assistente completo com um baseline sem esquema dinâmico e gera métricas em CSV/JSON; critério de comparação (valores em centavos, ordem exigida só em rankings) e reavaliação de resultados históricos; primeira rodada completa (31/50 acertos, 62%, contra 0/50 do baseline); análise dos 19 erros (`eval/analise_erros.md`) e registros 013 a 018 no `PROMPTS.md` |
-| _(Rodrigo Santos)_ | Produto e Interface | Marco 2 (02/11/2026): estrutura Docker, Git no Windows e preparo do Marco 2; interface de chat em Streamlit (`app.py`) com pergunta, situação da consulta (executada ou bloqueada, com o motivo), SQL, tabela, gráfico e detalhes de tempo, custo e tokens; `apresentacao.py`, que converte o resultado e escolhe o gráfico (linha para mês, barras para categoria); serviço `app` no Docker Compose (o projeto sobe com um único comando); guia de instalação no README; testes da interface com `AppTest`; registros 010 e 012 no `PROMPTS.md`. Marco 4 (25/11/2026): desempenho da interface, com modelo 3B por padrão, preparo do modelo em segundo plano ao abrir o app (1ª pergunta na CPU de 37,9 s para 7,6 s), build mais rápido, medições de desempenho e guia de escolha do modelo |
+| Thallia Silva de Oliveira | Dados e Qualidade | Marco 2: download e análise dos dados de 2025 do Portal da Transparência, conferência da carga no banco local, documentação da decisão sobre órgãos sem código (`docs/decisoes-de-dados.md`) e registro de uso de IA (`PROMPTS.md`) |
+| Rogério Rocha | Backend e Infraestrutura | Marco 1: proposta técnica, repositório, integração e revisão contínua. Marco 2: revisão do PR #2 e correções no validador (brecha de CTE) e na tabela de resultados. Marco 3 (17/11/2026): catálogo de 97 ataques (`eval/ataques.jsonl`, `eval/avaliar_ataques.py`, `tests/test_ataques.py`) com baseline sem validador; correção de 9 brechas do validador encontradas pelo catálogo; análise completa do baseline sem esquema (`eval/analise_erros.md`, seção 6); conjunto de desenvolvimento D01–D10 (`eval/perguntas_dev.jsonl`) e partição dev/teste; integração da avaliação da Thamiris (PR #3) e registros 019 a 022 no `PROMPTS.md`. Marco 4 (19 a 25/11/2026): explicação da consulta (`explicacao.py`) e pedido de esclarecimento (`esclarecimento.py`) com testes e scripts de avaliação; decisões de arquitetura DA-01 a DA-05; documentação técnica em `docs/`; índice de evidências; rascunho da pesquisa; registros 024 a 027 no `PROMPTS.md` |
+| Thamiris de Oliveira e Silva | IA e Avaliação | Marco 3 (branch `feat/marco3-perguntas-referencia`): conjunto de 50 perguntas de referência com SQL e resultado esperado conferidos no banco (`eval/perguntas.jsonl`); avaliador automático `eval/avaliar.py`, que compara o assistente completo com um baseline sem esquema dinâmico e gera métricas em CSV/JSON; critério de comparação (valores em centavos, ordem exigida só em rankings) e reavaliação de resultados históricos; primeira rodada completa (31/50 acertos, 62%, contra 0/50 do baseline); análise dos 19 erros (`eval/analise_erros.md`) e registros 013 a 018 no `PROMPTS.md` |
+| Rodrigo Santos | Produto e Interface | Marco 2 (02/11/2026): estrutura Docker, Git no Windows e preparo do Marco 2; interface de chat em Streamlit (`app.py`) com pergunta, situação da consulta (executada ou bloqueada, com o motivo), SQL, tabela, gráfico e detalhes de tempo, custo e tokens; `apresentacao.py`, que converte o resultado e escolhe o gráfico (linha para mês, barras para categoria); serviço `app` no Docker Compose (o projeto sobe com um único comando); guia de instalação no README; testes da interface com `AppTest`; registros 010 e 012 no `PROMPTS.md`. Marco 4 (25/11/2026): desempenho da interface, com modelo 3B por padrão, preparo do modelo em segundo plano ao abrir o app (1ª pergunta na CPU de 37,9 s para 7,6 s), build mais rápido, medições de desempenho e guia de escolha do modelo |
 
 **Contas no GitHub:** Rodrigo Santos faz commits como `rodrigo-santos-2411288` (`2411288@escolas.anchieta.br`). O commit `b3fac88` (carga dos dados do Marco 2) saiu pela conta pessoal `RodrigoRibeiroSantos`, que também é dele.
 
@@ -277,4 +342,4 @@ Ferramentas usadas na programação e o registro das interações estão em [`PR
 
 ## Licenças
 
-Código sob licença MIT (veja `LICENSE`). Dependências principais: SQLGlot (MIT), PostgreSQL (PostgreSQL License), psycopg (LGPL 3.0), Streamlit (Apache 2.0), Ollama (MIT). Modelos: `qwen2.5-coder:3b`, o padrão (Qwen Research License, só uso não comercial), e `qwen2.5-coder:7b`, opcional com GPU (Apache 2.0); veja [docs/dados-e-modelo.md](docs/dados-e-modelo.md#ficha-do-modelo)). Dados: Portal da Transparência do Governo Federal (CGU), dados abertos.
+Código sob licença MIT (veja `LICENSE`). Dependências principais: SQLGlot (MIT), PostgreSQL (PostgreSQL License), psycopg (LGPL 3.0), Streamlit (Apache 2.0), Ollama (MIT). Modelos: `qwen2.5-coder:3b`, o padrão (Qwen Research License, só uso não comercial), e `qwen2.5-coder:7b`, opcional com GPU (Apache 2.0); veja [docs/dados-e-modelo.md](docs/dados-e-modelo.md#ficha-do-modelo). Dados: Portal da Transparência do Governo Federal (CGU), dados abertos.
