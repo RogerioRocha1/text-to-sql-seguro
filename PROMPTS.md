@@ -406,6 +406,30 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
 
 ---
 
+## 028 · Perguntas ambíguas e de controle para avaliar o esclarecimento
+
+- **Data:** 26/11/2026
+- **Integrante:** Thallia Silva de Oliveira
+- **Ferramenta:** Claude (chat)
+- **Prompt (resumo):** pedi ajuda para montar o `eval/perguntas_ambiguas.jsonl` do Marco 4. Pedi o formato do arquivo e, em um momento, pedi que a IA gerasse as 15 perguntas.
+- **Resposta (resumo):** a IA explicou o formato (uma linha JSON por pergunta, com `id`, `pergunta`, `ambigua` e `motivo`) e como pensar numa pergunta ambígua. Deu exemplos de outro assunto (alunos de uma escola) para eu não copiar. Recusou-se a gerar as perguntas, porque ela conhece o funcionamento do sistema e isso deixaria a medida a favor dele. Também corrigiu o formato do meu arquivo (aspas quebradas, linhas cortadas, ids misturados) e apontou perguntas minhas que não serviam como controle, por falarem de tabelas e colunas ou por serem conceituais.
+- **Decisão:** aceito, pendente de revisão de outro integrante no PR.
+- **Motivo e revisão:** as 20 perguntas ambíguas (A01 a A20) e os motivos foram escritos por mim. As 5 claras de controle (C01 a C05) partiram de perguntas minhas, mas o texto final de C01, C03 e C04 foi sugerido pela IA, e C02 e C05 foram reformuladas com ajuda dela. Escrevi sem ter lido o `esclarecimento.py`. A medição com `python eval/avaliar_esclarecimento.py` ainda precisa ser rodada e registrada.
+
+---
+
+## 029 · Ficha de avaliação de clareza e execução do sistema na minha máquina
+
+- **Data:** 26/11/2026
+- **Integrante:** Thallia Silva de Oliveira
+- **Ferramenta:** Claude (chat)
+- **Prompt (resumo):** pedi ajuda para fazer a avaliação de clareza das 20 explicações e, depois, para rodar o sistema no meu computador.
+- **Resposta (resumo):** a IA leu as 20 explicações no `marco4.patch` e montou uma ficha em PDF (só pergunta e explicação, sem o SQL), com as opções Sim / Em parte / Não, e um arquivo de texto para montar o formulário. Guiou a subida com Docker: troca da porta do Ollama (a 11434 estava ocupada), modelo 3B no `.env` e acesso por `http://localhost:8501`.
+- **Decisão:** aceito.
+- **Motivo e revisão:** a ficha usa as mesmas opções que o `avaliar_explicacoes.py` aceita (`sim`, `parcial`, `nao`). Falta achar 2 pessoas sem formação em TI e digitar as respostas no CSV. No meu computador o sistema respondeu, mas a 1ª pergunta levou cerca de 198 s e a 2ª cerca de 55 s, bem mais que a mediana de 14,0 s registrada, porque o Docker tem pouca memória. Uma resposta (estado com maior valor pago) devolveu `uf = None`, um erro silencioso que pode virar caso de falha.
+
+---
+
 ## Modelo para novos registros
 
 ```markdown
