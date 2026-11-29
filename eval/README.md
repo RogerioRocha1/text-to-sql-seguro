@@ -338,11 +338,13 @@ docker compose exec app python /app/eval/avaliar_esclarecimento.py
 | Medida (19/11/2026) | Resultado |
 | --- | ---: |
 | Perguntas claras com esclarecimento desnecessário (50 de teste e 10 de desenvolvimento) | 0/60 (0%) |
-| Perguntas ambíguas em que o sistema pede esclarecimento | Pendente: falta o conjunto |
+| Perguntas ambíguas em que o sistema pede esclarecimento | 9 de 20 (45%), abaixo da meta de 60% (medido em 29/11/2026) |
 
 Como as regras não disparam em nenhuma das 50 perguntas de teste, a acurácia de 07/11 não muda com o esclarecimento. As novas rodadas de `avaliar.py` contam os esclarecimentos no campo `esclarecimentos` do resumo.
 
-**Falta escrever `perguntas_ambiguas.jsonl`.** A meta da proposta é de pelo menos 60% das perguntas ambíguas com pedido de esclarecimento. Para a medida não ficar a favor do sistema, o arquivo deve ser escrito por quem **não leu** as regras de `esclarecimento.py`, com perguntas ambíguas (`"ambigua": true`) e algumas claras de controle (`"ambigua": false`). Um registro por linha: `{"id": "A01", "pergunta": "...", "ambigua": true, "motivo": "não diz se é valor pago ou empenhado"}`. Arquivo: `resultados/esclarecimento_20261125T221816Z.json`.
+Na rodada de 29/11, o arquivo `eval/perguntas_ambiguas.jsonl` traz também 5 perguntas claras de controle, por isso o total de claras é 65 (60 do teste e do desenvolvimento, mais 5): 0 pediram esclarecimento.
+
+**Conjunto de perguntas ambíguas.** O arquivo `eval/perguntas_ambiguas.jsonl` tem 20 perguntas ambíguas (`"ambigua": true`) e 5 claras de controle (`"ambigua": false`), escritas por quem não leu as regras de `esclarecimento.py`. Um registro por linha, com `id`, `pergunta`, `ambigua` e, nas ambíguas, `motivo`. Arquivo: `resultados/esclarecimento_20261129T200934Z.json`.
 
 ## Artefatos
 

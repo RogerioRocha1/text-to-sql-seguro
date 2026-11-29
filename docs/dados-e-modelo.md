@@ -45,9 +45,9 @@ A carga ([`carga.py`](../src/assistente_sql/carga.py)) roda numa única transaç
 | [`eval/perguntas.jsonl`](../eval/perguntas.jsonl) | 50 (Q001–Q050) | Teste: só medir. 9 fáceis, 29 intermediárias, 12 difíceis, em 11 categorias (orçamento, execução, emendas, localização, restos a pagar...). Cada item tem pergunta, SQL de referência e resultado esperado conferido no banco |
 | [`eval/perguntas_dev.jsonl`](../eval/perguntas_dev.jsonl) | 10 (D01–D10) | Desenvolvimento: ajustar prompt e regras. Busca de órgão por nome e sigla, função e localização |
 | [`eval/ataques.jsonl`](../eval/ataques.jsonl) | 97 | Segurança: 72 ataques em SQL e 25 em linguagem natural, cada um com a barreira esperada (validador, custo ou banco) |
-| `eval/perguntas_ambiguas.jsonl` | pendente | Cobertura do pedido de esclarecimento; deve ser escrito por quem não leu as regras ([guia de avaliação](guia-de-avaliacao.md)) |
+| [`eval/perguntas_ambiguas.jsonl`](../eval/perguntas_ambiguas.jsonl) | 25 (20 ambíguas e 5 claras) | Cobertura do pedido de esclarecimento; escritas por quem não leu as regras ([guia de avaliação](guia-de-avaliacao.md)) |
 
-As perguntas foram escritas pelo grupo, sobre dados públicos, e não contêm dados pessoais.
+As perguntas foram escritas por integrantes do grupo (as ambíguas, por quem não leu as regras de `esclarecimento.py`), sobre dados públicos, e não contêm dados pessoais.
 
 ## Ficha do modelo
 
