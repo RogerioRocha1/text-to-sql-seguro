@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | Vídeo de 3 a 5 min subindo do zero e percorrendo o fluxo | Sim | **Pendente** (gravar na versão da tag `v1.0`) | `evidencias/video/` ou link no fim desta página · [roteiro](#1-vídeo) |
 | 2 | Execução verde da CI na tag `v1.0`, com link e captura | Sim | **Pendente** (a tag ainda não existe; a CI está verde na `main`, execução #34 de `ceec71c`) | `evidencias/ci/` · [como fazer](#2-integração-contínua) |
-| 3 | Resultados da avaliação com o comando que os regera | Sim | **Pronta**, falta a avaliação por pessoas e o conjunto de perguntas ambíguas | [tabela abaixo](#3-resultados-da-avaliação) |
+| 3 | Resultados da avaliação com o comando que os regera | Sim | **Pronta**, falta a avaliação por pessoas | [tabela abaixo](#3-resultados-da-avaliação) |
 | 4 | Logs com data e hora de uma execução completa | Sim | **Pendente** (gravar junto com o vídeo) | `evidencias/logs/` · [como fazer](#4-logs) |
 | 5 | Pelo menos 5 capturas de tela, com uma falha tratada | Não | **Pendente** | `evidencias/capturas/` · [lista](#5-capturas-de-tela) |
 | 6 | Pelo menos 3 casos de falha com a causa | Sim | **Pronta**: 3 casos em [casos-de-falha.md](casos-de-falha.md) e 19 em [`eval/analise_erros.md`](../eval/analise_erros.md) | |
@@ -33,7 +33,7 @@ Cada afirmação numérica do rascunho do trabalho de pesquisa (`docs/pesquisa-a
 | A10 | 43/43 consultas executadas com explicação, 40 completas (93%) | [`explicacoes_automaticas_20261125T221815Z.json`](../eval/resultados/explicacoes_automaticas_20261125T221815Z.json) | `python eval/avaliar_explicacoes.py gerar` |
 | A11 | Nenhuma das 60 perguntas claras recebeu pedido de esclarecimento | [`esclarecimento_20261125T221816Z.json`](../eval/resultados/esclarecimento_20261125T221816Z.json) | `python eval/avaliar_esclarecimento.py` |
 | A12 | Clareza da explicação avaliada por 2 pessoas não técnicas | **Pendente**: fichas preenchidas em `eval/resultados/` | `python eval/avaliar_explicacoes.py resumir <fichas>` |
-| A13 | Cobertura do pedido de esclarecimento em perguntas ambíguas | **Pendente**: `eval/perguntas_ambiguas.jsonl` | `python eval/avaliar_esclarecimento.py` |
+| A13 | Cobertura do pedido de esclarecimento em perguntas ambíguas | 9 de 20 ambíguas (45%, abaixo da meta de 60%) e 0 de 65 claras com esclarecimento desnecessário: [`esclarecimento_20261129T200934Z.json`](../eval/resultados/esclarecimento_20261129T200934Z.json): `eval/perguntas_ambiguas.jsonl` | `python eval/avaliar_esclarecimento.py` |
 | A14 | 4/10 acertos no conjunto de desenvolvimento | [`dev_resumo_20261117T190413Z.json`](../eval/resultados/dev_resumo_20261117T190413Z.json) | `python eval/avaliar.py --conjunto dev --modo ambos` |
 | A15 | Limite de custo de 1.000.000 calibrado com consultas reais | Tabela em [`eval/README.md`](../eval/README.md#calibração-do-limite-de-custo-do-validador); testes com banco em `tests/test_validador.py` | `DATABASE_URL_LEITOR=... pytest tests/test_validador.py` |
 | A16 | 256 testes automatizados, 70% de cobertura, CI verde | Execução da CI na tag `v1.0` (evidência 2) | `pytest --cov=assistente_sql` |
