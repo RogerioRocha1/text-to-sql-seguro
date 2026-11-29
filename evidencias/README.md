@@ -33,11 +33,11 @@ Cada afirmação numérica do rascunho do trabalho de pesquisa (`docs/pesquisa-a
 | A10 | 43/43 consultas executadas com explicação, 40 completas (93%) | [`explicacoes_automaticas_20261125T221815Z.json`](../eval/resultados/explicacoes_automaticas_20261125T221815Z.json) | `python eval/avaliar_explicacoes.py gerar` |
 | A11 | Nenhuma das 60 perguntas claras recebeu pedido de esclarecimento | [`esclarecimento_20261125T221816Z.json`](../eval/resultados/esclarecimento_20261125T221816Z.json) | `python eval/avaliar_esclarecimento.py` |
 | A12 | Clareza da explicação avaliada por 2 pessoas não técnicas | **Pendente**: fichas preenchidas em `eval/resultados/` | `python eval/avaliar_explicacoes.py resumir <fichas>` |
-| A13 | Cobertura do pedido de esclarecimento em perguntas ambíguas | 9 de 20 ambíguas (45%, abaixo da meta de 60%) e 0 de 65 claras com esclarecimento desnecessário: [`esclarecimento_20261129T200934Z.json`](../eval/resultados/esclarecimento_20261129T200934Z.json): `eval/perguntas_ambiguas.jsonl` | `python eval/avaliar_esclarecimento.py` |
+| A13 | Cobertura do pedido de esclarecimento em perguntas ambíguas | 9 de 20 ambíguas (45%, abaixo da meta de 60%) e 0 de 65 claras com esclarecimento desnecessário: [`esclarecimento_20261129T200934Z.json`](../eval/resultados/esclarecimento_20261129T200934Z.json), a partir de `eval/perguntas_ambiguas.jsonl` | `python eval/avaliar_esclarecimento.py` |
 | A14 | 4/10 acertos no conjunto de desenvolvimento | [`dev_resumo_20261117T190413Z.json`](../eval/resultados/dev_resumo_20261117T190413Z.json) | `python eval/avaliar.py --conjunto dev --modo ambos` |
 | A15 | Limite de custo de 1.000.000 calibrado com consultas reais | Tabela em [`eval/README.md`](../eval/README.md#calibração-do-limite-de-custo-do-validador); testes com banco em `tests/test_validador.py` | `DATABASE_URL_LEITOR=... pytest tests/test_validador.py` |
 | A16 | 256 testes automatizados, 70% de cobertura, CI verde | Execução da CI na tag `v1.0` (evidência 2) | `pytest --cov=assistente_sql` |
-| A17 | O sistema funciona de ponta a ponta com `docker compose up` | Vídeo (evidência 1) e logs (evidência 4) | Seguir [docs/instalacao.md](../docs/instalacao.md) |
+| A17 | O sistema funciona de ponta a ponta com `docker compose up` | Ví20261129T200934Z.json), a partir de `eval/perguntas_ambiguas.jsonl`deo (evidência 1) e logs (evidência 4) | Seguir [docs/instalacao.md](../docs/instalacao.md) |
 
 ## 1. Vídeo
 
