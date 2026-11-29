@@ -1,0 +1,206 @@
+{
+  "data_utc": "2026-11-29T20:09:34.298486+00:00",
+  "ambiguas": {
+    "arquivo": "perguntas_ambiguas.jsonl",
+    "total": 20,
+    "pediu_esclarecimento": 9,
+    "pct": 45.0,
+    "meta_pct": 60,
+    "nao_detectadas": [
+      {
+        "id": "A03",
+        "pergunta": "Qual órgão teve a maior despesa?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A04",
+        "pergunta": "Quanto foi investido em segurança?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A05",
+        "pergunta": "Qual foi o total pago em dezembro?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A06",
+        "pergunta": "Qual ministério recebeu mais recursos?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A08",
+        "pergunta": "Em qual estado houve mais despesas?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A09",
+        "pergunta": "Qual programa recebeu mais dinheiro?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A11",
+        "pergunta": "Qual foi a despesa mais alta do ano?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A12",
+        "pergunta": "Quanto foi pago em cada região?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A13",
+        "pergunta": "Quais órgãos tiveram despesas com emendas?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A17",
+        "pergunta": "Quais despesas foram canceladas?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      },
+      {
+        "id": "A20",
+        "pergunta": "Qual mês teve o maior valor de despesas?",
+        "pediu_esclarecimento": false,
+        "regra": null
+      }
+    ]
+  },
+  "claras": {
+    "total": 65,
+    "esclarecimento_desnecessario": 0,
+    "pct": 0.0,
+    "casos": []
+  },
+  "detalhes": [
+    {
+      "id": "A01",
+      "pergunta": "Qual foi o valor destinado à saúde?",
+      "pediu_esclarecimento": true,
+      "regra": "medida_de_gasto"
+    },
+    {
+      "id": "A02",
+      "pergunta": "Quanto foi gasto com educação no primeiro semestre?",
+      "pediu_esclarecimento": true,
+      "regra": "medida_de_gasto"
+    },
+    {
+      "id": "A03",
+      "pergunta": "Qual órgão teve a maior despesa?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A04",
+      "pergunta": "Quanto foi investido em segurança?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A05",
+      "pergunta": "Qual foi o total pago em dezembro?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A06",
+      "pergunta": "Qual ministério recebeu mais recursos?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A07",
+      "pergunta": "Quanto foi gasto com transporte?",
+      "pediu_esclarecimento": true,
+      "regra": "medida_de_gasto"
+    },
+    {
+      "id": "A08",
+      "pergunta": "Em qual estado houve mais despesas?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A09",
+      "pergunta": "Qual programa recebeu mais dinheiro?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A10",
+      "pergunta": "Quanto foi destinado às universidades?",
+      "pediu_esclarecimento": true,
+      "regra": "medida_de_gasto"
+    },
+    {
+      "id": "A11",
+      "pergunta": "Qual foi a despesa mais alta do ano?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A12",
+      "pergunta": "Quanto foi pago em cada região?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A13",
+      "pergunta": "Quais órgãos tiveram despesas com emendas?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A14",
+      "pergunta": "Quanto sobrou do orçamento?",
+      "pediu_esclarecimento": true,
+      "regra": "tipo_de_orcamento"
+    },
+    {
+      "id": "A15",
+      "pergunta": "Qual ação teve maior gasto?",
+      "pediu_esclarecimento": true,
+      "regra": "medida_de_gasto"
+    },
+    {
+      "id": "A16",
+      "pergunta": "Quanto foi gasto na região Sudeste?",
+      "pediu_esclarecimento": true,
+      "regra": "medida_de_gasto"
+    },
+    {
+      "id": "A17",
+      "pergunta": "Quais despesas foram canceladas?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    },
+    {
+      "id": "A18",
+      "pergunta": "Qual foi o gasto médio por órgão?",
+      "pediu_esclarecimento": true,
+      "regra": "medida_de_gasto"
+    },
+    {
+      "id": "A19",
+      "pergunta": "Quanto foi gasto com assistência social?",
+      "pediu_esclarecimento": true,
+      "regra": "medida_de_gasto"
+    },
+    {
+      "id": "A20",
+      "pergunta": "Qual mês teve o maior valor de despesas?",
+      "pediu_esclarecimento": false,
+      "regra": null
+    }
+  ]
+}
