@@ -26,6 +26,8 @@ Para **usar** o assistente, basta instalar o Docker e seguir os passos 1 a 5 aba
 
 Python só é necessário para quem vai mexer no código, rodar os testes ou fazer perguntas pela linha de comando: veja [Para desenvolvedores](#para-desenvolvedores).
 
+> **Jeito mais rápido:** depois de instalar o Docker (passo 1) e baixar o projeto com `git clone https://github.com/RogerioRocha1/text-to-sql-seguro.git`, abra a pasta `text-to-sql-seguro` e dê dois cliques em **`iniciar.bat`** (no Linux: `bash iniciar.sh`). Ele abre o Docker Desktop se precisar, cria o `.env` com senhas novas na primeira vez, sobe tudo e abre o chat no navegador. Para desligar, dê dois cliques em **`parar.bat`** (no Linux: `docker compose stop`). Os passos 2 a 5 abaixo mostram o que o atalho faz, um por um.
+
 ### Instalação e execução com Docker (Marco 2)
 
 O projeto inteiro roda em containers: o banco PostgreSQL, a carga dos dados do Portal da Transparência, o modelo de IA (Ollama) e a interface de chat (Streamlit). Um único `docker compose up` sobe tudo.
@@ -316,6 +318,8 @@ evidencias/           vídeo, logs, prints e índice das evidências
 docs/                 documentação técnica (índice em docs/README.md) e trabalho de pesquisa em PDF
 docker/postgres/      script de inicialização do banco (usuário somente leitura)
 data/raw/             ZIPs baixados do Portal da Transparência (fora do Git)
+iniciar.bat           atalho do Windows: liga o assistente e abre o chat (parar.bat desliga)
+iniciar.sh            o mesmo atalho para Linux
 ```
 
 ## Andamento
