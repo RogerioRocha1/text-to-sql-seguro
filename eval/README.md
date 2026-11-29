@@ -344,7 +344,7 @@ Como as regras não disparam em nenhuma das 50 perguntas de teste, a acurácia d
 
 Na rodada de 29/11, o arquivo `eval/perguntas_ambiguas.jsonl` traz também 5 perguntas claras de controle, por isso o total de claras é 65 (60 do teste e do desenvolvimento, mais 5): 0 pediram esclarecimento.
 
-**Conjunto de perguntas ambíguas.** O arquivo `eval/perguntas_ambiguas.jsonl` tem 20 perguntas ambíguas (`"ambigua": true`) e 5 claras de controle (`"ambigua": false`), As ambíguas foram escritas por quem não leu as regras de `esclarecimento.py`. Um registro por linha, com `id`, `pergunta`, `ambigua` e, nas ambíguas, `motivo`. As claras partiram de perguntas da mesma pessoa, com o texto final de C01, C03 e C04 sugerido por IA (PROMPTS.md, 028 e 029). Arquivo: `resultados/esclarecimento_20261129T200934Z.json`.
+**Conjunto de perguntas ambíguas.** O arquivo `eval/perguntas_ambiguas.jsonl` tem 20 perguntas ambíguas (`"ambigua": true`) e 5 claras de controle (`"ambigua": false`). As ambíguas foram escritas por quem não leu as regras de `esclarecimento.py`. Um registro por linha, com `id`, `pergunta`, `ambigua` e, nas ambíguas, `motivo`. As claras partiram de perguntas da mesma pessoa, com o texto final de C01, C03 e C04 sugerido por IA (PROMPTS.md, 028 e 029). Arquivo: `resultados/esclarecimento_20261129T200934Z.json`.
 
 ## Artefatos
 
