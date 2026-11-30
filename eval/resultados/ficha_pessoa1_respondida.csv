@@ -1,0 +1,89 @@
+id,pergunta,explicacao,avaliador,perfil_avaliador,entendeu,observacao
+Q001,Qual foi o total pago em despesas correntes em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e categoria econômica é “DESPESAS CORRENTES”.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q002,Qual foi o total pago em despesas com emendas parlamentares em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e a despesa veio de emenda parlamentar.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q006,Qual órgão superior teve o maior orçamento atualizado em 2025?,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do orçamento atualizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do orçamento atualizado (do maior para o menor).
+- Fica só com o primeiro.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q009,Qual função apresentou o maior valor realizado no orçamento em 2025?,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com as funções de governo.
+- Mostra: função e soma do valor realizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada função.
+- Ordena por soma do valor realizado (do maior para o menor).
+- Fica só com o primeiro.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q012,Qual município e UF apresentaram o maior valor pago em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: município, estado (UF) e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada município e estado (UF).
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q013,"Quantos municípios distintos, considerando suas respectivas UFs, tiveram pagamentos positivos em 2025?","- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: quantidade de município diferentes.
+- Considera só os registros em que ano é 2025 e valor pago é maior que 0.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q019,Qual foi a média mensal do valor pago em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: média do valor pago.
+- Considera só os registros em que ano é 2025.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q021,Qual foi o total pago em despesas de capital em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e categoria econômica é “DESPESAS DE CAPITAL”.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q023,Quanto foi pago em despesas correntes provenientes de emendas parlamentares em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados), as funções de governo e as subfunções.
+- Mostra: soma do valor pago.
+- Considera só os registros em que categoria econômica é “DESPESAS CORRENTES”, a despesa veio de emenda parlamentar e ano é 2025.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q024,Quantas unidades gestoras distintas registraram pagamentos positivos em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: quantidade de código da unidade gestora diferentes.
+- Considera só os registros em que ano é 2025 e valor pago é maior que 0.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q026,"Qual estado apresentou o maior valor pago em 2025, considerando somente os registros com UF identificada?","- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: estado (UF) e soma do valor pago.
+- Considera só os registros em que ano é 2025 e estado (UF) foi informado.
+- Calcula separadamente para cada estado (UF).
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q034,Qual órgão superior concentrou o maior valor pago na execução mensal em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q037,Qual foi o total empenhado em despesas de capital em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor empenhado.
+- Considera só os registros em que ano é 2025 e categoria econômica é “DESPESAS DE CAPITAL”.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q038,Qual foi o valor do orçamento atualizado para cada categoria econômica em 2025?,"- Consulta o orçamento anual (valores previstos e realizados).
+- Mostra: categoria econômica e soma do orçamento atualizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada categoria econômica.
+- Mostra no máximo 1.000 linhas (limite de segurança).",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q040,Em qual mês foi registrado o menor valor pago em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: mês e valor pago.
+- Considera só os registros em que ano é 2025.
+- Ordena por valor pago (do menor para o maior).
+- Fica só com o primeiro.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q041,Qual subfunção apresentou o maior valor pago na execução mensal em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com as subfunções.
+- Mostra: subfunção e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada subfunção.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q045,Qual foi o total pago em transferências a estados e ao Distrito Federal em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e estado (UF) é um destes: “DF”, “ES”.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q046,Em qual mês foi registrado o maior valor liquidado em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: mês e maior valor liquidado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada mês.
+- Ordena por maior valor liquidado (do maior para o menor).
+- Fica só com o primeiro.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q047,Qual UF concentrou o maior valor pago em despesas com emendas parlamentares em 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: estado (UF) e soma do valor pago.
+- Considera só os registros em que ano é 2025 e a despesa veio de emenda parlamentar.
+- Calcula separadamente para cada estado (UF).
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
+Q050,Quanto foi pago em despesas de capital durante o segundo semestre de 2025?,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025, mês está entre junho e dezembro e categoria econômica é “DESPESAS DE CAPITAL”.",Luis Guilherme,nao_tecnico,sim,trabalha com logística
