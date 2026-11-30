@@ -301,7 +301,7 @@ O tema pede que a explicação das consultas seja "avaliada em amostra". A expli
 # métricas automáticas e ficha da amostra (20 consultas, semente 9), sem modelo e sem banco
 docker compose exec app python /app/eval/avaliar_explicacoes.py gerar
 # depois que as pessoas preencherem as fichas
-docker compose exec app python /app/eval/avaliar_explicacoes.py resumir /app/eval/resultados/ficha_pessoa1.csv /app/eval/resultados/ficha_pessoa2.csv
+docker compose exec app python /app/eval/avaliar_explicacoes.py resumir /app/eval/resultados/ficha_pessoa1_respondida.csv /app/eval/resultados/ficha_pessoa2_respondida.csv /app/eval/resultados/ficha_grupo_respondida.csv 
 ```
 
 Fora do Docker, com o ambiente dos testes: `python eval/avaliar_explicacoes.py gerar`.
@@ -318,14 +318,21 @@ Fora do Docker, com o ambiente dos testes: `python eval/avaliar_explicacoes.py g
 
 As 3 explicações incompletas (Q014, Q022, Q027) têm partes da consulta que o explicador não descreve. O explicador foi desenvolvido com o conjunto de desenvolvimento (D01–D10) e não foi ajustado depois desta medida. Arquivo: `resultados/explicacoes_automaticas_20261125T221815Z.json`.
 
-### Avaliação por pessoas (pendente)
+### Avaliação por pessoas (29/11/2026)
 
 A meta da proposta técnica (28/10) é: amostra de 20 explicações avaliadas por 2 pessoas não técnicas, com pelo menos 75% de respostas "entendeu". A amostra sorteada está em `resultados/explicacoes_ficha_20261125T221815Z.csv`. Para preencher:
 
 1. Cada pessoa avaliadora recebe uma cópia da ficha (por exemplo, `ficha_pessoa1.csv`) e preenche `avaliador` e `perfil_avaliador = nao_tecnico`.
 2. Ela lê só as colunas `pergunta` e `explicacao`, sem olhar o SQL, e marca em `entendeu` se entendeu o que a consulta faz: `sim`, `parcial` ou `nao`.
 3. Um integrante do grupo preenche outra cópia com `perfil_avaliador = grupo` e marca em `fiel_ao_sql` se a explicação descreve o SQL (`sim` ou `nao`), mesmo quando o SQL está errado.
-4. O resultado é calculado com `resumir`. As fichas preenchidas ficam em `resultados/`, sem dados pessoais (basta um apelido em `avaliador`).
+4. O resultado é calculado com `resumir`. As fichas preenchidas ficam em resultados/, sem dados pessoais (basta um apelido em avaliador).
+
+**Resultado (29/11/2026):**
+
+- Clareza: 100% de "entendeu" (40 de 40 respostas "sim", 2 avaliadores não técnicos, meta 75%).
+- Fiel ao SQL: 100% (20 de 20, conferido pelo grupo.
+- Amostra pequena (2 pessoas, 20 explicações), sem respostas "parcial" ou "nao".
+- Arquivo: `resultados/explicacoes_resumo_20261130T011843Z.json`.
 
 ## Pedido de esclarecimento
 
