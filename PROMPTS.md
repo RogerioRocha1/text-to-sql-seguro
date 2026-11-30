@@ -438,7 +438,7 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
 - **Prompt (resumo):** pedi ajuda para conferir se as 20 explicações da ficha descrevem o SQL executado (coluna `fiel_ao_sql`) e para orientar o processo da A12.
 - **Resposta (resumo):** a IA conferiu as minhas marcações e ajudou a redigir as observações de Q019, Q023 e Q040 (sobre as junções e sobre o menor valor pago).
 - **Decisão:** aceito.
-- **Motivo e revisão:** li as 20 explicações ao lado do SQL executado e marquei `fiel_ao_sql` na ficha. Depois pedi ajuda à IA para conferir as minhas marcações e redigir as observações. Li o que ela sugeriu, concordei e mantive todas as minhas marcações. Resultado: 20 de 20 `sim` (`eval/resultados/explicacoes_resumo_20261130T011843Z.json`). Limitação: a conferência foi feita por uma integrante, com ajuda da IA, e não é uma avaliação humana independente.
+- **Motivo e revisão:** li as 20 explicações ao lado do SQL executado e marquei `fiel_ao_sql` na ficha. Depois pedi ajuda à IA para conferir as minhas marcações e redigir as observações. Li o que ela sugeriu, concordei e mantive todas as minhas marcações. Resultado: 20 de 20 `sim` (`eval/resultados/explicacoes_resumo_20261130T231711Z.json`). Limitação: a conferência foi feita por uma integrante, com ajuda da IA, e não é uma avaliação humana independente.
 
 ---
 

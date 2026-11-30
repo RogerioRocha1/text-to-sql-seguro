@@ -332,7 +332,7 @@ A meta da proposta técnica (28/10) é: amostra de 20 explicações avaliadas po
 - Clareza: 100% de "entendeu" (40 de 40 respostas "sim", 2 avaliadores não técnicos, meta 75%).
 - Fiel ao SQL: 100% (20 de 20, conferido pelo grupo.
 - Amostra pequena (2 pessoas, 20 explicações), sem respostas "parcial" ou "nao".
-- Arquivo: `resultados/explicacoes_resumo_20261130T011843Z.json`.
+- Arquivo: `resultados/eexplicacoes_resumo_20261130T231711Z.json`.
 
 ## Pedido de esclarecimento
 
