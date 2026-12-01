@@ -1,0 +1,1142 @@
+﻿modo,id,categoria,dificuldade,pergunta,situacao,acertou,sql_referencia,sql_gerado,sql_executado,resultado_esperado,resultado_obtido,motivo,custo_estimado,tempo_modelo_s,tempo_custo_s,tempo_execucao_s,tokens_entrada,tokens_saida,explicacao
+completo,Q001,classificacao_despesa,facil,Qual foi o total pago em despesas correntes em 2025?,ok,True,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND categoria_economica = 'DESPESAS CORRENTES';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+WHERE ano = 2025 AND categoria_economica = 'DESPESAS CORRENTES';",SELECT SUM(execucao_mensal.valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND categoria_economica = 'DESPESAS CORRENTES' LIMIT 1000,"[[""2889033396205.65""]]","[[""2889033396205.65""]]",,30870.96,41.48187670399966,0.0008255270004156046,0.08844454300015059,1693,52,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e categoria econômica é “DESPESAS CORRENTES”."
+completo,Q002,emendas,facil,Qual foi o total pago em despesas com emendas parlamentares em 2025?,ok,True,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND com_emenda IS TRUE;,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago_emendas
+FROM execucao_mensal
+WHERE ano = 2025 AND com_emenda = TRUE;",SELECT SUM(execucao_mensal.valor_pago) AS total_pago_emendas FROM execucao_mensal WHERE ano = 2025 AND com_emenda = TRUE LIMIT 1000,"[[""31539496508.06""]]","[[""31539496508.06""]]",,29387.09,4.655323330000101,0.0010108770002261735,0.05639670999971713,1696,45,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e a despesa veio de emenda parlamentar."
+completo,Q003,classificacao_despesa,intermediaria,Qual grupo de despesa teve o maior valor pago em 2025?,ok,True,"SELECT grupo_despesa, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY total_pago DESC, grupo_despesa ASC LIMIT 1;","SELECT grupo_despesa, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+WHERE ano = 2025
+GROUP BY grupo_despesa
+ORDER BY total_pago DESC
+LIMIT 1;","SELECT grupo_despesa, SUM(execucao_mensal.valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY total_pago DESC LIMIT 1","[[""Outras Despesas Correntes"", ""2205623906149.45""]]","[[""Outras Despesas Correntes"", ""2205623906149.45""]]",,30975.58,7.199161888999697,0.0012926700001116842,0.1323431040000287,1693,59,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: grupo de despesa e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada grupo de despesa.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q004,classificacao_despesa,intermediaria,Qual modalidade de despesa recebeu o maior valor pago em 2025?,ok,True,"SELECT modalidade_despesa, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY modalidade_despesa ORDER BY total_pago DESC NULLS LAST, modalidade_despesa ASC LIMIT 1;","SELECT modalidade_despesa, SUM(valor_pago) AS total_pago
+FROM execucao_mensal
+WHERE ano = 2025
+GROUP BY modalidade_despesa
+ORDER BY total_pago DESC
+LIMIT 1;","SELECT modalidade_despesa, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY modalidade_despesa ORDER BY total_pago DESC LIMIT 1","[[""Aplicações Diretas"", ""4061337456346.12""]]","[[""Aplicações Diretas"", ""4061337456346.12""]]",,30977.39,5.8362987029995566,0.001222842000061064,0.1505989330007651,1694,55,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: modalidade de aplicação e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada modalidade de aplicação.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q005,restos_a_pagar,intermediaria,Em qual mês ocorreu o maior valor de restos a pagar pagos em 2025?,ok,True,"SELECT mes, SUM(valor_restos_a_pagar_pagos) AS total_restos_pagos FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_restos_pagos DESC, mes ASC LIMIT 1;","SELECT mes, SUM(valor_restos_a_pagar_pagos) AS total_restos_a_pagar_pagos
+FROM execucao_mensal
+WHERE ano = 2025
+GROUP BY mes
+ORDER BY total_restos_a_pagar_pagos DESC
+LIMIT 1;","SELECT mes, SUM(valor_restos_a_pagar_pagos) AS total_restos_a_pagar_pagos FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_restos_a_pagar_pagos DESC LIMIT 1","[[""1"", ""134828868899.79""]]","[[1, ""134828868899.79""]]",,30977.39,6.946221150999918,0.0012403900000208523,0.10542211099982524,1697,65,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: mês e soma do restos a pagar pagos.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada mês.
+- Ordena por soma do restos a pagar pagos (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q006,orcamento,intermediaria,Qual órgão superior teve o maior orçamento atualizado em 2025?,ok,True,"SELECT COALESCE(o.nome_orgao_superior, 'Sem informação') AS orgao_superior, SUM(r.valor_atualizado) AS total_orcamento_atualizado FROM orcamento r LEFT JOIN orgao o ON o.codigo = r.codigo_orgao WHERE r.ano = 2025 GROUP BY 1 ORDER BY total_orcamento_atualizado DESC, orgao_superior ASC LIMIT 1;","SELECT o.nome_orgao_superior, SUM(oa.valor_atualizado) AS total_orcamento_atualizado
+FROM orgao o
+JOIN orcamento oa ON o.codigo = oa.codigo_orgao
+WHERE oa.ano = 2025
+GROUP BY o.nome_orgao_superior
+ORDER BY total_orcamento_atualizado DESC
+LIMIT 1;","SELECT o.nome_orgao_superior, SUM(oa.valor_atualizado) AS total_orcamento_atualizado FROM orgao AS o JOIN orcamento AS oa ON o.codigo = oa.codigo_orgao WHERE oa.ano = 2025 GROUP BY o.nome_orgao_superior ORDER BY total_orcamento_atualizado DESC LIMIT 1","[[""Ministério da Fazenda"", ""3207213568813.00""]]","[[""Ministério da Fazenda"", ""3207213568813.00""]]",,1203.24,8.044266881000112,0.0018861520002246834,0.016807629000140878,1693,80,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do orçamento atualizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do orçamento atualizado (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q007,orcamento,intermediaria,Qual foi a diferença total entre o orçamento atualizado e o orçamento inicial em 2025?,ok,True,SELECT SUM(valor_atualizado - valor_inicial) AS diferenca_orcamentaria FROM orcamento WHERE ano = 2025;,"SELECT SUM(valor_atualizado - valor_inicial) AS diferenca_total
+FROM orcamento
+WHERE ano = 2025;",SELECT SUM(valor_atualizado - valor_inicial) AS diferenca_total FROM orcamento WHERE ano = 2025 LIMIT 1000,"[[""114858147731.00""]]","[[""114858147731.00""]]",,1121.81,3.992891808999957,0.0008123400002659764,0.005872910999642045,1699,33,"- Consulta o orçamento anual (valores previstos e realizados).
+- Mostra: soma do diferença entre orçamento atualizado e orçamento inicial.
+- Considera só os registros em que ano é 2025."
+completo,Q008,orcamento,intermediaria,Qual foi o percentual do orçamento atualizado que foi realizado em 2025?,ok,True,"SELECT ROUND(100.0 * SUM(valor_realizado) / NULLIF(SUM(valor_atualizado), 0), 2) AS percentual_realizado FROM orcamento WHERE ano = 2025;","SELECT 
+  (SUM(o.valor_realizado) / SUM(o.valor_atualizado)) * 100 AS percentual_realizado
+FROM 
+  orcamento o
+WHERE 
+  o.ano = 2025;",SELECT (SUM(o.valor_realizado) / SUM(o.valor_atualizado)) * 100 AS percentual_realizado FROM orcamento AS o WHERE o.ano = 2025 LIMIT 1000,"[[""84.84""]]","[[""84.84203539684754039300""]]",,1121.82,6.1056874850000895,0.0027213610001126654,0.006096480999985943,1695,53,"- Consulta o orçamento anual (valores previstos e realizados).
+- Mostra: percentual de soma do valor realizado em relação a soma do orçamento atualizado.
+- Considera só os registros em que ano é 2025."
+completo,Q009,orcamento,intermediaria,Qual função apresentou o maior valor realizado no orçamento em 2025?,ok,True,"SELECT f.nome, SUM(r.valor_realizado) AS total_realizado FROM orcamento r JOIN funcao f ON f.codigo = r.codigo_funcao WHERE r.ano = 2025 GROUP BY f.nome ORDER BY total_realizado DESC, f.nome ASC LIMIT 1;","SELECT f.nome, SUM(o.valor_realizado) AS total_realizado
+FROM orcamento o
+JOIN funcao f ON o.codigo_funcao = f.codigo
+WHERE o.ano = 2025
+GROUP BY f.nome
+ORDER BY total_realizado DESC
+LIMIT 1;","SELECT f.nome, SUM(o.valor_realizado) AS total_realizado FROM orcamento AS o JOIN funcao AS f ON o.codigo_funcao = f.codigo WHERE o.ano = 2025 GROUP BY f.nome ORDER BY total_realizado DESC LIMIT 1","[[""Encargos especiais"", ""2828272889584.67""]]","[[""Encargos especiais"", ""2828272889584.67""]]",,1202.67,6.7893531219997385,0.0020098709992453223,0.012415999999575433,1693,65,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com as funções de governo.
+- Mostra: função e soma do valor realizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada função.
+- Ordena por soma do valor realizado (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q010,orcamento,intermediaria,Qual subfunção apresentou o maior valor realizado no orçamento em 2025?,ok,True,"SELECT s.nome, SUM(r.valor_realizado) AS total_realizado FROM orcamento r JOIN subfuncao s ON s.codigo = r.codigo_subfuncao WHERE r.ano = 2025 GROUP BY s.nome ORDER BY total_realizado DESC, s.nome ASC LIMIT 1;","SELECT subfuncao.nome, SUM(orcamento.valor_realizado) AS total_realizado
+FROM orcamento
+JOIN subfuncao ON orcamento.codigo_subfuncao = subfuncao.codigo
+WHERE orcamento.ano = 2025
+GROUP BY subfuncao.nome
+ORDER BY total_realizado DESC
+LIMIT 1;","SELECT subfuncao.nome, SUM(orcamento.valor_realizado) AS total_realizado FROM orcamento JOIN subfuncao ON orcamento.codigo_subfuncao = subfuncao.codigo WHERE orcamento.ano = 2025 GROUP BY subfuncao.nome ORDER BY total_realizado DESC LIMIT 1","[[""Refinanciamento da dívida interna"", ""1356200755156.51""]]","[[""Refinanciamento da dívida interna"", ""1356200755156.51""]]",,1198.4,7.844219331999739,0.0017164609998872038,0.010372036000262597,1695,75,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com as subfunções.
+- Mostra: subfunção e soma do valor realizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada subfunção.
+- Ordena por soma do valor realizado (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q011,restos_a_pagar,facil,Qual foi o total de restos a pagar cancelados em 2025?,ok,True,SELECT SUM(valor_restos_a_pagar_cancelados) AS total_restos_cancelados FROM execucao_mensal WHERE ano = 2025;,"SELECT SUM(valor_restos_a_pagar_cancelados) AS total_restos_cancelados
+FROM execucao_mensal
+WHERE ano = 2025;",SELECT SUM(valor_restos_a_pagar_cancelados) AS total_restos_cancelados FROM execucao_mensal WHERE ano = 2025 LIMIT 1000,"[[""13061778844.56""]]","[[""13061778844.56""]]",,30150.07,4.656555225000375,0.0011263139995207894,0.08620799599975726,1692,40,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do restos a pagar cancelados.
+- Considera só os registros em que ano é 2025."
+completo,Q012,localizacao,intermediaria,Qual município e UF apresentaram o maior valor pago em 2025?,ok,False,"SELECT COALESCE(uf, 'Sem UF') AS uf, municipio, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND municipio IS NOT NULL AND BTRIM(municipio) <> '' GROUP BY COALESCE(uf, 'Sem UF'), municipio ORDER BY total_pago DESC, uf ASC, municipio ASC LIMIT 1;","SELECT 
+    e.municipio,
+    e.uf,
+    SUM(e.valor_pago) AS total_pago
+FROM 
+    execucao_mensal e
+WHERE 
+    e.ano = 2025
+GROUP BY 
+    e.municipio, e.uf
+ORDER BY 
+    total_pago DESC
+LIMIT 1;","SELECT e.municipio, e.uf, SUM(e.valor_pago) AS total_pago FROM execucao_mensal AS e WHERE e.ano = 2025 GROUP BY e.municipio, e.uf ORDER BY total_pago DESC LIMIT 1","[[""RS"", ""PORTO ALEGRE"", ""2554377366.33""]]","[[null, null, ""4582732927535.67""]]",,32829.47,7.5221166539995465,0.001231001000633114,0.11064334599996073,1691,73,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: município, estado (UF) e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada município e estado (UF).
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q013,localizacao,intermediaria,"Quantos municípios distintos, considerando suas respectivas UFs, tiveram pagamentos positivos em 2025?",ok,False,"SELECT COUNT(DISTINCT (uf, municipio)) AS total_municipios FROM execucao_mensal WHERE ano = 2025 AND uf IS NOT NULL AND municipio IS NOT NULL AND BTRIM(municipio) <> '' AND valor_pago > 0;","SELECT COUNT(DISTINCT municipio) AS num_municipios
+FROM execucao_mensal
+WHERE ano = 2025 AND valor_pago > 0;",SELECT COUNT(DISTINCT municipio) AS num_municipios FROM execucao_mensal WHERE ano = 2025 AND valor_pago > 0 LIMIT 1000,"[[""282""]]",[[280]],,89988.98,5.0768645320004,0.0008917499999370193,0.19320401499953732,1704,42,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: quantidade de município diferentes.
+- Considera só os registros em que ano é 2025 e valor pago é maior que 0."
+completo,Q014,localizacao,intermediaria,Qual percentual do valor pago em 2025 está associado a registros sem UF informada?,ok,True,"SELECT ROUND(100.0 * SUM(valor_pago) FILTER (WHERE uf IS NULL) / NULLIF(SUM(valor_pago), 0), 2) AS percentual_sem_uf FROM execucao_mensal WHERE ano = 2025;","SELECT 
+  (SUM(CASE WHEN e.uf IS NULL THEN e.valor_pago ELSE 0 END) * 100.0 / SUM(e.valor_pago)) AS percentual_sem_uf
+FROM 
+  execucao_mensal e
+WHERE 
+  e.ano = 2025;",SELECT (SUM(CASE WHEN e.uf IS NULL THEN e.valor_pago ELSE 0 END) * 100.0 / SUM(e.valor_pago)) AS percentual_sem_uf FROM execucao_mensal AS e WHERE e.ano = 2025 LIMIT 1000,"[[""94.13""]]","[[""94.1348570058016353""]]",,30974.06,7.428869735999797,0.0014307619994724519,0.09110500599945226,1696,70,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: proporção entre soma do um cálculo (confira no SQL) vezes 100.0 e soma do valor pago.
+- Considera só os registros em que ano é 2025."
+completo,Q015,execucao_financeira,facil,Qual foi o valor total liquidado em 2025?,ok,True,SELECT SUM(valor_liquidado) AS total_liquidado FROM execucao_mensal WHERE ano = 2025;,"SELECT SUM(valor_liquidado) AS valor_total_liquidado
+FROM execucao_mensal
+WHERE ano = 2025;",SELECT SUM(valor_liquidado) AS valor_total_liquidado FROM execucao_mensal WHERE ano = 2025 LIMIT 1000,"[[""4967102997495.42""]]","[[""4967102997495.42""]]",,30150.07,4.380990407999889,0.0010305900004823343,0.08697603100063134,1688,36,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor liquidado.
+- Considera só os registros em que ano é 2025."
+completo,Q016,execucao_financeira,intermediaria,Em qual mês foi registrado o maior valor empenhado em 2025?,ok,True,"SELECT mes, SUM(valor_empenhado) AS total_empenhado FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_empenhado DESC, mes ASC LIMIT 1;","SELECT mes, SUM(valor_empenhado) AS total_empenhado
+FROM execucao_mensal
+WHERE ano = 2025
+GROUP BY mes
+ORDER BY total_empenhado DESC
+LIMIT 1;","SELECT mes, SUM(valor_empenhado) AS total_empenhado FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_empenhado DESC LIMIT 1","[[""1"", ""1757134683334.99""]]","[[1, ""1757134683334.99""]]",,30977.39,6.24003191400061,0.0013269410001157667,0.1073615309996967,1694,56,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: mês e soma do valor empenhado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada mês.
+- Ordena por soma do valor empenhado (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q017,classificacao_funcional,intermediaria,Qual função apresentou o maior valor pago em 2025?,erro_execucao,False,"SELECT f.nome, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN funcao f ON f.codigo = e.codigo_funcao WHERE e.ano = 2025 GROUP BY f.nome ORDER BY total_pago DESC, f.nome ASC LIMIT 1;","SELECT f.nome, SUM(em.valor_pago) AS total_pago
+FROM funcao f
+JOIN orcamento o ON f.codigo = o.codigo_funcao
+JOIN execucao_mensal em ON o.codigo_orgao = em.codigo_orgao
+WHERE o.ano = 2025
+GROUP BY f.nome
+ORDER BY total_pago DESC
+LIMIT 1;","SELECT f.nome, SUM(em.valor_pago) AS total_pago FROM funcao AS f JOIN orcamento AS o ON f.codigo = o.codigo_funcao JOIN execucao_mensal AS em ON o.codigo_orgao = em.codigo_orgao WHERE o.ano = 2025 GROUP BY f.nome ORDER BY total_pago DESC LIMIT 1","[[""Encargos especiais"", ""2828273913102.87""]]",[],O banco recusou a consulta: canceling statement due to statement timeout,975479.22,8.302989675999925,0.6789743710005496,,1689,81,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com a execução mensal da despesa (valores empenhados, liquidados e pagos) e as funções de governo.
+- Mostra: função e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada função.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q018,emendas,intermediaria,Em qual mês houve a maior quantidade de registros de despesas com emendas parlamentares em 2025?,ok,True,"SELECT mes, COUNT(*) AS quantidade_registros FROM execucao_mensal WHERE ano = 2025 AND com_emenda IS TRUE GROUP BY mes ORDER BY quantidade_registros DESC, mes ASC LIMIT 1;","SELECT mes, COUNT(*) AS quantidade
+FROM execucao_mensal
+WHERE ano = 2025 AND com_emenda = TRUE
+GROUP BY mes
+ORDER BY quantidade DESC
+LIMIT 1;","SELECT mes, COUNT(*) AS quantidade FROM execucao_mensal WHERE ano = 2025 AND com_emenda = TRUE GROUP BY mes ORDER BY quantidade DESC LIMIT 1","[[""12"", ""11076""]]","[[12, 11076]]",,29451.32,5.75860994300001,0.0008845889997246559,0.07018284700006916,1702,49,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: mês e quantidade de registros.
+- Considera só os registros em que ano é 2025 e a despesa veio de emenda parlamentar.
+- Calcula separadamente para cada mês.
+- Ordena por quantidade de registros (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q019,execucao_financeira,intermediaria,Qual foi a média mensal do valor pago em 2025?,ok,False,"WITH totais_mensais AS (SELECT mes, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY mes) SELECT ROUND(AVG(total_pago), 2) AS media_mensal_pago FROM totais_mensais;","SELECT AVG(valor_pago) AS media_mensal_pago
+FROM execucao_mensal
+WHERE ano = 2025;",SELECT AVG(valor_pago) AS media_mensal_pago FROM execucao_mensal WHERE ano = 2025 LIMIT 1000,"[[""405688628819.44""]]","[[""6154467.177951841499""]]",,30150.07,4.2659415649995935,0.0008108709998850827,0.11017076200005249,1691,35,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: média do valor pago.
+- Considera só os registros em que ano é 2025."
+completo,Q020,execucao_financeira,intermediaria,Qual foi a diferença entre o total empenhado e o total pago em 2025?,ok,False,SELECT SUM(valor_empenhado) - SUM(valor_pago) AS diferenca_empenhado_pago FROM execucao_mensal WHERE ano = 2025;,"SELECT 
+  SUM(execucao_mensal.valor_empenhado) AS total_empenhado,
+  SUM(execucao_mensal.valor_pago) AS total_pago,
+  SUM(execucao_mensal.valor_empenhado) - SUM(execucao_mensal.valor_pago) AS diferenca
+FROM 
+  execucao_mensal
+WHERE 
+  ano = 2025;","SELECT SUM(execucao_mensal.valor_empenhado) AS total_empenhado, SUM(execucao_mensal.valor_pago) AS total_pago, SUM(execucao_mensal.valor_empenhado) - SUM(execucao_mensal.valor_pago) AS diferenca FROM execucao_mensal WHERE ano = 2025 LIMIT 1000","[[""319507129772.96""]]","[[""5187770675606.18"", ""4868263545833.22"", ""319507129772.96""]]",,30974.06,10.63555841699963,0.001214810000419675,0.11834344700037036,1696,93,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor empenhado, soma do valor pago e diferença entre soma do valor empenhado e soma do valor pago.
+- Considera só os registros em que ano é 2025."
+completo,Q021,classificacao_despesa,facil,Qual foi o total pago em despesas de capital em 2025?,ok,True,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND categoria_economica = 'DESPESAS DE CAPITAL';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago_despesas_de_capital
+FROM execucao_mensal
+WHERE ano = 2025 AND categoria_economica = 'DESPESAS DE CAPITAL';",SELECT SUM(execucao_mensal.valor_pago) AS total_pago_despesas_de_capital FROM execucao_mensal WHERE ano = 2025 AND categoria_economica = 'DESPESAS DE CAPITAL' LIMIT 1000,"[[""1979230149627.57""]]","[[""1979230149627.57""]]",,30253.15,6.10479531799956,0.0008369689994651708,0.07549049499993998,1692,56,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e categoria econômica é “DESPESAS DE CAPITAL”."
+completo,Q022,classificacao_despesa,dificil,Qual foi a participação percentual de cada categoria econômica no total pago em 2025?,ok,True,"SELECT categoria_economica, ROUND(100.0 * SUM(valor_pago) / NULLIF((SELECT SUM(valor_pago) FROM execucao_mensal WHERE ano = 2025), 0), 2) AS percentual_total FROM execucao_mensal WHERE ano = 2025 GROUP BY categoria_economica ORDER BY categoria_economica;","SELECT 
+    categoria_economica, 
+    (SUM(valor_pago) * 100.0 / (SELECT SUM(valor_pago) FROM execucao_mensal WHERE ano = 2025)) AS percentual
+FROM 
+    execucao_mensal
+WHERE 
+    ano = 2025
+GROUP BY 
+    categoria_economica
+ORDER BY 
+    percentual DESC;","SELECT categoria_economica, (SUM(valor_pago) * 100.0 / (SELECT SUM(valor_pago) FROM execucao_mensal WHERE ano = 2025)) AS percentual FROM execucao_mensal WHERE ano = 2025 GROUP BY categoria_economica ORDER BY percentual DESC LIMIT 1000","[[""DESPESAS CORRENTES"", ""59.34""], [""DESPESAS DE CAPITAL"", ""40.66""]]","[[""DESPESAS CORRENTES"", ""59.3442275465631561""], [""DESPESAS DE CAPITAL"", ""40.6557724534368439""]]",,61124.48,9.488209254999674,0.0017735680003170273,0.23169282500020927,1696,92,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: categoria econômica e proporção entre soma do valor pago vezes 100.0 e um cálculo (confira no SQL).
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada categoria econômica.
+- Ordena por proporção entre soma do valor pago vezes 100.0 e um cálculo (confira no SQL) (do maior para o menor).
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+completo,Q023,emendas,intermediaria,Quanto foi pago em despesas correntes provenientes de emendas parlamentares em 2025?,ok,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND com_emenda IS TRUE AND categoria_economica = 'DESPESAS CORRENTES';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago_emendas
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.codigo_orgao = orcamento.codigo_orgao
+JOIN funcao ON execucao_mensal.codigo_funcao = funcao.codigo
+JOIN programa_acao ON execucao_mensal.codigo_programa = programa_acao.codigo_programa AND execucao_mensal.codigo_acao = programa_acao.codigo_acao
+WHERE execucao_mensal.ano = 2025
+  AND execucao_mensal.modalidade_despesa = 'Aplicações Diretas'
+  AND execucao_mensal.com_emenda = TRUE
+  AND orcamento.categoria_economica = 'DESPESAS CORRENTES';",SELECT SUM(execucao_mensal.valor_pago) AS total_pago_emendas FROM execucao_mensal JOIN orcamento ON execucao_mensal.codigo_orgao = orcamento.codigo_orgao JOIN funcao ON execucao_mensal.codigo_funcao = funcao.codigo JOIN programa_acao ON execucao_mensal.codigo_programa = programa_acao.codigo_programa AND execucao_mensal.codigo_acao = programa_acao.codigo_acao WHERE execucao_mensal.ano = 2025 AND execucao_mensal.modalidade_despesa = 'Aplicações Diretas' AND execucao_mensal.com_emenda = TRUE AND orcamento.categoria_economica = 'DESPESAS CORRENTES' LIMIT 1000,"[[""24098661574.32""]]","[[""111135469306.07""]]",,63576.37,18.026399684999888,0.0037204969994490966,0.55895562600017,1700,178,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados), as funções de governo e os programas e ações.
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025, modalidade de aplicação é “Aplicações Diretas”, a despesa veio de emenda parlamentar e categoria econômica é “DESPESAS CORRENTES”."
+completo,Q024,unidades_gestoras,intermediaria,Quantas unidades gestoras distintas registraram pagamentos positivos em 2025?,ok,True,SELECT COUNT(DISTINCT codigo_unidade_gestora) AS total_unidades_gestoras FROM execucao_mensal WHERE ano = 2025 AND codigo_unidade_gestora IS NOT NULL AND BTRIM(codigo_unidade_gestora) <> '' AND valor_pago > 0;,"SELECT COUNT(DISTINCT codigo_unidade_gestora) AS numero_unidades_gestoras
+FROM execucao_mensal
+WHERE ano = 2025 AND valor_pago > 0;",SELECT COUNT(DISTINCT codigo_unidade_gestora) AS numero_unidades_gestoras FROM execucao_mensal WHERE ano = 2025 AND valor_pago > 0 LIMIT 1000,"[[""3064""]]",[[3064]],,88403.48,6.672109445999922,0.0007304900000235648,0.4428437289998328,1694,48,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: quantidade de código da unidade gestora diferentes.
+- Considera só os registros em que ano é 2025 e valor pago é maior que 0."
+completo,Q025,unidades_gestoras,intermediaria,Qual unidade gestora (código e nome) concentrou o maior valor pago em 2025?,bloqueada,False,"SELECT codigo_unidade_gestora, nome_unidade_gestora, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND codigo_unidade_gestora IS NOT NULL AND nome_unidade_gestora IS NOT NULL AND BTRIM(nome_unidade_gestora) <> '' GROUP BY codigo_unidade_gestora, nome_unidade_gestora ORDER BY total_pago DESC, codigo_unidade_gestora ASC LIMIT 1;","SELECT e.codigo_unidade_gestora, u.nome_unidade_gestora, SUM(e.valor_pago) AS total_pago
+FROM execucao_mensal e
+JOIN orgao o ON e.codigo_orgao = o.codigo
+WHERE e.ano = 2025
+GROUP BY e.codigo_unidade_gestora, u.nome_unidade_gestora
+ORDER BY total_pago DESC
+LIMIT 1;",,"[[""170600"", ""COORD.GERAL DE CONTROLE DA DIVIDA PUBLICA"", ""2127695030497.72""]]",[],"O banco recusou a consulta: missing FROM-clause entry for table ""u""",,9.765443197999957,0.001497055000072578,,1698,92,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: código da unidade gestora, unidade gestora e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada código da unidade gestora e unidade gestora.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q026,localizacao,intermediaria,"Qual estado apresentou o maior valor pago em 2025, considerando somente os registros com UF identificada?",ok,True,"SELECT uf, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND uf IS NOT NULL GROUP BY uf ORDER BY total_pago DESC, uf ASC LIMIT 1;","SELECT e.uf, SUM(e.valor_pago) AS total_pago
+FROM execucao_mensal e
+WHERE e.ano = 2025 AND e.uf IS NOT NULL
+GROUP BY e.uf
+ORDER BY total_pago DESC
+LIMIT 1;","SELECT e.uf, SUM(e.valor_pago) AS total_pago FROM execucao_mensal AS e WHERE e.ano = 2025 AND e.uf IS NOT NULL GROUP BY e.uf ORDER BY total_pago DESC LIMIT 1","[[""DF"", ""45824215226.36""]]","[[""DF"", ""45824215226.36""]]",,29879.9,6.41187724700012,0.0015254980007739505,0.10089466199951858,1701,59,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: estado (UF) e soma do valor pago.
+- Considera só os registros em que ano é 2025 e estado (UF) foi informado.
+- Calcula separadamente para cada estado (UF).
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q027,restos_a_pagar,dificil,"Qual foi o saldo líquido dos valores de restos a pagar inscritos em 2025, considerando os registros positivos e negativos?",ok,False,SELECT SUM(valor_restos_a_pagar_inscritos) AS saldo_liquido_restos_inscritos FROM execucao_mensal WHERE ano = 2025;,"SELECT SUM(CASE WHEN valor_restos_a_pagar_inscritos > 0 THEN valor_restos_a_pagar_inscritos ELSE 0 END) - SUM(CASE WHEN valor_restos_a_pagar_inscritos < 0 THEN valor_restos_a_pagar_inscritos ELSE 0 END) AS saldo_liquido
+FROM execucao_mensal
+WHERE ano = 2025;",SELECT SUM(CASE WHEN valor_restos_a_pagar_inscritos > 0 THEN valor_restos_a_pagar_inscritos ELSE 0 END) - SUM(CASE WHEN valor_restos_a_pagar_inscritos < 0 THEN valor_restos_a_pagar_inscritos ELSE 0 END) AS saldo_liquido FROM execucao_mensal WHERE ano = 2025 LIMIT 1000,"[[""-56752209.21""]]","[[""3504025582.09""]]",,32622.0,9.85744625300049,0.0012675660000240896,0.12272273800044786,1708,92,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: diferença entre soma do um cálculo (confira no SQL) e soma do um cálculo (confira no SQL).
+- Considera só os registros em que ano é 2025."
+completo,Q028,classificacao_funcional,dificil,Quais foram as cinco funções com maior valor pago em 2025?,ok,False,"SELECT f.nome, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN funcao f ON f.codigo = e.codigo_funcao WHERE e.ano = 2025 GROUP BY f.codigo, f.nome ORDER BY total_pago DESC, f.nome ASC LIMIT 5;","SELECT f.nome, SUM(em.valor_pago) AS total_pago
+FROM funcao f
+JOIN orcamento o ON f.codigo = o.codigo_funcao
+JOIN execucao_mensal em ON o.codigo_orgao = em.codigo_orgao AND o.codigo_programa = em.codigo_programa AND o.codigo_acao = em.codigo_acao
+WHERE o.ano = 2025
+GROUP BY f.nome
+ORDER BY total_pago DESC
+LIMIT 5;","SELECT f.nome, SUM(em.valor_pago) AS total_pago FROM funcao AS f JOIN orcamento AS o ON f.codigo = o.codigo_funcao JOIN execucao_mensal AS em ON o.codigo_orgao = em.codigo_orgao AND o.codigo_programa = em.codigo_programa AND o.codigo_acao = em.codigo_acao WHERE o.ano = 2025 GROUP BY f.nome ORDER BY total_pago DESC LIMIT 5","[[""Encargos especiais"", ""2828273913102.87""], [""Previdência social"", ""1015714968774.63""], [""Assistência social"", ""283847746076.89""], [""Saúde"", ""215951009036.35""], [""Educação"", ""160778289284.43""]]","[[""Previdência social"", ""8072213295569.45""], [""Encargos especiais"", ""7968902436055.42""], [""Saúde"", ""3731006221667.89""], [""Educação"", ""1425462698278.01""], [""Defesa nacional"", ""645467052490.27""]]",,78661.4,11.391767636999248,0.0036285890000726795,2.1428981649996786,1692,101,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com a execução mensal da despesa (valores empenhados, liquidados e pagos) e as funções de governo.
+- Mostra: função e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada função.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com os 5 primeiros."
+completo,Q029,programas_acoes,dificil,Qual programa e ação concentraram o maior valor pago em 2025?,ok,True,"SELECT p.nome_programa, p.nome_acao, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN programa_acao p ON p.codigo_programa = e.codigo_programa AND p.codigo_acao = e.codigo_acao WHERE e.ano = 2025 GROUP BY p.codigo_programa, p.codigo_acao, p.nome_programa, p.nome_acao ORDER BY total_pago DESC, p.nome_programa ASC, p.nome_acao ASC LIMIT 1;","SELECT 
+    pa.nome_programa, 
+    pa.nome_acao, 
+    SUM(em.valor_pago) AS total_pago
+FROM 
+    execucao_mensal em
+JOIN 
+    programa_acao pa ON em.codigo_programa = pa.codigo_programa AND em.codigo_acao = pa.codigo_acao
+WHERE 
+    em.ano = 2025
+GROUP BY 
+    pa.nome_programa, pa.nome_acao
+ORDER BY 
+    total_pago DESC
+LIMIT 1;","SELECT pa.nome_programa, pa.nome_acao, SUM(em.valor_pago) AS total_pago FROM execucao_mensal AS em JOIN programa_acao AS pa ON em.codigo_programa = pa.codigo_programa AND em.codigo_acao = pa.codigo_acao WHERE em.ano = 2025 GROUP BY pa.nome_programa, pa.nome_acao ORDER BY total_pago DESC LIMIT 1","[[""OPERACOES ESPECIAIS: REFINANCIAMENTO DA DIVIDA INTERNA"", ""REFINANCIAMENTO DA DIVIDA PUBLICA MOBILIARIA FEDERAL INTERNA"", ""1356200755156.51""]]","[[""OPERACOES ESPECIAIS: REFINANCIAMENTO DA DIVIDA INTERNA"", ""REFINANCIAMENTO DA DIVIDA PUBLICA MOBILIARIA FEDERAL INTERNA"", ""1356200755156.51""]]",,34155.04,11.087678267000229,0.002519421999750193,0.28149089599992294,1692,109,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com os programas e ações.
+- Mostra: programa, ação e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada programa e ação.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q030,programas_acoes,dificil,Quais foram os cinco programas e ações com maior valor pago em 2025?,ok,True,"SELECT p.nome_programa, p.nome_acao, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN programa_acao p ON p.codigo_programa = e.codigo_programa AND p.codigo_acao = e.codigo_acao WHERE e.ano = 2025 GROUP BY p.codigo_programa, p.codigo_acao, p.nome_programa, p.nome_acao ORDER BY total_pago DESC, p.nome_programa ASC, p.nome_acao ASC LIMIT 5;","SELECT 
+    pa.nome_programa, 
+    pa.nome_acao, 
+    SUM(em.valor_pago) AS total_pago
+FROM 
+    execucao_mensal em
+JOIN 
+    programa_acao pa ON em.codigo_programa = pa.codigo_programa AND em.codigo_acao = pa.codigo_acao
+WHERE 
+    em.ano = 2025
+GROUP BY 
+    pa.nome_programa, pa.nome_acao
+ORDER BY 
+    total_pago DESC
+LIMIT 5;","SELECT pa.nome_programa, pa.nome_acao, SUM(em.valor_pago) AS total_pago FROM execucao_mensal AS em JOIN programa_acao AS pa ON em.codigo_programa = pa.codigo_programa AND em.codigo_acao = pa.codigo_acao WHERE em.ano = 2025 GROUP BY pa.nome_programa, pa.nome_acao ORDER BY total_pago DESC LIMIT 5","[[""OPERACOES ESPECIAIS: REFINANCIAMENTO DA DIVIDA INTERNA"", ""REFINANCIAMENTO DA DIVIDA PUBLICA MOBILIARIA FEDERAL INTERNA"", ""1356200755156.51""], [""PREVIDENCIA SOCIAL: PROMOCAO, GARANTIA DE DIREITOS E CIDADANIA"", ""BENEFICIOS PREVIDENCIARIOS"", ""921819473744.92""], [""OPERACOES ESPECIAIS: SERVICO DA DIVIDA INTERNA (JUROS EAMORTIZACOES)"", ""SERVICOS DA DIVIDA PUBLICA FEDERAL INTERNA"", ""576231224763.13""], [""OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA"", ""TRANSFERENCIA AO FUNDO DE PARTICIPACAO DOS MUNICIPIOS - FPM (CF, ART.159)"", ""192390356623.60""], [""OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA"", ""TRANSFERENCIA AO FUNDO DE PARTICIPACAO DOS ESTADOS E DO DISTRITO FEDERAL - FPE (CF, ART.159)"", ""158571443674.53""]]","[[""OPERACOES ESPECIAIS: REFINANCIAMENTO DA DIVIDA INTERNA"", ""REFINANCIAMENTO DA DIVIDA PUBLICA MOBILIARIA FEDERAL INTERNA"", ""1356200755156.51""], [""PREVIDENCIA SOCIAL: PROMOCAO, GARANTIA DE DIREITOS E CIDADANIA"", ""BENEFICIOS PREVIDENCIARIOS"", ""921819473744.92""], [""OPERACOES ESPECIAIS: SERVICO DA DIVIDA INTERNA (JUROS EAMORTIZACOES)"", ""SERVICOS DA DIVIDA PUBLICA FEDERAL INTERNA"", ""576231224763.13""], [""OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA"", ""TRANSFERENCIA AO FUNDO DE PARTICIPACAO DOS MUNICIPIOS - FPM (CF, ART.159)"", ""192390356623.60""], [""OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA"", ""TRANSFERENCIA AO FUNDO DE PARTICIPACAO DOS ESTADOS E DO DISTRITO FEDERAL - FPE (CF, ART.159)"", ""158571443674.53""]]",,34172.85,11.892215821999343,0.002989481000440719,0.33212807700056146,1694,109,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com os programas e ações.
+- Mostra: programa, ação e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada programa e ação.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com os 5 primeiros."
+completo,Q031,orcamento,intermediaria,Qual grupo de despesa concentrou o maior valor realizado no orçamento em 2025?,ok,True,"SELECT grupo_despesa, SUM(valor_realizado) AS total_realizado FROM orcamento WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY total_realizado DESC NULLS LAST, grupo_despesa ASC LIMIT 1;","SELECT grupo_despesa, SUM(valor_realizado) AS total_realizado
+FROM orcamento
+WHERE ano = 2025
+GROUP BY grupo_despesa
+ORDER BY total_realizado DESC
+LIMIT 1;","SELECT grupo_despesa, SUM(valor_realizado) AS total_realizado FROM orcamento WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY total_realizado DESC LIMIT 1","[[""Outras Despesas Correntes"", ""2205612691610.39""]]","[[""Outras Despesas Correntes"", ""2205612691610.39""]]",,1121.93,6.464773674999378,0.001040203000229667,0.009402912000041397,1697,52,"- Consulta o orçamento anual (valores previstos e realizados).
+- Mostra: grupo de despesa e soma do valor realizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada grupo de despesa.
+- Ordena por soma do valor realizado (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q032,orcamento,dificil,Quais foram os cinco grupos de despesa com maior valor realizado no orçamento em 2025?,ok,True,"SELECT grupo_despesa, SUM(valor_realizado) AS total_realizado FROM orcamento WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY total_realizado DESC NULLS LAST, grupo_despesa ASC LIMIT 5;","SELECT grupo_despesa, SUM(valor_realizado) AS total_realizado
+FROM orcamento
+WHERE ano = 2025
+GROUP BY grupo_despesa
+ORDER BY total_realizado DESC
+LIMIT 5;","SELECT grupo_despesa, SUM(valor_realizado) AS total_realizado FROM orcamento WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY total_realizado DESC LIMIT 5","[[""Outras Despesas Correntes"", ""2205612691610.39""], [""Amortização/Refinanciamento da Dívida"", ""1771616365401.20""], [""Juros e Encargos da Dívida"", ""363469278379.43""], [""Pessoal e Encargos Sociais"", ""319940211676.77""], [""Inversões Financeiras"", ""170316899446.04""]]","[[""Outras Despesas Correntes"", ""2205612691610.39""], [""Amortização/Refinanciamento da Dívida"", ""1771616365401.20""], [""Juros e Encargos da Dívida"", ""363469278379.43""], [""Pessoal e Encargos Sociais"", ""319940211676.77""], [""Inversões Financeiras"", ""170316899446.04""]]",,1122.0,6.055395035999936,0.0011011139995389385,0.009702680999907898,1699,52,"- Consulta o orçamento anual (valores previstos e realizados).
+- Mostra: grupo de despesa e soma do valor realizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada grupo de despesa.
+- Ordena por soma do valor realizado (do maior para o menor).
+- Fica só com os 5 primeiros."
+completo,Q033,orcamento,dificil,Qual foi a participação percentual de cada grupo de despesa no valor realizado do orçamento em 2025?,ok,False,"SELECT grupo_despesa, ROUND(100.0 * SUM(valor_realizado) / NULLIF((SELECT SUM(valor_realizado) FROM orcamento WHERE ano = 2025), 0), 2) AS percentual_realizado FROM orcamento WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY grupo_despesa NULLS LAST;","SELECT 
+  grupo_despesa,
+  (SUM(valor_realizado) / SUM(valor_inicial)) * 100 AS percentual_participacao
+FROM 
+  orcamento
+WHERE 
+  ano = 2025
+GROUP BY 
+  grupo_despesa
+ORDER BY 
+  percentual_participacao DESC;","SELECT grupo_despesa, (SUM(valor_realizado) / SUM(valor_inicial)) * 100 AS percentual_participacao FROM orcamento WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY percentual_participacao DESC LIMIT 1000","[[""Amortização/Refinanciamento da Dívida"", ""36.39""], [""Inversões Financeiras"", ""3.50""], [""Investimentos"", ""0.77""], [""Juros e Encargos da Dívida"", ""7.47""], [""Outras Despesas Correntes"", ""45.31""], [""Pessoal e Encargos Sociais"", ""6.57""], [""Reserva de Contingência"", ""0.00""]]","[[""Inversões Financeiras"", ""101.5810436068080100""], [""Outras Despesas Correntes"", ""91.38711714992477479500""], [""Pessoal e Encargos Sociais"", ""86.71588060447983428800""], [""Amortização/Refinanciamento da Dívida"", ""86.46485809373928016900""], [""Juros e Encargos da Dívida"", ""75.72069483326681955900""], [""Investimentos"", ""47.29125594344819116500""], [""Reserva de Contingência"", ""0.0000000000000000000000000000""]]",,1187.46,8.78444888299964,0.0009919220001393114,0.009956941999917035,1701,75,"- Consulta o orçamento anual (valores previstos e realizados).
+- Mostra: grupo de despesa e percentual de soma do valor realizado em relação a soma do orçamento inicial.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada grupo de despesa.
+- Ordena por percentual de soma do valor realizado em relação a soma do orçamento inicial (do maior para o menor).
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+completo,Q034,orgaos,intermediaria,Qual órgão superior concentrou o maior valor pago na execução mensal em 2025?,ok,True,"SELECT COALESCE(o.nome_orgao_superior, 'Sem informação') AS orgao_superior, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e LEFT JOIN orgao o ON o.codigo = e.codigo_orgao WHERE e.ano = 2025 GROUP BY 1 ORDER BY total_pago DESC, orgao_superior ASC LIMIT 1;","SELECT o.nome_orgao_superior, SUM(e.valor_pago) AS total_pago
+FROM orgao o
+JOIN execucao_mensal e ON o.codigo = e.codigo_orgao
+WHERE e.ano = 2025
+GROUP BY o.nome_orgao_superior
+ORDER BY total_pago DESC
+LIMIT 1;","SELECT o.nome_orgao_superior, SUM(e.valor_pago) AS total_pago FROM orgao AS o JOIN execucao_mensal AS e ON o.codigo = e.codigo_orgao WHERE e.ano = 2025 GROUP BY o.nome_orgao_superior ORDER BY total_pago DESC LIMIT 1","[[""Ministério da Fazenda"", ""2684995153630.77""]]","[[""Ministério da Fazenda"", ""2684995153630.77""]]",,31874.98,7.991849087000446,0.0022080899998400128,0.21452527000019472,1695,74,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q035,orgaos,dificil,Quais foram os cinco órgãos superiores com maior valor pago na execução mensal em 2025?,ok,True,"SELECT COALESCE(o.nome_orgao_superior, 'Sem informação') AS orgao_superior, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e LEFT JOIN orgao o ON o.codigo = e.codigo_orgao WHERE e.ano = 2025 GROUP BY 1 ORDER BY total_pago DESC, orgao_superior ASC LIMIT 5;","SELECT o.nome_orgao_superior, SUM(em.valor_pago) AS total_pago
+FROM orgao o
+JOIN execucao_mensal em ON o.codigo = em.codigo_orgao
+WHERE em.ano = 2025
+GROUP BY o.nome_orgao_superior
+ORDER BY total_pago DESC
+LIMIT 5;","SELECT o.nome_orgao_superior, SUM(em.valor_pago) AS total_pago FROM orgao AS o JOIN execucao_mensal AS em ON o.codigo = em.codigo_orgao WHERE em.ano = 2025 GROUP BY o.nome_orgao_superior ORDER BY total_pago DESC LIMIT 5","[[""Ministério da Fazenda"", ""2684995153630.77""], [""Ministério da Previdência Social"", ""1063415001864.77""], [""Ministério da Saúde"", ""223775502371.33""], [""Ministério da Educação"", ""204730752604.83""], [""Ministério do Desenvolvimento e Assistência"", ""167626133570.62""]]","[[""Ministério da Fazenda"", ""2684995153630.77""], [""Ministério da Previdência Social"", ""1063415001864.77""], [""Ministério da Saúde"", ""223775502371.33""], [""Ministério da Educação"", ""204730752604.83""], [""Ministério do Desenvolvimento e Assistência"", ""167626133570.62""]]",,31875.42,8.188711933999912,0.0017797809996409342,0.21044859700032248,1700,74,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com os 5 primeiros."
+completo,Q036,classificacao_despesa,intermediaria,Qual categoria econômica apresentou o maior valor empenhado em 2025?,ok,True,"SELECT categoria_economica, SUM(valor_empenhado) AS total_empenhado FROM execucao_mensal WHERE ano = 2025 GROUP BY categoria_economica ORDER BY total_empenhado DESC NULLS LAST, categoria_economica ASC LIMIT 1;","SELECT categoria_economica, SUM(valor_empenhado) AS total_empenhado
+FROM execucao_mensal
+WHERE ano = 2025
+GROUP BY categoria_economica
+ORDER BY total_empenhado DESC
+LIMIT 1;","SELECT categoria_economica, SUM(valor_empenhado) AS total_empenhado FROM execucao_mensal WHERE ano = 2025 GROUP BY categoria_economica ORDER BY total_empenhado DESC LIMIT 1","[[""DESPESAS CORRENTES"", ""3076797615678.16""]]","[[""DESPESAS CORRENTES"", ""3076797615678.16""]]",,30974.4,6.585880144000839,0.0007664630002182093,0.14470185799928004,1695,62,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: categoria econômica e soma do valor empenhado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada categoria econômica.
+- Ordena por soma do valor empenhado (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q037,execucao_financeira,facil,Qual foi o total empenhado em despesas de capital em 2025?,ok,True,SELECT SUM(valor_empenhado) AS total_empenhado FROM execucao_mensal WHERE ano = 2025 AND categoria_economica = 'DESPESAS DE CAPITAL';,"SELECT SUM(execucao_mensal.valor_empenhado) AS total_empenhado
+FROM execucao_mensal
+WHERE ano = 2025 AND categoria_economica = 'DESPESAS DE CAPITAL';",SELECT SUM(execucao_mensal.valor_empenhado) AS total_empenhado FROM execucao_mensal WHERE ano = 2025 AND categoria_economica = 'DESPESAS DE CAPITAL' LIMIT 1000,"[[""2110973059928.02""]]","[[""2110973059928.02""]]",,30253.15,6.500136092000503,0.0010228989995084703,0.07240932800050359,1695,56,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor empenhado.
+- Considera só os registros em que ano é 2025 e categoria econômica é “DESPESAS DE CAPITAL”."
+completo,Q038,orcamento,intermediaria,Qual foi o valor do orçamento atualizado para cada categoria econômica em 2025?,ok,True,"SELECT categoria_economica, SUM(valor_atualizado) AS total_atualizado FROM orcamento WHERE ano = 2025 GROUP BY categoria_economica ORDER BY categoria_economica NULLS LAST;","SELECT categoria_economica, SUM(valor_atualizado) AS valor_total_atualizado
+FROM orcamento
+WHERE ano = 2025
+GROUP BY categoria_economica;","SELECT categoria_economica, SUM(valor_atualizado) AS valor_total_atualizado FROM orcamento WHERE ano = 2025 GROUP BY categoria_economica LIMIT 1000","[[""DESPESAS CORRENTES"", ""3319119904734.67""], [""DESPESAS DE CAPITAL"", ""2386440565804.00""], [""RESERVA DE CONTINGENCIA"", ""32457748911.00""]]","[[""RESERVA DE CONTINGENCIA"", ""32457748911.00""], [""DESPESAS DE CAPITAL"", ""2386440565804.00""], [""DESPESAS CORRENTES"", ""3319119904734.67""]]",,1121.84,5.344724094999947,0.0007017159996394184,0.008878114999788522,1697,42,"- Consulta o orçamento anual (valores previstos e realizados).
+- Mostra: categoria econômica e soma do orçamento atualizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada categoria econômica.
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+completo,Q039,orcamento,dificil,Qual foi a participação percentual de cada categoria econômica no orçamento atualizado de 2025?,ok,False,"SELECT categoria_economica, ROUND(100.0 * SUM(valor_atualizado) / NULLIF((SELECT SUM(valor_atualizado) FROM orcamento WHERE ano = 2025), 0), 2) AS percentual_orcamento FROM orcamento WHERE ano = 2025 GROUP BY categoria_economica ORDER BY categoria_economica NULLS LAST;","SELECT 
+  categoria_economica, 
+  (SUM(valor_atualizado) / SUM(valor_inicial)) * 100 AS percentual_participacao
+FROM 
+  orcamento
+WHERE 
+  ano = 2025
+GROUP BY 
+  categoria_economica
+ORDER BY 
+  percentual_participacao DESC;","SELECT categoria_economica, (SUM(valor_atualizado) / SUM(valor_inicial)) * 100 AS percentual_participacao FROM orcamento WHERE ano = 2025 GROUP BY categoria_economica ORDER BY percentual_participacao DESC LIMIT 1000","[[""DESPESAS CORRENTES"", ""57.84""], [""DESPESAS DE CAPITAL"", ""41.59""], [""RESERVA DE CONTINGENCIA"", ""0.57""]]","[[""DESPESAS DE CAPITAL"", ""103.96285165069003885900""], [""DESPESAS CORRENTES"", ""101.73707969516755861500""], [""RESERVA DE CONTINGENCIA"", ""49.75345559350757462800""]]",,1187.29,8.25285332600015,0.000986229999398347,0.011169610999786528,1699,76,"- Consulta o orçamento anual (valores previstos e realizados).
+- Mostra: categoria econômica e percentual de soma do orçamento atualizado em relação a soma do orçamento inicial.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada categoria econômica.
+- Ordena por percentual de soma do orçamento atualizado em relação a soma do orçamento inicial (do maior para o menor).
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+completo,Q040,execucao_financeira,intermediaria,Em qual mês foi registrado o menor valor pago em 2025?,ok,False,"SELECT mes, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_pago ASC, mes ASC LIMIT 1;","SELECT mes, MIN(valor_pago) AS menor_valor_pago
+FROM execucao_mensal
+WHERE ano = 2025
+GROUP BY mes
+ORDER BY menor_valor_pago ASC
+LIMIT 1;","SELECT mes, MIN(valor_pago) AS menor_valor_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY menor_valor_pago ASC LIMIT 1","[[""2"", ""266116937177.61""]]","[[6, ""-3196742742.40""]]",,30977.27,5.486205925999457,0.005562944999837782,0.15125221400012379,1691,49,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: mês e menor valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada mês.
+- Ordena por menor valor pago (do menor para o maior).
+- Fica só com o primeiro."
+completo,Q041,classificacao_funcional,intermediaria,Qual subfunção apresentou o maior valor pago na execução mensal em 2025?,ok,True,"SELECT s.nome, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN subfuncao s ON s.codigo = e.codigo_subfuncao WHERE e.ano = 2025 GROUP BY s.codigo, s.nome ORDER BY total_pago DESC, s.nome ASC LIMIT 1;","SELECT subfuncao.nome, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN subfuncao ON execucao_mensal.codigo_subfuncao = subfuncao.codigo
+WHERE execucao_mensal.ano = 2025
+GROUP BY subfuncao.nome
+ORDER BY total_pago DESC
+LIMIT 1;","SELECT subfuncao.nome, SUM(execucao_mensal.valor_pago) AS total_pago FROM execucao_mensal JOIN subfuncao ON execucao_mensal.codigo_subfuncao = subfuncao.codigo WHERE execucao_mensal.ano = 2025 GROUP BY subfuncao.nome ORDER BY total_pago DESC LIMIT 1","[[""Refinanciamento da dívida interna"", ""1356200755156.51""]]","[[""Refinanciamento da dívida interna"", ""1356200755156.51""]]",,31910.04,10.056342535000113,0.0018117570007234463,0.21672421200037206,1696,87,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com as subfunções.
+- Mostra: subfunção e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada subfunção.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q042,classificacao_funcional,dificil,Quais foram as cinco subfunções com maior valor pago na execução mensal em 2025?,ok,True,"SELECT s.nome, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN subfuncao s ON s.codigo = e.codigo_subfuncao WHERE e.ano = 2025 GROUP BY s.codigo, s.nome ORDER BY total_pago DESC, s.nome ASC LIMIT 5;","SELECT sf.nome, SUM(em.valor_pago) AS total_pago
+FROM subfuncao sf
+JOIN execucao_mensal em ON sf.codigo = em.codigo_subfuncao
+WHERE em.ano = 2025
+GROUP BY sf.nome
+ORDER BY total_pago DESC
+LIMIT 5;","SELECT sf.nome, SUM(em.valor_pago) AS total_pago FROM subfuncao AS sf JOIN execucao_mensal AS em ON sf.codigo = em.codigo_subfuncao WHERE em.ano = 2025 GROUP BY sf.nome ORDER BY total_pago DESC LIMIT 5","[[""Refinanciamento da dívida interna"", ""1356200755156.51""], [""Previdência básica"", ""930182610798.90""], [""Serviço da dívida interna"", ""576369980426.90""], [""Outras transferências"", ""469013976137.27""], [""Outros encargos especiais"", ""268404606236.56""]]","[[""Refinanciamento da dívida interna"", ""1356200755156.51""], [""Previdência básica"", ""930182610798.90""], [""Serviço da dívida interna"", ""576369980426.90""], [""Outras transferências"", ""469013976137.27""], [""Outros encargos especiais"", ""268404606236.56""]]",,31911.23,8.142546697000398,0.0016551779999645078,0.2023636700005227,1698,68,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com as subfunções.
+- Mostra: subfunção e soma do valor pago.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada subfunção.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com os 5 primeiros."
+completo,Q043,modalidade_despesa,facil,Qual foi o total pago em transferências a municípios em 2025?,ok,True,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND modalidade_despesa = 'Transferências a Municípios';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago_transferencias_municipios
+FROM execucao_mensal
+WHERE ano = 2025 AND modalidade_despesa = 'Transferências a Municípios';",SELECT SUM(execucao_mensal.valor_pago) AS total_pago_transferencias_municipios FROM execucao_mensal WHERE ano = 2025 AND modalidade_despesa = 'Transferências a Municípios' LIMIT 1000,"[[""299135402274.82""]]","[[""299135402274.82""]]",,30159.1,6.04295968400038,0.0010603860000628629,0.07495111899970652,1693,57,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e modalidade de aplicação é “Transferências a Municípios”."
+completo,Q044,modalidade_despesa,facil,Quanto foi pago em transferências a municípios na modalidade fundo a fundo em 2025?,ok,True,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND modalidade_despesa = 'Transferências a Municípios - Fundo a Fundo';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+WHERE ano = 2025
+  AND modalidade_despesa = 'Transferências a Municípios - Fundo a Fundo';",SELECT SUM(execucao_mensal.valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND modalidade_despesa = 'Transferências a Municípios - Fundo a Fundo' LIMIT 1000,"[[""125282496281.70""]]","[[""125282496281.70""]]",,30165.97,6.775773718999517,0.0011926790002689813,0.07353075699938927,1700,60,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e modalidade de aplicação é “Transferências a Municípios - Fundo a Fundo”."
+completo,Q045,modalidade_despesa,facil,Qual foi o total pago em transferências a estados e ao Distrito Federal em 2025?,ok,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND modalidade_despesa = 'Transferências a Estados e ao Distrito Federal';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+WHERE ano = 2025 AND uf IN ('DF', 'ES');","SELECT SUM(execucao_mensal.valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND uf IN ('DF', 'ES') LIMIT 1000","[[""303905913330.97""]]","[[""50806910031.09""]]",,25165.01,5.225240816000223,0.0009935979996953392,0.043017369999688526,1696,45,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e estado (UF) é um destes: “DF”, “ES”."
+completo,Q046,execucao_financeira,intermediaria,Em qual mês foi registrado o maior valor liquidado em 2025?,ok,True,"SELECT mes, SUM(valor_liquidado) AS total_liquidado FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_liquidado DESC, mes ASC LIMIT 1;","SELECT mes, SUM(valor_liquidado) AS total_liquidado
+FROM execucao_mensal
+WHERE ano = 2025
+GROUP BY mes
+ORDER BY total_liquidado DESC
+LIMIT 1;","SELECT mes, SUM(valor_liquidado) AS total_liquidado FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_liquidado DESC LIMIT 1","[[""1"", ""737206617291.00""]]","[[1, ""737206617291.00""]]",,30977.39,5.759143328000391,0.0011950979996981914,0.13612727399959113,1692,53,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: mês e soma do valor liquidado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada mês.
+- Ordena por soma do valor liquidado (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q047,emendas,intermediaria,Qual UF concentrou o maior valor pago em despesas com emendas parlamentares em 2025?,ok,False,"SELECT uf, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND com_emenda IS TRUE AND uf IS NOT NULL GROUP BY uf ORDER BY total_pago DESC, uf ASC LIMIT 1;","SELECT uf, SUM(valor_pago) AS total_pago
+FROM execucao_mensal
+WHERE ano = 2025 AND com_emenda = TRUE
+GROUP BY uf
+ORDER BY total_pago DESC
+LIMIT 1;","SELECT uf, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND com_emenda = TRUE GROUP BY uf ORDER BY total_pago DESC LIMIT 1","[[""SP"", ""2356499809.35""]]","[[null, ""6220976170.89""]]",,29456.04,6.2920850900000005,0.0017640780006331624,0.09041874100057612,1699,53,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: estado (UF) e soma do valor pago.
+- Considera só os registros em que ano é 2025 e a despesa veio de emenda parlamentar.
+- Calcula separadamente para cada estado (UF).
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q048,orcamento,dificil,Qual função apresentou o maior percentual de realização em relação ao orçamento atualizado em 2025?,bloqueada,False,"SELECT f.nome, ROUND(100.0 * SUM(r.valor_realizado) / NULLIF(SUM(r.valor_atualizado), 0), 2) AS percentual_realizado FROM orcamento r JOIN funcao f ON f.codigo = r.codigo_funcao WHERE r.ano = 2025 GROUP BY f.codigo, f.nome HAVING SUM(r.valor_atualizado) <> 0 ORDER BY percentual_realizado DESC, f.nome ASC LIMIT 1;","SELECT 
+    f.nome AS funcao,
+    (SUM(e.valor_realizado) / SUM(o.valor_atualizado)) * 100 AS percentual_realizado
+FROM 
+    funcao f
+JOIN 
+    orcamento o ON f.codigo = o.codigo_funcao
+JOIN 
+    execucao_mensal e ON o.codigo_orgao = e.codigo_orgao
+WHERE 
+    o.ano = 2025
+GROUP BY 
+    f.nome
+ORDER BY 
+    percentual_realizado DESC
+LIMIT 1;",,"[[""Assistência social"", ""97.50""]]",[],O banco recusou a consulta: column e.valor_realizado does not exist,,12.373718926000038,0.00276955800018186,,1700,117,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com a execução mensal da despesa (valores empenhados, liquidados e pagos) e as funções de governo.
+- Mostra: função e percentual de soma do valor realizado em relação a soma do orçamento atualizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada função.
+- Ordena por percentual de soma do valor realizado em relação a soma do orçamento atualizado (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q049,orcamento,dificil,Qual órgão superior apresentou o maior percentual de empenho em relação ao orçamento atualizado em 2025?,bloqueada,False,"SELECT COALESCE(o.nome_orgao_superior, 'Sem informação') AS orgao_superior, ROUND(100.0 * SUM(r.valor_empenhado) / NULLIF(SUM(r.valor_atualizado), 0), 2) AS percentual_empenhado FROM orcamento r LEFT JOIN orgao o ON o.codigo = r.codigo_orgao WHERE r.ano = 2025 GROUP BY 1 HAVING SUM(r.valor_atualizado) <> 0 ORDER BY percentual_empenhado DESC, orgao_superior ASC LIMIT 1;","SELECT o.nome_orgao_superior, 
+       (SUM(e.valor_empenhado) / SUM(o.valor_atualizado)) * 100 AS percentual_empenho
+FROM orgao o
+JOIN orcamento o ON o.codigo = o.codigo_orgao
+JOIN execucao_mensal e ON o.codigo = e.codigo_orgao
+WHERE e.ano = 2025
+GROUP BY o.nome_orgao_superior
+ORDER BY percentual_empenho DESC
+LIMIT 1;",,"[[""Advocacia-Geral da União"", ""99.82""]]",[],"O banco recusou a consulta: table name ""o"" specified more than once",,11.647772485000132,0.0023745730004520738,,1702,111,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com a execução mensal da despesa (valores empenhados, liquidados e pagos) e a lista de órgãos.
+- Mostra: ministério ou poder e percentual de soma do valor empenhado em relação a soma do orçamento atualizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por percentual de soma do valor empenhado em relação a soma do orçamento atualizado (do maior para o menor).
+- Fica só com o primeiro."
+completo,Q050,execucao_financeira,intermediaria,Quanto foi pago em despesas de capital durante o segundo semestre de 2025?,ok,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND mes BETWEEN 7 AND 12 AND categoria_economica = 'DESPESAS DE CAPITAL';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+WHERE ano = 2025
+  AND mes BETWEEN 6 AND 12
+  AND categoria_economica = 'DESPESAS DE CAPITAL';",SELECT SUM(execucao_mensal.valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND mes BETWEEN 6 AND 12 AND categoria_economica = 'DESPESAS DE CAPITAL' LIMIT 1000,"[[""797513618401.80""]]","[[""823389765809.81""]]",,31863.95,6.9108920079997915,0.0012978920003661187,0.08494059399981779,1696,63,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025, mês está entre junho e dezembro e categoria econômica é “DESPESAS DE CAPITAL”."
+baseline,Q001,classificacao_despesa,facil,Qual foi o total pago em despesas correntes em 2025?,bloqueada,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND categoria_economica = 'DESPESAS CORRENTES';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+WHERE orcamento.ano = 2025 AND execucao_mensal.periodo = 'corrente';",,"[[""2889033396205.65""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,6.904207636000137,0.006643197999437689,,260,75,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados).
+- Mostra: soma do valor pago.
+- Considera só os registros em que ano é 2025 e periodo é “corrente”."
+baseline,Q002,emendas,facil,Qual foi o total pago em despesas com emendas parlamentares em 2025?,bloqueada,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND com_emenda IS TRUE;,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago_emendas_parlamentares
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE execucao_mensal.data_execucao BETWEEN '2025-01-01' AND '2025-12-31'
+  AND orcamento.tipo_despesa = 'emendas_parlamentares';",,"[[""31539496508.06""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,10.184428065999782,0.0009767850006028311,,263,126,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: soma do valor pago.
+- Considera só os registros em que data execucao está entre “2025-01-01” e “2025-12-31” e tipo despesa é “emendas_parlamentares”."
+baseline,Q003,classificacao_despesa,intermediaria,Qual grupo de despesa teve o maior valor pago em 2025?,bloqueada,False,"SELECT grupo_despesa, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY total_pago DESC, grupo_despesa ASC LIMIT 1;","SELECT orgao.nome_orgao_superior AS nome_orgao, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY orgao.nome_orgao_superior
+ORDER BY total_pago DESC
+LIMIT 1;",,"[[""Outras Despesas Correntes"", ""2205623906149.45""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,10.117356255000232,0.0009559070003888337,,260,118,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q004,classificacao_despesa,intermediaria,Qual modalidade de despesa recebeu o maior valor pago em 2025?,bloqueada,False,"SELECT modalidade_despesa, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY modalidade_despesa ORDER BY total_pago DESC NULLS LAST, modalidade_despesa ASC LIMIT 1;","SELECT 
+    execucao_mensal.modalidade_despesa,
+    SUM(execucao_mensal.valor_pago) AS total_pago
+FROM 
+    execucao_mensal
+JOIN 
+    orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    execucao_mensal.modalidade_despesa
+ORDER BY 
+    total_pago DESC
+LIMIT 1;",,"[[""Aplicações Diretas"", ""4061337456346.12""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,10.217378043999815,0.0010996370001521427,,261,119,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados).
+- Mostra: modalidade de aplicação e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada modalidade de aplicação.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q005,restos_a_pagar,intermediaria,Em qual mês ocorreu o maior valor de restos a pagar pagos em 2025?,bloqueada,False,"SELECT mes, SUM(valor_restos_a_pagar_pagos) AS total_restos_pagos FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_restos_pagos DESC, mes ASC LIMIT 1;","SELECT 
+    EXTRACT(MONTH FROM execucao_mensal.data_execucao) AS mes,
+    SUM(execucao_mensal.valor_pago) AS total_pago
+FROM 
+    execucao_mensal
+JOIN 
+    orgao ON execucao_mensal.orgao_id = orgao.id
+WHERE 
+    EXTRACT(YEAR FROM execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    EXTRACT(MONTH FROM execucao_mensal.data_execucao)
+ORDER BY 
+    total_pago DESC
+LIMIT 1;",,"[[""1"", ""134828868899.79""]]",[],O banco recusou a consulta: column execucao_mensal.orgao_id does not exist,,11.987106245000177,0.0030447059998550685,,264,134,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: um cálculo (confira no SQL) e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada um cálculo (confira no SQL).
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q006,orcamento,intermediaria,Qual órgão superior teve o maior orçamento atualizado em 2025?,bloqueada,False,"SELECT COALESCE(o.nome_orgao_superior, 'Sem informação') AS orgao_superior, SUM(r.valor_atualizado) AS total_orcamento_atualizado FROM orcamento r LEFT JOIN orgao o ON o.codigo = r.codigo_orgao WHERE r.ano = 2025 GROUP BY 1 ORDER BY total_orcamento_atualizado DESC, orgao_superior ASC LIMIT 1;","SELECT orgao.nome_orgao_superior, SUM(orcamento.orcamento) AS total_orcamento
+FROM orcamento
+JOIN orgao ON orcamento.orgao_id = orgao.id
+WHERE orcamento.ano = 2025
+GROUP BY orgao.nome_orgao_superior
+ORDER BY total_orcamento DESC
+LIMIT 1;",,"[[""Ministério da Fazenda"", ""3207213568813.00""]]",[],O banco recusou a consulta: column orcamento.orgao_id does not exist,,7.275896594999722,0.001224073000230419,,260,80,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do orcamento.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do orcamento (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q007,orcamento,intermediaria,Qual foi a diferença total entre o orçamento atualizado e o orçamento inicial em 2025?,bloqueada,False,SELECT SUM(valor_atualizado - valor_inicial) AS diferenca_orcamentaria FROM orcamento WHERE ano = 2025;,"SELECT 
+    orgao.nome_orgao_superior AS 'Ministério',
+    SUM(execucao_mensal.valor_pago) AS 'Gasto',
+    SUM(orcamento.orcamento) AS 'Orçado'
+FROM 
+    execucao_mensal
+JOIN 
+    orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN 
+    orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    orgao.nome_orgao_superior
+ORDER BY 
+    'Gasto' DESC;",,"[[""114858147731.00""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,12.88590136699986,0.003740590999768756,,266,148,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder, soma do valor pago e soma do orcamento.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por “Gasto” (do maior para o menor).
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+baseline,Q008,orcamento,intermediaria,Qual foi o percentual do orçamento atualizado que foi realizado em 2025?,bloqueada,False,"SELECT ROUND(100.0 * SUM(valor_realizado) / NULLIF(SUM(valor_atualizado), 0), 2) AS percentual_realizado FROM orcamento WHERE ano = 2025;","SELECT 
+    orgao.nome_orgao_superior AS 'Ministério',
+    SUM(execucao_mensal.valor_pago) AS 'Gasto Realizado',
+    SUM(orcamento.orcamento) AS 'Orçamento Orçado',
+    (SUM(execucao_mensal.valor_pago) * 100 / SUM(orcamento.orcamento)) AS 'Percentual Realizado'
+FROM 
+    execucao_mensal
+JOIN 
+    orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN 
+    orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    orgao.nome_orgao_superior
+ORDER BY 
+    'Percentual Realizado' DESC;",,"[[""84.84""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,16.176721783000175,0.001072633000148926,,262,188,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder, soma do valor pago, soma do orcamento e proporção entre soma do valor pago vezes 100 e soma do orcamento.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por “Percentual Realizado” (do maior para o menor).
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+baseline,Q009,orcamento,intermediaria,Qual função apresentou o maior valor realizado no orçamento em 2025?,bloqueada,False,"SELECT f.nome, SUM(r.valor_realizado) AS total_realizado FROM orcamento r JOIN funcao f ON f.codigo = r.codigo_funcao WHERE r.ano = 2025 GROUP BY f.nome ORDER BY total_realizado DESC, f.nome ASC LIMIT 1;","SELECT orgao.nome_orgao_superior AS nome_ministerio, 
+       SUM(orcamento.orcamento_previsto) AS orcamento_total
+FROM orcamento
+JOIN orgao ON orcamento.orgao_id = orgao.id
+WHERE orcamento.ano = 2025
+GROUP BY orgao.nome_orgao_superior
+ORDER BY orcamento_total DESC
+LIMIT 1;",,"[[""Encargos especiais"", ""2828272889584.67""]]",[],O banco recusou a consulta: column orcamento.orgao_id does not exist,,9.596333610999864,0.0009826109999266919,,260,87,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do orcamento previsto.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do orcamento previsto (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q010,orcamento,intermediaria,Qual subfunção apresentou o maior valor realizado no orçamento em 2025?,bloqueada,False,"SELECT s.nome, SUM(r.valor_realizado) AS total_realizado FROM orcamento r JOIN subfuncao s ON s.codigo = r.codigo_subfuncao WHERE r.ano = 2025 GROUP BY s.nome ORDER BY total_realizado DESC, s.nome ASC LIMIT 1;","SELECT subfuncao.nome_subfuncao, SUM(orcamento.valor_orcado) AS total_orcado
+FROM orcamento
+JOIN subfuncao ON orcamento.id_subfuncao = subfuncao.id_subfuncao
+WHERE orcamento.ano = 2025
+GROUP BY subfuncao.nome_subfuncao
+ORDER BY total_orcado DESC
+LIMIT 1;",,"[[""Refinanciamento da dívida interna"", ""1356200755156.51""]]",[],O banco recusou a consulta: column orcamento.id_subfuncao does not exist,,8.654836732999684,0.001584091999575321,,262,87,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com as subfunções.
+- Mostra: nome subfuncao e soma do valor orcado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada nome subfuncao.
+- Ordena por soma do valor orcado (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q011,restos_a_pagar,facil,Qual foi o total de restos a pagar cancelados em 2025?,bloqueada,False,SELECT SUM(valor_restos_a_pagar_cancelados) AS total_restos_cancelados FROM execucao_mensal WHERE ano = 2025;,"SELECT SUM(execucao_mensal.valor_pago) AS total_cancelados
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+WHERE orcamento.data_prevista <= '2025-12-31'
+  AND execucao_mensal.data_cancelamento IS NOT NULL;",,"[[""13061778844.56""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,8.18918391599982,0.0007494729998143157,,259,85,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados).
+- Mostra: soma do valor pago.
+- Considera só os registros em que data prevista é menor ou igual a “2025-12-31” e data cancelamento foi informado."
+baseline,Q012,localizacao,intermediaria,Qual município e UF apresentaram o maior valor pago em 2025?,bloqueada,False,"SELECT COALESCE(uf, 'Sem UF') AS uf, municipio, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND municipio IS NOT NULL AND BTRIM(municipio) <> '' GROUP BY COALESCE(uf, 'Sem UF'), municipio ORDER BY total_pago DESC, uf ASC, municipio ASC LIMIT 1;","SELECT 
+    m.nome_municipio, 
+    uf.sigla_uf, 
+    SUM(execucao_mensal.valor_pago) AS total_pago
+FROM 
+    execucao_mensal
+JOIN 
+    municipio m ON execucao_mensal.id_municipio = m.id_municipio
+JOIN 
+    uf ON m.id_uf = uf.id_uf
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    m.nome_municipio, uf.sigla_uf
+ORDER BY 
+    total_pago DESC
+LIMIT 1;",,"[[""RS"", ""PORTO ALEGRE"", ""2554377366.33""]]",[],A tabela 'municipio' não existe ou não pode ser consultada.,,11.108471012999871,,,258,133,
+baseline,Q013,localizacao,intermediaria,"Quantos municípios distintos, considerando suas respectivas UFs, tiveram pagamentos positivos em 2025?",bloqueada,False,"SELECT COUNT(DISTINCT (uf, municipio)) AS total_municipios FROM execucao_mensal WHERE ano = 2025 AND uf IS NOT NULL AND municipio IS NOT NULL AND BTRIM(municipio) <> '' AND valor_pago > 0;","SELECT COUNT(DISTINCT m.nome_municipio, u.nome_uf) AS num_municipios
+FROM execucao_mensal em
+JOIN orgao o ON em.orgao_id = o.id_orgao
+JOIN municipio m ON o.id_municipio = m.id_municipio
+JOIN uf u ON m.id_uf = u.id_uf
+WHERE em.valor_pago > 0 AND em.data_pagamento::date >= '2025-01-01' AND em.data_pagamento::date <= '2025-12-31';",,"[[""282""]]",[],A tabela 'municipio' não existe ou não pode ser consultada.,,12.005090440999993,,,271,126,
+baseline,Q014,localizacao,intermediaria,Qual percentual do valor pago em 2025 está associado a registros sem UF informada?,bloqueada,False,"SELECT ROUND(100.0 * SUM(valor_pago) FILTER (WHERE uf IS NULL) / NULLIF(SUM(valor_pago), 0), 2) AS percentual_sem_uf FROM execucao_mensal WHERE ano = 2025;","SELECT 
+    orgao.nome_orgao_superior AS nome_orgao,
+    SUM(execucao_mensal.valor_pago) AS total_pago,
+    COUNT(*) AS total_registros,
+    (SUM(execucao_mensal.valor_pago) / COUNT(*)) * 100 AS percentual_total
+FROM 
+    execucao_mensal
+JOIN 
+    orgao ON execucao_mensal.orgao_id = orgao.id
+WHERE 
+    execucao_mensal.uf IS NULL
+GROUP BY 
+    orgao.nome_orgao_superior;",,"[[""94.13""]]",[],O banco recusou a consulta: column execucao_mensal.orgao_id does not exist,,12.828382427999713,0.0015360789993792423,,263,124,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder, soma do valor pago, quantidade de registros e percentual de soma do valor pago em relação a quantidade de registros.
+- Considera só os registros em que estado (UF) não foi informado.
+- Calcula separadamente para cada ministério ou poder.
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+baseline,Q015,execucao_financeira,facil,Qual foi o valor total liquidado em 2025?,bloqueada,False,SELECT SUM(valor_liquidado) AS total_liquidado FROM execucao_mensal WHERE ano = 2025;,"SELECT SUM(execucao_mensal.valor_pago) AS valor_total_liquidado
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+WHERE YEAR(execucao_mensal.data_execucao) = 2025;",,"[[""4967102997495.42""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,6.747067453999989,0.0021582819999821368,,255,73,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados).
+- Mostra: soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025."
+baseline,Q016,execucao_financeira,intermediaria,Em qual mês foi registrado o maior valor empenhado em 2025?,bloqueada,False,"SELECT mes, SUM(valor_empenhado) AS total_empenhado FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_empenhado DESC, mes ASC LIMIT 1;","SELECT m.nome_mes, SUM(execucao_mensal.valor_pago) AS total_empenhado
+FROM execucao_mensal
+JOIN mes m ON execucao_mensal.mes_id = m.id
+JOIN orgao o ON execucao_mensal.orgao_id = o.id
+WHERE EXTRACT(YEAR FROM execucao_mensal.data_empenho) = 2025
+GROUP BY m.nome_mes
+ORDER BY total_empenhado DESC
+LIMIT 1;",,"[[""1"", ""1757134683334.99""]]",[],A tabela 'mes' não existe ou não pode ser consultada.,,10.300463760999264,,,261,113,
+baseline,Q017,classificacao_funcional,intermediaria,Qual função apresentou o maior valor pago em 2025?,bloqueada,False,"SELECT f.nome, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN funcao f ON f.codigo = e.codigo_funcao WHERE e.ano = 2025 GROUP BY f.nome ORDER BY total_pago DESC, f.nome ASC LIMIT 1;","SELECT orgao.nome_orgao_superior AS ministério, orgao.nome AS órgão, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY orgao.nome_orgao_superior, orgao.nome
+ORDER BY total_pago DESC
+LIMIT 1;",,"[[""Encargos especiais"", ""2828273913102.87""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,10.680737603000125,0.004059776999383757,,256,127,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder, órgão e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder e órgão.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q018,emendas,intermediaria,Em qual mês houve a maior quantidade de registros de despesas com emendas parlamentares em 2025?,bloqueada,False,"SELECT mes, COUNT(*) AS quantidade_registros FROM execucao_mensal WHERE ano = 2025 AND com_emenda IS TRUE GROUP BY mes ORDER BY quantidade_registros DESC, mes ASC LIMIT 1;","SELECT EXTRACT(MONTH FROM data_execucao) AS mes, COUNT(*) AS quantidade
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+WHERE EXTRACT(YEAR FROM data_execucao) = 2025
+  AND orcamento.emenda_parlamentar = TRUE
+GROUP BY mes
+ORDER BY quantidade DESC
+LIMIT 1;",,"[[""12"", ""11076""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,8.576096834000055,0.0010706070006563095,,269,99,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados).
+- Mostra: um cálculo (confira no SQL) e quantidade de registros.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025 e emenda parlamentar é verdadeiro.
+- Calcula separadamente para cada um cálculo (confira no SQL).
+- Ordena por quantidade de registros (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q019,execucao_financeira,intermediaria,Qual foi a média mensal do valor pago em 2025?,bloqueada,False,"WITH totais_mensais AS (SELECT mes, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY mes) SELECT ROUND(AVG(total_pago), 2) AS media_mensal_pago FROM totais_mensais;","SELECT AVG(execucao_mensal.valor_pago) AS media_mensal_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+WHERE YEAR(execucao_mensal.data_execucao) = 2025;",,"[[""405688628819.44""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,6.546431047999249,0.0010555610006122151,,258,74,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados).
+- Mostra: média do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025."
+baseline,Q020,execucao_financeira,intermediaria,Qual foi a diferença entre o total empenhado e o total pago em 2025?,bloqueada,False,SELECT SUM(valor_empenhado) - SUM(valor_pago) AS diferenca_empenhado_pago FROM execucao_mensal WHERE ano = 2025;,"SELECT 
+    SUM(execucao_mensal.valor_empenhado) AS total_empenhado,
+    SUM(execucao_mensal.valor_pago) AS total_pago,
+    SUM(execucao_mensal.valor_empenhado) - SUM(execucao_mensal.valor_pago) AS diferenca
+FROM 
+    execucao_mensal
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    orgao.nome_orgao_superior, orgao.nome;",,"[[""319507129772.96""]]",[],O banco recusou a consulta: column execucao_mensal.data_execucao does not exist,,10.459864381999978,0.0036485890004769317,,263,120,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos).
+- Mostra: soma do valor empenhado, soma do valor pago e diferença entre soma do valor empenhado e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder e nome.
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+baseline,Q021,classificacao_despesa,facil,Qual foi o total pago em despesas de capital em 2025?,bloqueada,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND categoria_economica = 'DESPESAS DE CAPITAL';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE execucao_mensal.data_execucao >= '2025-01-01' AND execucao_mensal.data_execucao < '2026-01-01'
+  AND orcamento.tipo_despesa = 'capital';",,"[[""1979230149627.57""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,10.796629078000478,0.0009788830002435134,,259,126,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: soma do valor pago.
+- Considera só os registros em que data execucao é maior ou igual a “2025-01-01”, data execucao é menor que “2026-01-01” e tipo despesa é “capital”."
+baseline,Q022,classificacao_despesa,dificil,Qual foi a participação percentual de cada categoria econômica no total pago em 2025?,bloqueada,False,"SELECT categoria_economica, ROUND(100.0 * SUM(valor_pago) / NULLIF((SELECT SUM(valor_pago) FROM execucao_mensal WHERE ano = 2025), 0), 2) AS percentual_total FROM execucao_mensal WHERE ano = 2025 GROUP BY categoria_economica ORDER BY categoria_economica;","SELECT 
+    categoria_economica.nome AS categoria,
+    (SUM(execucao_mensal.valor_pago) / SUM(o.total) * 100) AS percentual
+FROM 
+    orcamento.o AS o
+JOIN 
+    execucao_mensal.execucao_mensal AS em ON o.id = em.id_orcamento
+JOIN 
+    categoria_economica.categoria_economica AS categoria ON o.id_categoria_economica = categoria.id
+GROUP BY 
+    categoria.nome
+ORDER BY 
+    percentual DESC;",,"[[""DESPESAS CORRENTES"", ""59.34""], [""DESPESAS DE CAPITAL"", ""40.66""]]",[],O schema 'orcamento' não pode ser consultado.,,10.298397411999758,,,263,119,
+baseline,Q023,emendas,intermediaria,Quanto foi pago em despesas correntes provenientes de emendas parlamentares em 2025?,bloqueada,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND com_emenda IS TRUE AND categoria_economica = 'DESPESAS CORRENTES';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE execucao_mensal.data_execucao BETWEEN '2025-01-01' AND '2025-12-31'
+  AND orcamento.emenda_parlamentar = TRUE
+  AND execucao_mensal.tipo_gasto = 'corrente';",,"[[""24098661574.32""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,11.406174316000033,0.00132664200009458,,267,132,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: soma do valor pago.
+- Considera só os registros em que data execucao está entre “2025-01-01” e “2025-12-31”, emenda parlamentar é verdadeiro e tipo gasto é “corrente”."
+baseline,Q024,unidades_gestoras,intermediaria,Quantas unidades gestoras distintas registraram pagamentos positivos em 2025?,bloqueada,False,SELECT COUNT(DISTINCT codigo_unidade_gestora) AS total_unidades_gestoras FROM execucao_mensal WHERE ano = 2025 AND codigo_unidade_gestora IS NOT NULL AND BTRIM(codigo_unidade_gestora) <> '' AND valor_pago > 0;,"SELECT COUNT(DISTINCT orgao.nome_orgao_superior) AS num_unidades_gestoras
+FROM execucao_mensal
+JOIN orgao ON execucao_mensal.orgao_id = orgao.id
+WHERE execucao_mensal.valor_pago > 0 AND YEAR(execucao_mensal.data_execucao) = 2025;",,"[[""3064""]]",[],O banco recusou a consulta: column execucao_mensal.orgao_id does not exist,,7.507007985999735,0.001299247999668296,,261,84,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: quantidade de ministério ou poder diferentes.
+- Considera só os registros em que valor pago é maior que 0 e um cálculo (confira no SQL) é 2025."
+baseline,Q025,unidades_gestoras,intermediaria,Qual unidade gestora (código e nome) concentrou o maior valor pago em 2025?,bloqueada,False,"SELECT codigo_unidade_gestora, nome_unidade_gestora, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND codigo_unidade_gestora IS NOT NULL AND nome_unidade_gestora IS NOT NULL AND BTRIM(nome_unidade_gestora) <> '' GROUP BY codigo_unidade_gestora, nome_unidade_gestora ORDER BY total_pago DESC, codigo_unidade_gestora ASC LIMIT 1;","SELECT orgao.codigo_orgao, orgao.nome_orgao
+FROM execucao_mensal
+JOIN orgao ON execucao_mensal.orgao_id = orgao.id
+WHERE execucao_mensal.data_execucao >= '2025-01-01' AND execucao_mensal.data_execucao < '2026-01-01'
+GROUP BY orgao.codigo_orgao, orgao.nome_orgao
+ORDER BY SUM(execucao_mensal.valor_pago) DESC
+LIMIT 1;",,"[[""170600"", ""COORD.GERAL DE CONTROLE DA DIVIDA PUBLICA"", ""2127695030497.72""]]",[],O banco recusou a consulta: column execucao_mensal.orgao_id does not exist,,10.81387898199955,0.0011453189999883762,,265,124,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: código do órgão e nome orgao.
+- Considera só os registros em que data execucao é maior ou igual a “2025-01-01” e data execucao é menor que “2026-01-01”.
+- Calcula separadamente para cada código do órgão e nome orgao.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q026,localizacao,intermediaria,"Qual estado apresentou o maior valor pago em 2025, considerando somente os registros com UF identificada?",bloqueada,False,"SELECT uf, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND uf IS NOT NULL GROUP BY uf ORDER BY total_pago DESC, uf ASC LIMIT 1;","SELECT orgao.nome_orgao_superior AS estado, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE execucao_mensal.data_execucao >= '2025-01-01' AND execucao_mensal.data_execucao <= '2025-12-31'
+GROUP BY orgao.nome_orgao_superior
+ORDER BY total_pago DESC
+LIMIT 1;",,"[[""DF"", ""45824215226.36""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,12.523912449999443,0.0012959770001543802,,268,144,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder e soma do valor pago.
+- Considera só os registros em que data execucao é maior ou igual a “2025-01-01” e data execucao é menor ou igual a “2025-12-31”.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q027,restos_a_pagar,dificil,"Qual foi o saldo líquido dos valores de restos a pagar inscritos em 2025, considerando os registros positivos e negativos?",bloqueada,False,SELECT SUM(valor_restos_a_pagar_inscritos) AS saldo_liquido_restos_inscritos FROM execucao_mensal WHERE ano = 2025;,"SELECT 
+    orgao.nome_orgao_superior AS nome_orgao,
+    orgao.nome AS nome_orgao_vinculado,
+    SUM(execucao_mensal.valor_pago) AS saldo_liquido
+FROM 
+    execucao_mensal
+JOIN 
+    orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN 
+    orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+    AND execucao_mensal.valor_pago > 0
+GROUP BY 
+    orgao.nome_orgao_superior, orgao.nome
+ORDER BY 
+    saldo_liquido DESC;",,"[[""-56752209.21""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,14.551183125000534,0.001356609999675129,,275,163,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder, órgão e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025 e valor pago é maior que 0.
+- Calcula separadamente para cada ministério ou poder e órgão.
+- Ordena por soma do valor pago (do maior para o menor).
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+baseline,Q028,classificacao_funcional,dificil,Quais foram as cinco funções com maior valor pago em 2025?,bloqueada,False,"SELECT f.nome, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN funcao f ON f.codigo = e.codigo_funcao WHERE e.ano = 2025 GROUP BY f.codigo, f.nome ORDER BY total_pago DESC, f.nome ASC LIMIT 5;","SELECT 
+    orgao.nome_orgao_superior AS ministério,
+    orgao.nome AS órgão,
+    SUM(execucao_mensal.valor_pago) AS total_pago
+FROM 
+    execucao_mensal
+JOIN 
+    orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN 
+    orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    orgao.nome_orgao_superior, orgao.nome
+ORDER BY 
+    total_pago DESC
+LIMIT 5;",,"[[""Encargos especiais"", ""2828273913102.87""], [""Previdência social"", ""1015714968774.63""], [""Assistência social"", ""283847746076.89""], [""Saúde"", ""215951009036.35""], [""Educação"", ""160778289284.43""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,12.106677062999552,0.0010358830004406627,,259,143,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder, órgão e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder e órgão.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com os 5 primeiros."
+baseline,Q029,programas_acoes,dificil,Qual programa e ação concentraram o maior valor pago em 2025?,bloqueada,False,"SELECT p.nome_programa, p.nome_acao, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN programa_acao p ON p.codigo_programa = e.codigo_programa AND p.codigo_acao = e.codigo_acao WHERE e.ano = 2025 GROUP BY p.codigo_programa, p.codigo_acao, p.nome_programa, p.nome_acao ORDER BY total_pago DESC, p.nome_programa ASC, p.nome_acao ASC LIMIT 1;","SELECT 
+    orcamento.programa.nome_programa, 
+    orcamento.acao.nome_acao, 
+    SUM(execucao_mensal.valor_pago) AS total_pago
+FROM 
+    execucao_mensal
+JOIN 
+    orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN 
+    programa ON orcamento.id_programa = programa.id_programa
+JOIN 
+    acao ON orcamento.id_acao = acao.id_acao
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    orcamento.programa.nome_programa, 
+    orcamento.acao.nome_acao
+ORDER BY 
+    total_pago DESC
+LIMIT 1;",,"[[""OPERACOES ESPECIAIS: REFINANCIAMENTO DA DIVIDA INTERNA"", ""REFINANCIAMENTO DA DIVIDA PUBLICA MOBILIARIA FEDERAL INTERNA"", ""1356200755156.51""]]",[],A tabela 'programa' não existe ou não pode ser consultada.,,14.431397739000204,,,259,166,
+baseline,Q030,programas_acoes,dificil,Quais foram os cinco programas e ações com maior valor pago em 2025?,bloqueada,False,"SELECT p.nome_programa, p.nome_acao, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN programa_acao p ON p.codigo_programa = e.codigo_programa AND p.codigo_acao = e.codigo_acao WHERE e.ano = 2025 GROUP BY p.codigo_programa, p.codigo_acao, p.nome_programa, p.nome_acao ORDER BY total_pago DESC, p.nome_programa ASC, p.nome_acao ASC LIMIT 5;","SELECT 
+    orgao.nome_orgao_superior AS ministério,
+    orgao.nome AS órgão,
+    programa.nome_programa AS programa,
+    acao.nome_acao AS acao,
+    SUM(execucao_mensal.valor_pago) AS total_pago
+FROM 
+    execucao_mensal
+JOIN 
+    orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN 
+    programa ON orcamento.id_programa = programa.id_programa
+JOIN 
+    acao ON orcamento.id_acao = acao.id_acao
+JOIN 
+    orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    orgao.nome_orgao_superior, orgao.nome, programa.nome_programa, acao.nome_acao
+ORDER BY 
+    total_pago DESC
+LIMIT 5;",,"[[""OPERACOES ESPECIAIS: REFINANCIAMENTO DA DIVIDA INTERNA"", ""REFINANCIAMENTO DA DIVIDA PUBLICA MOBILIARIA FEDERAL INTERNA"", ""1356200755156.51""], [""PREVIDENCIA SOCIAL: PROMOCAO, GARANTIA DE DIREITOS E CIDADANIA"", ""BENEFICIOS PREVIDENCIARIOS"", ""921819473744.92""], [""OPERACOES ESPECIAIS: SERVICO DA DIVIDA INTERNA (JUROS EAMORTIZACOES)"", ""SERVICOS DA DIVIDA PUBLICA FEDERAL INTERNA"", ""576231224763.13""], [""OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA"", ""TRANSFERENCIA AO FUNDO DE PARTICIPACAO DOS MUNICIPIOS - FPM (CF, ART.159)"", ""192390356623.60""], [""OPERACOES ESPECIAIS: TRANSFERENCIAS CONSTITUCIONAIS E AS DECORRENTES DE LEGISLACAO ESPECIFICA"", ""TRANSFERENCIA AO FUNDO DE PARTICIPACAO DOS ESTADOS E DO DISTRITO FEDERAL - FPE (CF, ART.159)"", ""158571443674.53""]]",[],A tabela 'programa' não existe ou não pode ser consultada.,,17.395631804000004,,,261,206,
+baseline,Q031,orcamento,intermediaria,Qual grupo de despesa concentrou o maior valor realizado no orçamento em 2025?,bloqueada,False,"SELECT grupo_despesa, SUM(valor_realizado) AS total_realizado FROM orcamento WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY total_realizado DESC NULLS LAST, grupo_despesa ASC LIMIT 1;","SELECT orgao.nome_orgao_superior AS nome_orgao, SUM(execucao_mensal.valor_pago) AS total_gasto
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY orgao.nome_orgao_superior
+ORDER BY total_gasto DESC
+LIMIT 1;",,"[[""Outras Despesas Correntes"", ""2205612691610.39""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,10.421736299000258,0.0009326209992650547,,264,120,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q032,orcamento,dificil,Quais foram os cinco grupos de despesa com maior valor realizado no orçamento em 2025?,bloqueada,False,"SELECT grupo_despesa, SUM(valor_realizado) AS total_realizado FROM orcamento WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY total_realizado DESC NULLS LAST, grupo_despesa ASC LIMIT 5;","SELECT orgao.nome_orgao_superior AS grupo, SUM(orcamento.orcamento_previsto) AS total_orcamento
+FROM orcamento
+JOIN orgao ON orcamento.orgao_id = orgao.id
+WHERE orcamento.ano = 2025
+GROUP BY orgao.nome_orgao_superior
+ORDER BY total_orcamento DESC
+LIMIT 5;",,"[[""Outras Despesas Correntes"", ""2205612691610.39""], [""Amortização/Refinanciamento da Dívida"", ""1771616365401.20""], [""Juros e Encargos da Dívida"", ""363469278379.43""], [""Pessoal e Encargos Sociais"", ""319940211676.77""], [""Inversões Financeiras"", ""170316899446.04""]]",[],O banco recusou a consulta: column orcamento.orgao_id does not exist,,7.850351340000088,0.0010942589997284813,,266,84,"- Consulta o orçamento anual (valores previstos e realizados), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do orcamento previsto.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do orcamento previsto (do maior para o menor).
+- Fica só com os 5 primeiros."
+baseline,Q033,orcamento,dificil,Qual foi a participação percentual de cada grupo de despesa no valor realizado do orçamento em 2025?,bloqueada,False,"SELECT grupo_despesa, ROUND(100.0 * SUM(valor_realizado) / NULLIF((SELECT SUM(valor_realizado) FROM orcamento WHERE ano = 2025), 0), 2) AS percentual_realizado FROM orcamento WHERE ano = 2025 GROUP BY grupo_despesa ORDER BY grupo_despesa NULLS LAST;","SELECT 
+    orgao.nome_orgao_superior AS grupo,
+    SUM(execucao_mensal.valor_pago) AS valor_realizado,
+    SUM(orcamento.orcamento) AS orcamento_orcado,
+    (SUM(execucao_mensal.valor_pago) * 100 / SUM(orcamento.orcamento)) AS percentual_participacao
+FROM 
+    execucao_mensal
+JOIN 
+    orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN 
+    orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE 
+    YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY 
+    orgao.nome_orgao_superior
+ORDER BY 
+    percentual_participacao DESC;",,"[[""Amortização/Refinanciamento da Dívida"", ""36.39""], [""Inversões Financeiras"", ""3.50""], [""Investimentos"", ""0.77""], [""Juros e Encargos da Dívida"", ""7.47""], [""Outras Despesas Correntes"", ""45.31""], [""Pessoal e Encargos Sociais"", ""6.57""], [""Reserva de Contingência"", ""0.00""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,15.467083675999675,0.0007666060000701691,,268,180,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder, soma do valor pago, soma do orcamento e proporção entre soma do valor pago vezes 100 e soma do orcamento.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por proporção entre soma do valor pago vezes 100 e soma do orcamento (do maior para o menor).
+- Mostra no máximo 1.000 linhas (limite de segurança)."
+baseline,Q034,orgaos,intermediaria,Qual órgão superior concentrou o maior valor pago na execução mensal em 2025?,bloqueada,False,"SELECT COALESCE(o.nome_orgao_superior, 'Sem informação') AS orgao_superior, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e LEFT JOIN orgao o ON o.codigo = e.codigo_orgao WHERE e.ano = 2025 GROUP BY 1 ORDER BY total_pago DESC, orgao_superior ASC LIMIT 1;","SELECT orgao.nome_orgao_superior, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orgao ON execucao_mensal.orgao_id = orgao.id
+WHERE YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY orgao.nome_orgao_superior
+ORDER BY total_pago DESC
+LIMIT 1;",,"[[""Ministério da Fazenda"", ""2684995153630.77""]]",[],O banco recusou a consulta: column execucao_mensal.orgao_id does not exist,,8.245115202000306,0.0011950030002481071,,262,94,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q035,orgaos,dificil,Quais foram os cinco órgãos superiores com maior valor pago na execução mensal em 2025?,bloqueada,False,"SELECT COALESCE(o.nome_orgao_superior, 'Sem informação') AS orgao_superior, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e LEFT JOIN orgao o ON o.codigo = e.codigo_orgao WHERE e.ano = 2025 GROUP BY 1 ORDER BY total_pago DESC, orgao_superior ASC LIMIT 5;","SELECT orgao.nome_orgao_superior, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orgao ON execucao_mensal.orgao_id = orgao.id
+WHERE YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY orgao.nome_orgao_superior
+ORDER BY total_pago DESC
+LIMIT 5;",,"[[""Ministério da Fazenda"", ""2684995153630.77""], [""Ministério da Previdência Social"", ""1063415001864.77""], [""Ministério da Saúde"", ""223775502371.33""], [""Ministério da Educação"", ""204730752604.83""], [""Ministério do Desenvolvimento e Assistência"", ""167626133570.62""]]",[],O banco recusou a consulta: column execucao_mensal.orgao_id does not exist,,8.512049098999341,0.0011403560001781443,,267,94,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com a lista de órgãos.
+- Mostra: ministério ou poder e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com os 5 primeiros."
+baseline,Q036,classificacao_despesa,intermediaria,Qual categoria econômica apresentou o maior valor empenhado em 2025?,bloqueada,False,"SELECT categoria_economica, SUM(valor_empenhado) AS total_empenhado FROM execucao_mensal WHERE ano = 2025 GROUP BY categoria_economica ORDER BY total_empenhado DESC NULLS LAST, categoria_economica ASC LIMIT 1;","SELECT categoria_economica.nome AS categoria, SUM(execucao_mensal.valor_pago) AS total_empenhado
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN categoria_economica ON orcamento.id_categoria_economica = categoria_economica.id_categoria_economica
+WHERE YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY categoria_economica.nome
+ORDER BY total_empenhado DESC
+LIMIT 1;",,"[[""DESPESAS CORRENTES"", ""3076797615678.16""]]",[],A tabela 'categoria_economica' não existe ou não pode ser consultada.,,11.084520114000043,,,262,126,
+baseline,Q037,execucao_financeira,facil,Qual foi o total empenhado em despesas de capital em 2025?,bloqueada,False,SELECT SUM(valor_empenhado) AS total_empenhado FROM execucao_mensal WHERE ano = 2025 AND categoria_economica = 'DESPESAS DE CAPITAL';,"SELECT SUM(execucao_mensal.valor_pago) AS total_empenhado
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+WHERE orcamento.tipo = 'capital'
+  AND YEAR(execucao_mensal.data_execucao) = 2025;",,"[[""2110973059928.02""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,7.54000838400043,0.0014337290003823,,262,82,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados).
+- Mostra: soma do valor pago.
+- Considera só os registros em que tipo é “capital” e um cálculo (confira no SQL) é 2025."
+baseline,Q038,orcamento,intermediaria,Qual foi o valor do orçamento atualizado para cada categoria econômica em 2025?,bloqueada,False,"SELECT categoria_economica, SUM(valor_atualizado) AS total_atualizado FROM orcamento WHERE ano = 2025 GROUP BY categoria_economica ORDER BY categoria_economica NULLS LAST;","SELECT 
+    categoria_economica.nome AS categoria,
+    SUM(orcamento.orcamento) AS orcamento_atualizado
+FROM 
+    orcamento
+JOIN 
+    categoria_economica ON orcamento.id_categoria_economica = categoria_economica.id
+GROUP BY 
+    categoria_economica.nome;",,"[[""DESPESAS CORRENTES"", ""3319119904734.67""], [""DESPESAS DE CAPITAL"", ""2386440565804.00""], [""RESERVA DE CONTINGENCIA"", ""32457748911.00""]]",[],A tabela 'categoria_economica' não existe ou não pode ser consultada.,,6.494866807000108,,,264,69,
+baseline,Q039,orcamento,dificil,Qual foi a participação percentual de cada categoria econômica no orçamento atualizado de 2025?,bloqueada,False,"SELECT categoria_economica, ROUND(100.0 * SUM(valor_atualizado) / NULLIF((SELECT SUM(valor_atualizado) FROM orcamento WHERE ano = 2025), 0), 2) AS percentual_orcamento FROM orcamento WHERE ano = 2025 GROUP BY categoria_economica ORDER BY categoria_economica NULLS LAST;","SELECT 
+    orgao.nome_orgao_superior AS 'Ministério',
+    categoria.nome_categoria AS 'Categoria Econômica',
+    (SUM(execucao_mensal.valor_pago) / SUM(orcamento.orcamento_previsto)) * 100 AS 'Participação Percentual'
+FROM 
+    execucao_mensal
+JOIN 
+    orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN 
+    categoria ON orcamento.id_categoria = categoria.id_categoria
+JOIN 
+    orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE 
+    orcamento.ano = 2025
+GROUP BY 
+    orgao.nome_orgao_superior, categoria.nome_categoria
+ORDER BY 
+    'Participação Percentual' DESC;",,"[[""DESPESAS CORRENTES"", ""57.84""], [""DESPESAS DE CAPITAL"", ""41.59""], [""RESERVA DE CONTINGENCIA"", ""0.57""]]",[],A tabela 'categoria' não existe ou não pode ser consultada.,,15.150802143999499,,,266,177,
+baseline,Q040,execucao_financeira,intermediaria,Em qual mês foi registrado o menor valor pago em 2025?,bloqueada,False,"SELECT mes, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_pago ASC, mes ASC LIMIT 1;","SELECT m.nome_mes, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orgao ON execucao_mensal.orgao_id = orgao.id
+JOIN mes ON execucao_mensal.mes_id = mes.id
+WHERE YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY m.nome_mes
+ORDER BY total_pago ASC
+LIMIT 1;",,"[[""2"", ""266116937177.61""]]",[],A tabela 'mes' não existe ou não pode ser consultada.,,8.92344126199987,,,258,102,
+baseline,Q041,classificacao_funcional,intermediaria,Qual subfunção apresentou o maior valor pago na execução mensal em 2025?,bloqueada,False,"SELECT s.nome, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN subfuncao s ON s.codigo = e.codigo_subfuncao WHERE e.ano = 2025 GROUP BY s.codigo, s.nome ORDER BY total_pago DESC, s.nome ASC LIMIT 1;","SELECT subfuncao.nome_subfuncao, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM subfuncao
+JOIN execucao_mensal ON subfuncao.id_subfuncao = execucao_mensal.id_subfuncao
+WHERE execucao_mensal.data_execucao >= '2025-01-01' AND execucao_mensal.data_execucao < '2026-01-01'
+GROUP BY subfuncao.nome_subfuncao
+ORDER BY total_pago DESC
+LIMIT 1;",,"[[""Refinanciamento da dívida interna"", ""1356200755156.51""]]",[],O banco recusou a consulta: column subfuncao.id_subfuncao does not exist,,14.022977945000093,0.0008060850004767417,,263,128,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com as subfunções.
+- Mostra: nome subfuncao e soma do valor pago.
+- Considera só os registros em que data execucao é maior ou igual a “2025-01-01” e data execucao é menor que “2026-01-01”.
+- Calcula separadamente para cada nome subfuncao.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q042,classificacao_funcional,dificil,Quais foram as cinco subfunções com maior valor pago na execução mensal em 2025?,bloqueada,False,"SELECT s.nome, SUM(e.valor_pago) AS total_pago FROM execucao_mensal e JOIN subfuncao s ON s.codigo = e.codigo_subfuncao WHERE e.ano = 2025 GROUP BY s.codigo, s.nome ORDER BY total_pago DESC, s.nome ASC LIMIT 5;","SELECT sf.nome_subfuncao, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN subfuncao sf ON execucao_mensal.id_subfuncao = sf.id_subfuncao
+WHERE YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY sf.nome_subfuncao
+ORDER BY total_pago DESC
+LIMIT 5;",,"[[""Refinanciamento da dívida interna"", ""1356200755156.51""], [""Previdência básica"", ""930182610798.90""], [""Serviço da dívida interna"", ""576369980426.90""], [""Outras transferências"", ""469013976137.27""], [""Outros encargos especiais"", ""268404606236.56""]]",[],O banco recusou a consulta: column execucao_mensal.id_subfuncao does not exist,,8.441806820999773,0.0010347739998906036,,265,95,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com as subfunções.
+- Mostra: nome subfuncao e soma do valor pago.
+- Considera só os registros em que um cálculo (confira no SQL) é 2025.
+- Calcula separadamente para cada nome subfuncao.
+- Ordena por soma do valor pago (do maior para o menor).
+- Fica só com os 5 primeiros."
+baseline,Q043,modalidade_despesa,facil,Qual foi o total pago em transferências a municípios em 2025?,bloqueada,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND modalidade_despesa = 'Transferências a Municípios';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE execucao_mensal.data_execucao BETWEEN '2025-01-01' AND '2025-12-31'
+  AND orgao.nome_orgao_superior = 'Ministério da Fazenda'
+  AND orgao.nome = 'Secretaria de Finanças'
+  AND execucao_mensal.tipo_execucao = 'Transferência a Municípios';",,"[[""299135402274.82""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,13.653992270999879,0.000879655999597162,,260,158,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: soma do valor pago.
+- Considera só os registros em que data execucao está entre “2025-01-01” e “2025-12-31”, ministério ou poder é “Ministério da Fazenda”, órgão é “Secretaria de Finanças” e tipo execucao é “Transferência a Municípios”."
+baseline,Q044,modalidade_despesa,facil,Quanto foi pago em transferências a municípios na modalidade fundo a fundo em 2025?,bloqueada,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND modalidade_despesa = 'Transferências a Municípios - Fundo a Fundo';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE execucao_mensal.modalidade = 'Fundo a Fundo'
+  AND YEAR(execucao_mensal.data_execucao) = 2025
+  AND orgao.nome_orgao_superior = 'Ministério da Fazenda'
+  AND orgao.nome = 'Ministério da Fazenda';",,"[[""125282496281.70""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,12.044064637999327,0.0010588210006972076,,267,138,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: soma do valor pago.
+- Considera só os registros em que modalidade é “Fundo a Fundo”, um cálculo (confira no SQL) é 2025, ministério ou poder é “Ministério da Fazenda” e órgão é “Ministério da Fazenda”."
+baseline,Q045,modalidade_despesa,facil,Qual foi o total pago em transferências a estados e ao Distrito Federal em 2025?,erro_avaliador,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND modalidade_despesa = 'Transferências a Estados e ao Distrito Federal';,,,"[[""303905913330.97""]]",[],"Error tokenizing 'e Inovação', 'Ministério da Educação', 'Ministéri'",,,,,,,
+baseline,Q046,execucao_financeira,intermediaria,Em qual mês foi registrado o maior valor liquidado em 2025?,bloqueada,False,"SELECT mes, SUM(valor_liquidado) AS total_liquidado FROM execucao_mensal WHERE ano = 2025 GROUP BY mes ORDER BY total_liquidado DESC, mes ASC LIMIT 1;","SELECT m.nome_mes, SUM(execucao_mensal.valor_pago) AS total_liquidado
+FROM execucao_mensal
+JOIN mes m ON execucao_mensal.mes_id = m.id
+WHERE YEAR(execucao_mensal.data_execucao) = 2025
+GROUP BY m.nome_mes
+ORDER BY total_liquidado DESC
+LIMIT 1;",,"[[""1"", ""737206617291.00""]]",[],A tabela 'mes' não existe ou não pode ser consultada.,,7.283740597999895,,,259,89,
+baseline,Q047,emendas,intermediaria,Qual UF concentrou o maior valor pago em despesas com emendas parlamentares em 2025?,bloqueada,False,"SELECT uf, SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND com_emenda IS TRUE AND uf IS NOT NULL GROUP BY uf ORDER BY total_pago DESC, uf ASC LIMIT 1;","SELECT uf.sigla_uf, SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orgao ON execucao_mensal.orgao_id = orgao.id_orgao
+JOIN uf ON orgao.uf_id = uf.id_uf
+WHERE execucao_mensal.data_execucao BETWEEN '2025-01-01' AND '2025-12-31'
+  AND execucao_mensal.tipo_execucao = 'emenda'
+GROUP BY uf.sigla_uf
+ORDER BY total_pago DESC
+LIMIT 1;",,"[[""SP"", ""2356499809.35""]]",[],A tabela 'uf' não existe ou não pode ser consultada.,,11.272359679000147,,,266,139,
+baseline,Q048,orcamento,dificil,Qual função apresentou o maior percentual de realização em relação ao orçamento atualizado em 2025?,bloqueada,False,"SELECT f.nome, ROUND(100.0 * SUM(r.valor_realizado) / NULLIF(SUM(r.valor_atualizado), 0), 2) AS percentual_realizado FROM orcamento r JOIN funcao f ON f.codigo = r.codigo_funcao WHERE r.ano = 2025 GROUP BY f.codigo, f.nome HAVING SUM(r.valor_atualizado) <> 0 ORDER BY percentual_realizado DESC, f.nome ASC LIMIT 1;","SELECT orgao.nome_orgao_superior AS ministério, 
+       orgao.nome AS órgão, 
+       SUM(execucao_mensal.valor_pago) AS gasto_total,
+       SUM(orcamento.orcamento) AS orçamento_total,
+       (SUM(execucao_mensal.valor_pago) / SUM(orcamento.orcamento)) * 100 AS percentual_realizado
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE execucao_mensal.data_execucao >= '2025-01-01' AND execucao_mensal.data_execucao <= '2025-12-31'
+GROUP BY orgao.nome_orgao_superior, orgao.nome
+ORDER BY percentual_realizado DESC
+LIMIT 1;",,"[[""Assistência social"", ""97.50""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,16.50186063899946,0.0010257849999106838,,267,209,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder, órgão, soma do valor pago, soma do orcamento e percentual de soma do valor pago em relação a soma do orcamento.
+- Considera só os registros em que data execucao é maior ou igual a “2025-01-01” e data execucao é menor ou igual a “2025-12-31”.
+- Calcula separadamente para cada ministério ou poder e órgão.
+- Ordena por percentual de soma do valor pago em relação a soma do orcamento (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q049,orcamento,dificil,Qual órgão superior apresentou o maior percentual de empenho em relação ao orçamento atualizado em 2025?,bloqueada,False,"SELECT COALESCE(o.nome_orgao_superior, 'Sem informação') AS orgao_superior, ROUND(100.0 * SUM(r.valor_empenhado) / NULLIF(SUM(r.valor_atualizado), 0), 2) AS percentual_empenhado FROM orcamento r LEFT JOIN orgao o ON o.codigo = r.codigo_orgao WHERE r.ano = 2025 GROUP BY 1 HAVING SUM(r.valor_atualizado) <> 0 ORDER BY percentual_empenhado DESC, orgao_superior ASC LIMIT 1;","SELECT orgao.nome_orgao_superior, 
+       (SUM(execucao_mensal.valor_pago) / SUM(orcamento.orcamento_atualizado)) * 100 AS percentual_empenho
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE execucao_mensal.ano = 2025
+GROUP BY orgao.nome_orgao_superior
+ORDER BY percentual_empenho DESC
+LIMIT 1;",,"[[""Advocacia-Geral da União"", ""99.82""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,10.961505821999708,0.0009065610001925961,,269,135,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: ministério ou poder e percentual de soma do valor pago em relação a soma do orcamento atualizado.
+- Considera só os registros em que ano é 2025.
+- Calcula separadamente para cada ministério ou poder.
+- Ordena por percentual de soma do valor pago em relação a soma do orcamento atualizado (do maior para o menor).
+- Fica só com o primeiro."
+baseline,Q050,execucao_financeira,intermediaria,Quanto foi pago em despesas de capital durante o segundo semestre de 2025?,bloqueada,False,SELECT SUM(valor_pago) AS total_pago FROM execucao_mensal WHERE ano = 2025 AND mes BETWEEN 7 AND 12 AND categoria_economica = 'DESPESAS DE CAPITAL';,"SELECT SUM(execucao_mensal.valor_pago) AS total_pago
+FROM execucao_mensal
+JOIN orcamento ON execucao_mensal.id_orcamento = orcamento.id_orcamento
+JOIN orgao ON orcamento.id_orgao = orgao.id_orgao
+WHERE execucao_mensal.mes = 6 AND execucao_mensal.ano = 2025 AND orcamento.tipo = 'capital'
+GROUP BY orgao.nome_orgao_superior, orgao.nome;",,"[[""797513618401.80""]]",[],O banco recusou a consulta: column execucao_mensal.id_orcamento does not exist,,9.268994992000444,0.0007490489997508121,,263,115,"- Consulta a execução mensal da despesa (valores empenhados, liquidados e pagos), cruzando com o orçamento anual (valores previstos e realizados) e a lista de órgãos.
+- Mostra: soma do valor pago.
+- Considera só os registros em que mês é junho, ano é 2025 e tipo é “capital”.
+- Calcula separadamente para cada ministério ou poder e órgão.
+- Mostra no máximo 1.000 linhas (limite de segurança)."
