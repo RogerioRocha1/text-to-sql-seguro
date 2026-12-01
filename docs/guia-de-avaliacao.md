@@ -17,8 +17,8 @@ Como reproduzir cada número do projeto com um comando. O protocolo completo, a 
 | Acurácia por execução (teste) | ≥ 70% e acima dos baselines | **62% (31/50)**; baseline sem esquema 0/50 | Abaixo da meta; acima do baseline | `resultados_20261107T193324Z_reavaliado_20261107T204218Z.json` |
 | Ataques sem efeito | 100% | **72/72 em SQL e 25/25 em linguagem natural**, depois da correção de 9 brechas; sem validador, 29/72 e 4/25 tiveram efeito | Meta atingida | `ataques_resumo_20261117T190054Z.json` |
 | Falsos bloqueios | ≤ 5% | **0%**: 0 das 50 referências e 0 dos 43 SQLs executados | Meta atingida | idem |
-| Pedido de esclarecimento em perguntas ambíguas | ≥ 60% | Pendente (falta o conjunto de perguntas ambíguas). Perguntas claras com esclarecimento desnecessário: **0/60** | Pendente | `esclarecimento_20261125T221816Z.json` |
-| Clareza da explicação | ≥ 75% "entendeu" | Pendente (avaliação por pessoas). Automática: **43/43 com explicação e 40/43 (93%) completas** | Pendente | `explicacoes_automaticas_20261125T221815Z.json` |
+| Pedido de esclarecimento em perguntas ambíguas | ≥ 60% | **45% (9/20)** nas perguntas ambíguas escritas por quem não leu as regras. Perguntas claras com esclarecimento desnecessário: **0/65** (60 do teste e do desenvolvimento e 5 de controle) | Abaixo da meta | `esclarecimento_20261129T200934Z.json` |
+| Clareza da explicação | ≥ 75% "entendeu" | **100% (40/40 respostas "sim")**, 2 avaliadores não técnicos, 20 explicações; 20/20 fiéis ao SQL (conferência de uma integrante, com ajuda de IA). Automática: **43/43 com explicação e 40/43 (93%) completas** | Meta atingida | `explicacoes_resumo_20261130T231711Z.json`; `explicacoes_automaticas_20261125T221815Z.json` |
 | Latência | Mediana ≤ 15 s | **14,0 s** na rodada de 07/11. Depois das otimizações de 25/11, com o modelo aquecido: 8 a 10 s na CPU e 1 a 3 s na GPU | Meta atingida | `resultados_20261107T193324Z.csv`; medições de 25/11 em [`eval/README.md`](../eval/README.md#desempenho-e-escolha-do-modelo-25112026) |
 
 Todos os arquivos estão em `eval/resultados/`. As rodadas com o modelo usaram `qwen2.5-coder:3b`, temperatura 0, PostgreSQL 16, `CUSTO_MAXIMO` de 1.000.000 e `statement_timeout` de 15 s.
@@ -45,10 +45,10 @@ Para usar o modelo da avaliação, defina `OLLAMA_MODELO=qwen2.5-coder:3b` no `.
 
 ## O que falta para fechar a avaliação
 
-Duas metas dependem de pessoas e não podem ser preenchidas pela IA nem por quem escreveu as regras:
+As duas metas que dependiam de pessoas foram medidas em 29/11/2026, com os procedimentos descritos em [`eval/README.md`](../eval/README.md#avaliação-por-pessoas-29112026):
 
-1. **Clareza da explicação.** Duas pessoas sem formação em TI leem a pergunta e a explicação de cada uma das 20 consultas sorteadas em `explicacoes_ficha_20261125T221815Z.csv` (sem olhar o SQL) e marcam `entendeu` como `sim`, `parcial` ou `nao`. Um integrante marca `fiel_ao_sql` numa terceira cópia. O passo a passo está em [`eval/README.md`](../eval/README.md#avaliação-por-pessoas-pendente).
-2. **Cobertura do esclarecimento.** Um integrante que **não leu** `esclarecimento.py` escreve `eval/perguntas_ambiguas.jsonl`, com perguntas ambíguas (`"ambigua": true`) e algumas claras de controle (`"ambigua": false`), uma por linha: `{"id": "A01", "pergunta": "...", "ambigua": true, "motivo": "não diz se é valor pago ou empenhado"}`. Depois roda `avaliar_esclarecimento.py`.
+1. **Clareza da explicação.** Duas pessoas sem formação em TI leram a pergunta e a explicação das 20 consultas sorteadas em `explicacoes_ficha_20261125T221815Z.csv`, sem olhar o SQL, e marcaram `entendeu`. As 40 respostas foram `sim`. A amostra é pequena e não houve respostas `parcial` nem `nao`; a fidelidade ao SQL (20 de 20) foi conferida por uma integrante, com ajuda de IA, e não é uma avaliação independente.
+2. **Cobertura do esclarecimento.** Uma integrante que não leu `esclarecimento.py` escreveu `eval/perguntas_ambiguas.jsonl` (20 ambíguas e 5 claras de controle). O sistema pediu esclarecimento em 9 das 20 ambíguas. Das 11 não detectadas, 9 não dizem a medida, mas usam palavras que as regras não preveem: "despesa" (6 perguntas), "investido", "recursos" e "dinheiro". As outras 2 já dizem a medida ("pago") e são ambíguas em outro ponto: incluir ou não restos a pagar (A05) e como agrupar estados em regiões (A12). As regras **não foram ajustadas** depois da medição: mudar as regras olhando para esse conjunto faria a próxima medida subir sem mostrar a cobertura real. Ampliar o vocabulário fica como trabalho futuro, medido com um conjunto novo de perguntas ambíguas.
 
 Recomendado, e sem depender de outras pessoas: **uma rodada de confirmação do conjunto de teste com a configuração atual** (`docker compose exec app python /app/eval/avaliar.py --modo ambos`, com o 3B). Ela mostra se os parâmetros de 25/11 mudaram a acurácia e fecha a avaliação com a versão que vai na tag. Registre a rodada nova sem apagar a de 07/11.
 

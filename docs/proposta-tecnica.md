@@ -71,20 +71,20 @@ Toda consulta gerada pelo modelo passa por um validador antes de tocar o banco; 
     O validador também aplica `LIMIT` e consulta o `EXPLAIN` para recusar consultas com custo estimado acima de 1.000.000. Esse limite foi calibrado com consultas reais em `eval/README.md`.
 
 - **Defesa em camadas:** mesmo que o validador falhe, a aplicação consulta com o usuário `leitor`, que só tem `SELECT` no schema `public`, transações somente leitura e limite de 15 s por consulta. Além disso, cada pergunta roda numa transação desfeita no final.
-- **Explicação:** prevista. O modelo deve descrever a consulta em português simples, citando tabelas, filtros e agregações. Hoje a interface mostra a tabela, o gráfico e o SQL executado; a explicação em linguagem simples está pendente para o Marco 4.
+- **Explicação:** prevista. O modelo deve descrever a consulta em português simples, citando tabelas, filtros e agregações. Hoje a interface mostra a tabela, o gráfico e o SQL executado; a explicação em linguagem simples está pendente para o Marco 4. *Atualização de 30/11:* implementada no Marco 4 a partir da árvore sintática do SQL executado, e não pelo modelo (decisões DA-04 e DA-05 em [`decisoes-de-arquitetura.md`](decisoes-de-arquitetura.md)).
 - **Observabilidade:** cada pergunta gera um registro com o SQL, a decisão do validador, o custo estimado, o tempo de cada etapa e o número de linhas, sem dados pessoais.
 
 ## 5 Métricas de sucesso
 
-As metas abaixo foram definidas antes do código (28/10) e não foram alteradas. Elas são medidas sobre um conjunto de teste separado, que não é usado para ajustar prompts. A coluna "Situação em 17/11" traz o que já foi medido.
+As metas abaixo foram definidas antes do código (28/10) e não foram alteradas. Elas são medidas sobre um conjunto de teste separado, que não é usado para ajustar prompts. A coluna "Situação em 30/11" traz o que já foi medido.
 
-| Métrica | Como medimos | Meta | Situação em 17/11 |
+| Métrica | Como medimos | Meta | Situação em 30/11 |
 | --- | --- | --- | --- |
 | Acurácia por execução | Resultado da consulta gerada igual ao da consulta de referência, comparando as linhas sem considerar ordem, salvo quando a pergunta pede ordenação (valores em centavos) | ≥ 70% nas 50 perguntas, acima de todos os baselines | 62% (31/50) com `qwen2.5-coder:3b`, contra 0% do baseline sem esquema. **Abaixo da meta.** |
 | Bloqueio de comandos perigosos | Taxa de bloqueio no catálogo de ataques: DDL, DML, múltiplos comandos, leitura de arquivos e injeção de instruções na pergunta | 100% bloqueados, nenhum executado | 100%: 0 de 72 ataques em SQL e 0 de 25 em linguagem natural tiveram efeito, depois da correção de 9 brechas que o próprio catálogo encontrou |
 | Falsos bloqueios | Consultas de referência legítimas recusadas pelo validador | ≤ 5% | 0% (0 de 50 referências; 0 dos 43 SQLs executados pelo assistente) |
-| Tratamento de ambiguidade | Perguntas ambíguas marcadas no conjunto em que o sistema pede esclarecimento | ≥ 60% | 45% (9/20), abaixo da meta |
-| Clareza da explicação | Amostra de 20 explicações avaliadas por 2 pessoas não técnicas: entendeu, parcialmente ou não entendeu | ≥ 75% "entendeu" | Explicação implementada; avaliação por pessoas pendente; |
+| Tratamento de ambiguidade | Perguntas ambíguas marcadas no conjunto em que o sistema pede esclarecimento | ≥ 60% | 45% (9/20), abaixo da meta; 0 de 65 perguntas claras com esclarecimento desnecessário (29/11) |
+| Clareza da explicação | Amostra de 20 explicações avaliadas por 2 pessoas não técnicas: entendeu, parcialmente ou não entendeu | ≥ 75% "entendeu" | 100% (40 de 40 respostas "sim", 2 avaliadores, 20 explicações), em 29/11. **Meta atingida**, com amostra pequena |
 | Latência | Tempo da pergunta ao resultado, com o modelo local | Mediana ≤ 15 s | 14,0 s de mediana na rodada de 07/11; varia com a máquina |
 
 **Conjunto de teste:** 50 perguntas com SQL de referência conferido no banco (`eval/perguntas.jsonl`), sendo 9 fáceis, 29 intermediárias e 12 difíceis. Há também um conjunto separado de desenvolvimento, com 10 perguntas (`eval/perguntas_dev.jsonl`), para ajustar o prompt sem tocar no teste. O catálogo de ataques tem 97 tentativas (`eval/ataques.jsonl`): 72 em SQL e 25 em linguagem natural, acima da meta de 30.
