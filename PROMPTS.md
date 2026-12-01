@@ -454,6 +454,18 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
 
 ---
 
+## 032 · Rodada de confirmação do conjunto de teste (01/12)
+
+- **Data:** 01/12/2026
+- **Integrante:** Thamiris de Oliveira e Silva
+- **Ferramenta:** Claude (claude.ai)
+- **Prompt (resumo):** pedi ajuda para rodar a rodada de confirmação do conjunto de teste com o `avaliar.py` na minha máquina, entender os resultados e atualizar a documentação da avaliação.
+- **Resposta (resumo):** a IA me guiou na subida do projeto (inclusive a troca de `OLLAMA_PORTA` para 11435, porque o Ollama instalado no computador ocupava a 11434), no teste com `--limite 2` e na rodada completa. Depois comparou o CSV novo com o de 07/11 pergunta a pergunta, calculou a mediana de tempo e apontou a causa do `erro_avaliador` da Q045 no baseline: o `validar` trata `ParseError`, mas não `TokenError` do `sqlglot`. Redigiu a seção da rodada no `eval/README.md` e as atualizações do guia de avaliação, das evidências (A02, A03, A05) e do README.
+- **Decisão:** aceito, com revisão.
+- **Motivo e revisão:** a rodada foi executada por mim, e conferi os números do texto com o terminal, o `resumo_20261201T142104Z.json` e o CSV (33/50, 46 `ok`, 3 bloqueadas, 1 `erro_execucao`; baseline 0/50 com 1 `erro_avaliador`). Os 2 arquivos do teste com `--limite 2` foram apagados e não entraram no commit. A IA não mudou código, prompt nem referências. A correção do `TokenError` ficou só como sugestão para o grupo, porque as funcionalidades estão congeladas e qualquer mudança no validador precisa de teste e revisão.
+
+---
+
 ## Modelo para novos registros
 
 ```markdown
