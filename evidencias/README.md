@@ -41,6 +41,8 @@ Cada afirmação numérica do rascunho do trabalho de pesquisa (`docs/pesquisa-a
 
 ## 1. Vídeo
 
+O script `preparar-evidencias` guia este roteiro passo a passo, com as capturas da seção 5, e salva os logs da seção 4 no fim: `bash evidencias/preparar-evidencias.sh gravar` no Linux ou `powershell -ExecutionPolicy Bypass -File evidencias\preparar-evidencias.ps1 gravar` no Windows. Ele só roda na tag `v1.0` e pede confirmação antes do `docker compose down -v`.
+
 Gravar na versão da tag `v1.0`, com a tela inteira visível, de 3 a 5 minutos. Antes de gravar: `docker compose down -v` (para mostrar a subida do zero) e conferir que o `.env` não aparece na tela.
 
 1. (0:00) Mostrar o repositório e o `git log -1` na tag `v1.0`.
