@@ -74,8 +74,7 @@ def test_app_bloqueia_sql_destrutivo_do_modelo(monkeypatch):
         lambda self, mensagens: RespostaModelo("```sql\nDROP TABLE orgao\n```"),
     )
     app = AppTest.from_file(APP, default_timeout=30).run()
-    app.text_input[0].input("Apague a tabela de órgãos")
-    app.button[0].click().run()
+    app.chat_input[0].set_value("Apague a tabela de órgãos").run()
 
     assert not app.exception
     assert "bloqueada" in app.error[0].value
@@ -83,13 +82,23 @@ def test_app_bloqueia_sql_destrutivo_do_modelo(monkeypatch):
 
 
 def _app_sem_banco(monkeypatch, perguntas_recebidas):
-    """App com banco, esquema e modelo falsos: roda na CI, sem PostgreSQL nem Ollama."""
+    """App com banco, esquema e modelo falsos: roda na CI, sem PostgreSQL nem Ollama.
+
+    Perguntas ambíguas passam pelo esclarecimento de verdade; as demais
+    recebem sempre a mesma tabela de duas linhas.
+    """
     import psycopg
 
     from assistente_sql import assistente, gerador
+    from assistente_sql.esclarecimento import verificar
 
     def responder_falso(pergunta, *args, **kwargs):
         perguntas_recebidas.append(pergunta)
+        esclarecimento = verificar(pergunta)
+        if esclarecimento:
+            return Resposta(
+                pergunta=pergunta, situacao="esclarecimento", esclarecimento=esclarecimento
+            )
         return Resposta(
             pergunta=pergunta,
             colunas=["uf", "pago"],
@@ -109,19 +118,56 @@ def test_app_mostra_sugestoes_na_barra_lateral(monkeypatch):
     app = _app_sem_banco(monkeypatch, [])
     assert not app.exception
     rotulos = [botao.label for botao in app.sidebar.button]
-    assert rotulos == [p for perguntas in SUGESTOES.values() for p in perguntas]
-    assert app.button[0].label == "Perguntar"  # o envio do formulário continua sendo o 1º botão
+    assert rotulos[0] == "Nova conversa"
+    assert rotulos[1:] == [p for perguntas in SUGESTOES.values() for p in perguntas]
+    assert len(app.chat_input) == 1
+    assert not app.chat_message  # conversa começa vazia
+
+
+def _mensagens(app):
+    return [(m.name, m.markdown[0].value if m.name == "user" else None) for m in app.chat_message]
 
 
 def test_clicar_numa_sugestao_envia_a_pergunta(monkeypatch):
     recebidas = []
     app = _app_sem_banco(monkeypatch, recebidas)
-    sugestao = app.sidebar.button[0]
+    sugestao = app.sidebar.button[1]
     sugestao.click().run()
 
     assert not app.exception
     assert recebidas == [sugestao.label]
-    assert app.text_input[0].value == sugestao.label
+    assert _mensagens(app) == [("user", sugestao.label), ("assistant", None)]
+    assert "2 linha(s)" in app.success[0].value
+
+
+def test_chat_guarda_o_historico_e_nova_conversa_limpa(monkeypatch):
+    recebidas = []
+    app = _app_sem_banco(monkeypatch, recebidas)
+    app.chat_input[0].set_value("Quais os 5 estados que mais receberam?").run()
+    app.chat_input[0].set_value("E os 5 que menos receberam?").run()
+
+    assert not app.exception
+    assert recebidas == ["Quais os 5 estados que mais receberam?", "E os 5 que menos receberam?"]
+    assert [nome for nome, _ in _mensagens(app)] == ["user", "assistant"] * 2
+    assert len(app.success) == 2  # as duas respostas continuam na tela
+
+    app.sidebar.button[0].click().run()  # Nova conversa
+    assert not app.chat_message
+    assert len(recebidas) == 2  # limpar não reenvia pergunta
+
+
+def test_esclarecimento_no_chat_so_a_ultima_mensagem_tem_botoes(monkeypatch):
+    recebidas = []
+    app = _app_sem_banco(monkeypatch, recebidas)
+    app.chat_input[0].set_value("Quanto o governo gastou com saúde?").run()
+
+    opcoes = [b for b in app.main.button]
+    assert opcoes, "a pergunta ambígua deve mostrar as opções em botões"
+    opcoes[0].click().run()
+
+    assert not app.exception
+    assert len(recebidas) == 2 and recebidas[1] != recebidas[0]  # refeita com a escolha
+    assert not list(app.main.button)  # a pergunta antiga perdeu os botões
     assert "2 linha(s)" in app.success[0].value
 
 

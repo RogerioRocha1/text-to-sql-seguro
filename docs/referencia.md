@@ -9,8 +9,9 @@ Endereço: <http://localhost:8501> (porta em `APP_PORTA`). Passo a passo com cap
 | Elemento | Quando aparece | O que mostra |
 | --- | --- | --- |
 | Aviso azul "Preparando o modelo" | Logo depois de abrir, enquanto o modelo carrega em segundo plano | Pode digitar; a primeira resposta espera o fim do preparo |
-| Campo "Sua pergunta" e botão **Perguntar** | Sempre | Texto livre em português; abaixo, três perguntas de exemplo |
-| Caixa azul com botões | Pergunta ambígua (`esclarecimento`) | A pergunta do assistente e uma opção por botão; clicar refaz a pergunta com a escolha |
+| Caixa de chat (rodapé) | Sempre | Texto livre em português, enviado com Enter; cada pergunta e resposta vira um balão, e as anteriores ficam na tela |
+| Barra lateral | Sempre | Botão **Nova conversa** (limpa o histórico) e perguntas sugeridas, que são enviadas com um clique |
+| Caixa azul com botões | Pergunta ambígua (`esclarecimento`) | A pergunta do assistente e uma opção por botão; clicar refaz a pergunta com a escolha. Só a última mensagem tem botões; nas anteriores, as opções aparecem como texto |
 | Faixa verde | `ok` | "Consulta executada: N linha(s)." |
 | Faixa vermelha | `bloqueada`, `erro_execucao`, `erro_modelo` | A situação e o motivo |
 | **O que a consulta faz** | Consulta aprovada pelo validador | Explicação em tópicos; se parte for técnica demais, um aviso para conferir o SQL |

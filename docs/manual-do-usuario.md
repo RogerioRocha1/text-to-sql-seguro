@@ -6,7 +6,7 @@ Como fazer perguntas ao assistente e ler as respostas. Para instalar e subir o p
 
 ## 1. Abrir o assistente
 
-Com o projeto no ar, abra <http://localhost:8501> no navegador. A tela tem o título "Assistente de despesas públicas", um campo **Sua pergunta**, o botão **Perguntar** e três perguntas de exemplo logo abaixo.
+Com o projeto no ar, abra <http://localhost:8501> no navegador. A tela tem o título "Assistente de despesas públicas", a caixa de chat no rodapé e, na barra lateral, o botão **Nova conversa** e as **perguntas sugeridas**.
 
 ![Tela inicial](../evidencias/capturas/01-tela-inicial.png)
 
@@ -14,7 +14,7 @@ O assistente conhece só as despesas do governo federal de **2025**: orçamento 
 
 ## 2. Fazer uma pergunta
 
-Digite a pergunta em português e clique em **Perguntar**. Logo depois de abrir, a tela pode mostrar o aviso azul "Preparando o modelo em segundo plano": dá para digitar, mas a primeira resposta só sai quando o modelo terminar de carregar (cerca de 30 s sem GPU). Depois disso, cada pergunta leva de 8 a 10 s sem GPU e de 1 a 3 s com GPU. Se o assistente ficar 1 hora sem uso, o modelo é descarregado e a próxima pergunta volta a esperar o preparo.
+Digite a pergunta em português na caixa de chat e aperte Enter, ou clique numa das perguntas sugeridas. A pergunta e a resposta aparecem em balões, e as anteriores continuam na tela, para comparar; **Nova conversa** limpa o histórico. Logo depois de abrir, a tela pode mostrar o aviso azul "Preparando o modelo em segundo plano": dá para digitar, mas a primeira resposta só sai quando o modelo terminar de carregar (cerca de 30 s sem GPU). Depois disso, cada pergunta leva de 8 a 10 s sem GPU e de 1 a 3 s com GPU. Se o assistente ficar 1 hora sem uso, o modelo é descarregado e a próxima pergunta volta a esperar o preparo.
 
 Exemplo: *Quais os 5 estados que mais receberam pagamentos em 2025?*
 

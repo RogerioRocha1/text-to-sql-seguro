@@ -49,13 +49,24 @@ def aquecer_modelo(config: Configuracao, esquema: str) -> threading.Thread:
 
 
 def _escolher(pergunta: str) -> None:
-    """Botão de esclarecimento ou de sugestão: a pergunta volta para o formulário."""
+    """Botão de esclarecimento ou de sugestão: a pergunta é enviada no próximo ciclo."""
     st.session_state["pergunta_escolhida"] = pergunta
 
 
+def _limpar_conversa() -> None:
+    st.session_state["historico"] = []
+
+
 def mostrar_sugestoes() -> None:
-    """Perguntas prontas na barra lateral: um clique preenche e envia a pergunta."""
+    """Perguntas prontas na barra lateral: um clique envia a pergunta ao chat."""
     with st.sidebar:
+        st.button(
+            "Nova conversa",
+            key="limpar_conversa",
+            on_click=_limpar_conversa,
+            icon=":material/refresh:",
+            width="stretch",
+        )
         st.header("Perguntas sugeridas")
         st.caption("Clique numa pergunta para enviá-la.")
         for grupo, perguntas in SUGESTOES.items():
@@ -72,9 +83,14 @@ def mostrar_sugestoes() -> None:
                     st.caption(NOTAS_RECURSOS[pergunta])
 
 
-def mostrar_esclarecimento(resposta) -> None:
+def mostrar_esclarecimento(resposta, ativa: bool) -> None:
+    """Pergunta de volta ao usuário. Só a última mensagem do chat mostra os botões:
+    nas anteriores eles refariam uma pergunta que a conversa já deixou para trás."""
     esclarecimento = resposta.esclarecimento
     st.info(esclarecimento.pergunta)
+    if not ativa:
+        st.caption("Opções: " + ", ".join(opcao.rotulo for opcao in esclarecimento.opcoes))
+        return
     colunas = st.columns(len(esclarecimento.opcoes))
     for i, (coluna, opcao) in enumerate(zip(colunas, esclarecimento.opcoes, strict=True)):
         coluna.button(
@@ -86,9 +102,9 @@ def mostrar_esclarecimento(resposta) -> None:
         )
 
 
-def mostrar_resposta(resposta) -> None:
+def mostrar_resposta(resposta, ativa: bool = True) -> None:
     if resposta.situacao == "esclarecimento":
-        mostrar_esclarecimento(resposta)
+        mostrar_esclarecimento(resposta, ativa)
         return
 
     situacao = SITUACOES.get(resposta.situacao, resposta.situacao)
@@ -153,33 +169,42 @@ def main() -> None:
             "a primeira resposta só sai quando ele terminar de carregar."
         )
 
-    escolhida = st.session_state.pop("pergunta_escolhida", None)
-    if escolhida:  # o usuário respondeu a um esclarecimento ou clicou numa sugestão
-        st.session_state["campo_pergunta"] = escolhida
-
-    with st.form("pergunta"):
-        pergunta = st.text_input(
-            "Sua pergunta", placeholder=SUGESTOES["Rankings (com gráfico)"][0], key="campo_pergunta"
-        )
-        enviada = st.form_submit_button("Perguntar") or bool(escolhida)
-    st.caption("Não sabe o que perguntar? Veja as perguntas sugeridas na barra lateral.")
     mostrar_sugestoes()
+    historico = st.session_state.setdefault("historico", [])
 
-    if enviada and pergunta.strip():
-        modelo = config.criar_modelo()
-        with (
-            st.spinner("Gerando e conferindo a consulta..."),
-            psycopg.connect(config.database_url_leitor) as conexao,
-        ):
-            resposta = responder(
-                pergunta.strip(),
-                modelo,
-                conexao,
-                esquema,
-                config.limite_linhas,
-                config.custo_maximo,
-            )
-        mostrar_resposta(resposta)
+    # Pergunta digitada no chat, ou escolhida num botão de sugestão ou de esclarecimento.
+    digitada = st.chat_input(SUGESTOES["Rankings (com gráfico)"][0])
+    escolhida = st.session_state.pop("pergunta_escolhida", None)
+    pergunta = (digitada or escolhida or "").strip()
+
+    if not historico and not pergunta:
+        st.caption("Não sabe o que perguntar? Veja as perguntas sugeridas na barra lateral.")
+
+    for i, anterior in enumerate(historico):
+        with st.chat_message("user"):
+            st.markdown(anterior.pergunta)
+        with st.chat_message("assistant"):
+            mostrar_resposta(anterior, ativa=not pergunta and i == len(historico) - 1)
+
+    if pergunta:
+        with st.chat_message("user"):
+            st.markdown(pergunta)
+        with st.chat_message("assistant"):
+            modelo = config.criar_modelo()
+            with (
+                st.spinner("Gerando e conferindo a consulta..."),
+                psycopg.connect(config.database_url_leitor) as conexao,
+            ):
+                resposta = responder(
+                    pergunta,
+                    modelo,
+                    conexao,
+                    esquema,
+                    config.limite_linhas,
+                    config.custo_maximo,
+                )
+            mostrar_resposta(resposta)
+        historico.append(resposta)
 
 
 main()
