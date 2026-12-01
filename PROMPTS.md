@@ -442,6 +442,18 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
 
 ---
 
+## 031 · Resultados de clareza e de esclarecimento na documentação e na pesquisa
+
+- **Data:** 30/11/2026
+- **Integrante:** Rogério Rocha
+- **Ferramenta:** Claude (Claude in Chrome)
+- **Prompt (resumo):** pedi para a IA continuar o projeto de onde parou e escrever direto no repositório, pela minha conta do GitHub aberta no navegador.
+- **Resposta (resumo):** a IA comparou a `main` com os documentos e encontrou a proposta técnica, o guia de avaliação e o rascunho da pesquisa ainda com clareza e esclarecimento como pendentes, embora os resultados de 29/11 já estivessem em `eval/README.md` e no índice de evidências. Atualizou esses três documentos com os números dos arquivos `explicacoes_resumo_20261130T231711Z.json` e `esclarecimento_20261129T200934Z.json`, corrigiu um link quebrado do guia e classificou as 11 perguntas ambíguas não detectadas pelas palavras usadas. Não mexeu no código nem nas regras de esclarecimento, e abriu um PR numa branch nova.
+- **Decisão:** aceito, pendente de revisão de outro integrante no PR.
+- **Motivo e revisão:** os números foram copiados dos arquivos de resultado, sem nova medição. A IA não ajustou `esclarecimento.py` depois de ver as perguntas que falharam, porque isso ajustaria o sistema ao próprio conjunto de avaliação; a ampliação do vocabulário ficou como trabalho futuro. A rodada de confirmação do conjunto de teste continua marcada como [PENDENTE] no rascunho, porque precisa do modelo e do banco rodando numa máquina do grupo.
+
+---
+
 ## Modelo para novos registros
 
 ```markdown
