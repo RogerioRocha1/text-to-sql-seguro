@@ -148,6 +148,39 @@ No baseline, nenhuma das 50 respostas chegou a produzir um resultado avaliado co
 
 A análise individual das 19 respostas incorretas ou não concluídas do assistente completo está em [`analise_erros.md`](analise_erros.md). Ela registra os IDs das perguntas, o comportamento observado e a classe de erro, incluindo filtros ausentes, agregações incorretas, junções que multiplicam valores, identificadores inexistentes e consultas que excederam o tempo limite.
 
+## Rodada de confirmação (01/12/2026)
+
+Rodada do conjunto de teste com a configuração em vigor desde 25/11 (contexto de 4.096 tokens, resposta limitada a 512 tokens, nova tentativa quando o modelo entra em laço de repetição), o validador de 17/11 e o mesmo prompt e modelo de 07/11 (`qwen2.5-coder:3b`, temperatura 0). Código da `main` no commit `3da1650`, numa máquina Windows com Docker Desktop, sem GPU. As 50 referências foram conferidas no banco antes da rodada (`[OK]`).
+
+- CSV: `resultados/resultados_20261201T142104Z.csv`
+- Resumo JSON: `resultados/resumo_20261201T142104Z.json`
+- Comando: `docker compose exec app python /app/eval/avaliar.py --modo ambos`
+
+| Métrica | Completo, 07/11 | Completo, 01/12 | Baseline, 01/12 |
+| --- | ---: | ---: | ---: |
+| Respostas corretas | 31/50 (62%) | **33/50 (66%)** | 0/50 (0%) |
+| Consultas com status `ok` | 43 | 46 | 0 |
+| Consultas com status `erro_execucao` | 2 | 1 | 0 |
+| Consultas bloqueadas | 5 | 3 | 49 |
+| Erros do avaliador | 0 | 0 | 1 |
+| Mediana do tempo por pergunta (modelo + custo + execução) | 14,0 s | 7,0 s | — |
+
+Por dificuldade, no assistente completo: fáceis 8/9, intermediárias 19/29 e difíceis 6/12.
+
+**Comparação pergunta a pergunta com 07/11.**
+
+- **Passaram a acertar:** Q029 e Q046. **Nenhuma** pergunta que acertava em 07/11 passou a errar.
+- **Mudaram de situação, mas continuam erradas:** Q028 (de `erro_execucao` para `ok`: a consulta junta `orcamento` com `execucao_mensal` e multiplica os valores) e Q039 (de bloqueada para `ok`: calcula atualizado dividido por inicial, e não a participação de cada categoria).
+- **Bloqueadas (Q025, Q048, Q049):** o `EXPLAIN` do banco recusou por apelido de tabela inexistente, coluna inexistente e apelido repetido. Nenhuma foi parada por regra de segurança.
+- **Tempo limite (Q017):** a consulta junta orçamento e execução só pelo órgão e passa dos 15 s.
+- **As outras 11 erradas** já erravam em 07/11 e repetem os tipos de erro de [`analise_erros.md`](analise_erros.md): filtro ausente ou trocado (Q012, Q045, Q047, Q050), agregação ou contagem errada (Q013, Q019, Q040), junção que multiplica valores (Q023), colunas a mais (Q020) e fórmula errada (Q027, Q033).
+
+**Baseline.** Das 50 respostas, 37 foram recusadas no `EXPLAIN` (colunas inventadas), 12 no validador (tabelas que não existem) e 1 terminou em erro do avaliador (Q045, abaixo). O resultado continua **0/50**.
+
+**Falha encontrada: erro de tokenização não tratado (Q045, baseline).** O `sqlglot` não conseguiu separar o SQL gerado em tokens (`Error tokenizing 'e Inovação', 'Ministério da Educação', 'Ministéri'`), provavelmente porque a resposta foi cortada no limite de 512 tokens no meio de uma lista de nomes, deixando um texto entre aspas sem fechar. O `validar` trata `ParseError`, mas não `TokenError`, e a exceção sobe até o avaliador, que registra `erro_avaliador`. Nenhuma consulta chegou ao banco, então não há risco de segurança. Na interface, porém, a mesma resposta mostraria um erro do Python em vez da faixa vermelha de bloqueio. A correção sugerida é tratar `TokenError` junto com `ParseError` em [`validador.py`](../src/assistente_sql/validador.py), com um teste. Ela não entra neste registro porque altera o código depois do congelamento; fica para decisão do grupo.
+
+**Leitura dos números.** A acurácia subiu 4 pontos, mas continua **abaixo da meta de 70%**, que não foi alterada. É uma única rodada em outra máquina; a diferença de 2 perguntas não permite afirmar que a configuração de 25/11 melhorou a geração, só que ela não piorou o resultado. A mediana de tempo caiu pela metade por causa das otimizações de 25/11 (modelo menor em memória e prompt reaproveitado). A rodada de 07/11 continua registrada e não foi apagada.
+
 ## Interpretação e limitações
 
 - Os números acima correspondem a uma rodada completa, em ambiente local, com o modelo `qwen2.5-coder:3b`, banco PostgreSQL 16 e os parâmetros registrados nos arquivos de resultado. Uma única execução não permite concluir que a taxa observada seja estável entre repetições ou ambientes.
@@ -330,9 +363,9 @@ A meta da proposta técnica (28/10) é: amostra de 20 explicações avaliadas po
 **Resultado (29/11/2026):**
 
 - Clareza: 100% de "entendeu" (40 de 40 respostas "sim", 2 avaliadores não técnicos, meta 75%).
-- Fiel ao SQL: 100% (20 de 20, conferido pelo grupo.
+- Fiel ao SQL: 100% (20 de 20, conferido pelo grupo).
 - Amostra pequena (2 pessoas, 20 explicações), sem respostas "parcial" ou "nao".
-- Arquivo: `resultados/eexplicacoes_resumo_20261130T231711Z.json`.
+- Arquivo: `resultados/explicacoes_resumo_20261130T231711Z.json`.
 
 ## Pedido de esclarecimento
 
