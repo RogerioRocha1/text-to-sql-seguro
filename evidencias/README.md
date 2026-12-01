@@ -4,7 +4,7 @@
 
 ## Situação das 8 evidências
 
-| # | Evidência | Obrigatória | Situação em 25/11/2026 | Onde fica |
+| # | Evidência | Obrigatória | Situação em 30/11/2026 | Onde fica |
 | --- | --- | --- | --- | --- |
 | 1 | Vídeo de 3 a 5 min subindo do zero e percorrendo o fluxo | Sim | **Pendente** (gravar na versão da tag `v1.0`) | `evidencias/video/` ou link no fim desta página · [roteiro](#1-vídeo) |
 | 2 | Execução verde da CI na tag `v1.0`, com link e captura | Sim | **Pendente** (a tag ainda não existe; a CI está verde na `main`, execução #34 de `ceec71c`) | `evidencias/ci/` · [como fazer](#2-integração-contínua) |
@@ -12,7 +12,7 @@
 | 4 | Logs com data e hora de uma execução completa | Sim | **Pendente** (gravar junto com o vídeo) | `evidencias/logs/` · [como fazer](#4-logs) |
 | 5 | Pelo menos 5 capturas de tela, com uma falha tratada | Não | **Pendente** | `evidencias/capturas/` · [lista](#5-capturas-de-tela) |
 | 6 | Pelo menos 3 casos de falha com a causa | Sim | **Pronta**: 3 casos em [casos-de-falha.md](casos-de-falha.md) e 19 em [`eval/analise_erros.md`](../eval/analise_erros.md) | |
-| 7 | Commits de todos e pull requests revisados por outro membro | Sim | **Atenção**: commits de todos os integrantes existem; o PR #4 foi aprovado sem revisor | [abaixo](#7-histórico-do-git) |
+| 7 | Commits de todos e pull requests revisados por outro membro | Sim | **Atenção**: commits de todos os integrantes existem; o PR #4 recebeu revisão posterior da Thallia, em 30/11/2026. | [abaixo](#7-histórico-do-git) |
 | 8 | Este índice | Sim | Pronto; atualizar quando as pendentes entrarem | |
 
 ## Afirmações da pesquisa e evidências
@@ -106,7 +106,7 @@ Usadas também no [manual do usuário](../docs/manual-do-usuario.md). Salve em `
 ## 7. Histórico do Git
 
 - Commits: todos os integrantes têm commits na `main` (`git shortlog -sne`). Rodrigo também aparece como `RodrigoRibeiroSantos` no commit `b3fac88` (explicado no README).
-- Pull requests: #1 (Thallia), #2 (Rodrigo), #3 (Thamiris) e #4 (Rogério), todos com merge. **O PR #4 não tem revisor**, o que contraria a regra de revisão cruzada. Sugestão: outro integrante deixa uma revisão no PR #4 (o GitHub permite revisar depois do merge), e todo PR novo, inclusive o do Marco 4, recebe aprovação de outro integrante antes do merge.
+- Pull requests: #1 (Thallia), #2 (Rodrigo), #3 (Thamiris) e #4 (Rogério), todos com merge. O PR #4 foi mergeado sem revisor e recebeu revisão posterior da Thallia em 30/11/2026 (o GitHub permite revisar depois do merge). Todo PR novo recebe aprovação de outro integrante antes do merge.
 
 ## Links
 
