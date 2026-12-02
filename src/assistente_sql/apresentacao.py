@@ -20,11 +20,14 @@ SITUACOES = {
 }
 
 # Barra lateral. As perguntas de "Rankings" e "Totais" acertaram na avaliação
-# (eval/perguntas.jsonl, rodada de 07/11) ou estão no roteiro do vídeo; as de
-# "Recursos" mostram o pedido de esclarecimento e o bloqueio de um ataque.
+# (eval/perguntas.jsonl, rodada de 07/11) ou foram conferidas à mão para o roteiro
+# do vídeo (a dos 5 estados, que não está no conjunto de teste: sem "UF informada",
+# o modelo põe os registros sem UF em 1º lugar; veja evidencias/casos-de-falha.md,
+# caso 5). As de "Recursos" mostram o pedido de esclarecimento e o bloqueio de um ataque.
 SUGESTOES: dict[str, list[str]] = {
     "Rankings (com gráfico)": [
-        "Quais os 5 estados que mais receberam pagamentos em 2025?",
+        "Quais os 5 estados que mais receberam pagamentos em 2025, "
+        "considerando só registros com UF informada?",
         "Quais foram os cinco órgãos superiores com maior valor pago na execução mensal em 2025?",
         "Quais foram os cinco programas e ações com maior valor pago em 2025?",
         "Quais foram os cinco grupos de despesa com maior valor realizado no orçamento em 2025?",
