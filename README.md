@@ -339,7 +339,7 @@ iniciar.sh            o mesmo atalho para Linux
 
 **Falta para a entrega final (até 02/12):**
 
-- [ ] Versão final do trabalho de pesquisa em `docs/pesquisa-abnt.pdf`, nome exigido pelo enunciado (hoje só existe o rascunho), depois da revisão do grupo.
+- [x] Versão final do trabalho de pesquisa em `docs/pesquisa-abnt.pdf` (e `docs/pesquisa-abnt.docx`), enviada em 02/12.
 - [x] Decisão (aceito, corrigido ou descartado) e motivo em todos os registros do `PROMPTS.md` (os que estavam em branco foram preenchidos em 02/12 a partir do histórico do Git).
 - [ ] Tag `v1.0` criada e enviada, com commits de todos os integrantes. Commits feitos depois da tag não são considerados, então ela vem por último.
 - [ ] Link e captura da execução verde da CI na tag `v1.0` em `evidencias/ci/` e no [índice de evidências](evidencias/README.md#2-integração-contínua) (evidência 2).
