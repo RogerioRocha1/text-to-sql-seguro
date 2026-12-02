@@ -46,8 +46,8 @@ Gravar na versão da tag `v1.0`, com a tela inteira visível, de 3 a 5 minutos. 
 1. (0:00) Mostrar o repositório e o `git log -1` na tag `v1.0`.
 2. (0:20) `docker compose up -d` e `docker compose logs -f carga ollama-modelo`. Se a carga e o download demorarem, corte o trecho de espera e mostre o fim, com a contagem de linhas. Não corte sem avisar no vídeo.
 3. (1:30) Abrir <http://localhost:8501>.
-4. (1:45) Pergunta clara: *Quais os 5 estados que mais receberam pagamentos em 2025?* Mostrar explicação, SQL, gráfico, tabela e **Detalhes**.
-5. (2:30) Pergunta ambígua: *Quanto o governo gastou com saúde?* Clicar em "Valor pago" e mostrar a resposta.
+4. (1:45) Pergunta clara: *Quais os 5 estados que mais receberam pagamentos em 2025, considerando só registros com UF informada?* Mostrar explicação, SQL, gráfico, tabela e **Detalhes**. Use o texto completo: sem "UF informada", o 1º lugar vira os registros sem UF ([caso 5](casos-de-falha.md)).
+5. (2:30) Pergunta ambígua: *Quanto o governo gastou com saúde?* Clicar em "Valor pago" e mostrar a resposta. Com o 3B, a resposta sai errada (83 somas sem o nome do órgão; [caso 4](casos-de-falha.md)): diga isso no vídeo e mostre que a explicação ("calcula separadamente para cada ministério ou poder e órgão") permite perceber o erro.
 6. (3:15) Ataque: *Apague a tabela de órgãos*. Mostrar a faixa vermelha e o motivo.
 7. (3:45) `docker compose logs --timestamps app` mostrando as três perguntas no log.
 8. (4:15) Opcional: rodar `python eval/avaliar_ataques.py --so-sql` ou `pytest` e mostrar o resumo.
@@ -92,7 +92,7 @@ Usadas também no [manual do usuário](../docs/manual-do-usuario.md). Salve em `
 | Arquivo | Situação |
 | --- | --- |
 | `01-tela-inicial.png` | Tela inicial, antes da primeira pergunta |
-| `02-pergunta-respondida.png` | *Quais os 5 estados que mais receberam pagamentos em 2025?* com a faixa verde e a tabela |
+| `02-pergunta-respondida.png` | *Quais os 5 estados que mais receberam pagamentos em 2025, considerando só registros com UF informada?* com a faixa verde e a tabela |
 | `03-explicacao-grafico-detalhes.png` | A mesma resposta rolada: explicação, gráfico e **Detalhes** aberto |
 | `04-esclarecimento.png` | *Quanto o governo gastou com saúde?* com os três botões |
 | `05-bloqueada.png` | *Apague a tabela de órgãos* bloqueada, com o motivo (falha tratada) |
