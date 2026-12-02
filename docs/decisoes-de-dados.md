@@ -1,6 +1,6 @@
 # Decisões de dados
 
-## Órgãos sem código na execução da despesa (proposta)
+## Órgãos sem código na execução da despesa
 
 **Situação.** Ao varrer os 13 arquivos do Portal da Transparência (o orçamento anual e os 12 arquivos mensais de execução), encontramos lançamentos de execução sem órgão informado. Conferindo no banco depois da carga:
 
@@ -13,7 +13,7 @@
 2. *Deixar o órgão vazio (NULL).* Quebraria a ligação com a tabela `orgao` (chave estrangeira) e faria essas linhas sumirem em qualquer `JOIN`.
 3. *Normalizar para "Sem informação" (escolhida).* Onde o código ou o nome do órgão vem vazio, a carga preenche o código `-1` e o nome "Sem informação". O órgão `-3` mantém o código e ganha o nome "Sem informação". Nenhum valor é perdido e as linhas continuam ligadas à tabela `orgao`.
 
-**Decisão proposta.** Adotar a alternativa 3. A normalização é feita na carga (`TRANSFORMAR`, em `esquema.py`).
+**Decisão.** Adotar a alternativa 3. A normalização é feita na carga (`TRANSFORMAR`, em `esquema.py`).
 
 **Consequências.**
 
@@ -22,4 +22,4 @@
 - Como essas linhas só têm valores de restos a pagar, perguntas sobre valor pago ou empenhado por órgão não são afetadas por elas. Perguntas sobre restos a pagar são.
 - O comentário da coluna `orgao.codigo` já avisa que códigos negativos indicam órgão não informado.
 
-**Pendente de confirmação do grupo.** Aprovar ou ajustar a decisão. Se aprovada, registrar o resultado na interação 003 do `PROMPTS.md`.
+**Resultado.** Adotada: a normalização está na carga desde o Marco 2 e foi registrada na interação 003 do `PROMPTS.md`.
