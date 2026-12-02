@@ -478,6 +478,18 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
 
 ---
 
+## 034 · Apresentação do resultado e TokenError no validador
+
+- **Data:** 01/12/2026
+- **Integrante:** Rogério Rocha (conta do GitHub usada no navegador)
+- **Ferramenta:** Claude (Claude in Chrome e ambiente de nuvem)
+- **Prompt (resumo):** foi pedido à IA que apontasse melhorias para o projeto e, depois, que fizesse as que não mudam a avaliação.
+- **Resposta (resumo):** a IA mudou só a apresentação do resultado e um tratamento de erro do validador: categoria nula aparece como "Sem UF (nacional)" (ou "Não informado") em vez de "None"; o gráfico de barras segue a ordem do ranking; a tabela mostra valores com casas decimais no formato do navegador (no Brasil, 1.234,56) e o eixo e a dica do gráfico usam o padrão brasileiro; e o validador passou a tratar `TokenError` do sqlglot como SQL inválido, como sugerido no `eval/README.md` depois da rodada de 01/12. Acrescentou 6 testes (265 passaram com o banco) e conferiu a tela com o app rodando.
+- **Decisão:** aceito, pendente de revisão de outro integrante no PR.
+- **Motivo e revisão:** nada muda no prompt, no gerador, nas regras do validador nem no esclarecimento, e o avaliador não usa o código da apresentação, então a acurácia e os resultados dos ataques continuam valendo. A correção do `TokenError` só troca uma exceção sem tratamento pela mensagem de SQL inválido; nenhuma consulta que era aceita passa a ser recusada.
+
+---
+
 ## Modelo para novos registros
 
 ```markdown
