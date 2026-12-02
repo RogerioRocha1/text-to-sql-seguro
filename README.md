@@ -335,7 +335,7 @@ iniciar.sh            o mesmo atalho para Linux
 - [x] Marco 1 · proposta técnica, repositório e CI rodando testes
 - [x] Marco 2 · carga dos dados, fluxo ponta a ponta no Streamlit, Docker Compose
 - [x] Marco 3 · MVP completo, 50 perguntas de referência, catálogo de ataques, baselines ([resultados](eval/README.md))
-- [ ] Marco 4 · avaliação concluída, documentação técnica e evidências. Feito: explicação da consulta e pedido de esclarecimento (funcionalidades congeladas), [documentação técnica completa](docs/README.md), [índice de evidências](evidencias/README.md), rascunho da pesquisa (`docs/pesquisa-abnt-rascunho.pdf`), avaliação da clareza das explicações, conjunto de perguntas ambíguas (`eval/perguntas_ambiguas.jsonl`) e rodada de confirmação do conjunto de teste em 01/12 (33/50, 66%). Falta: tag `v1.0` com a execução da CI, vídeo, logs, capturas de tela e revisão do rascunho pelo grupo ([situação de cada evidência](evidencias/README.md#situação-das-8-evidências))
+- [ ] Marco 4 · avaliação concluída, documentação técnica e evidências. Feito: explicação da consulta e pedido de esclarecimento (funcionalidades congeladas), [documentação técnica completa](docs/README.md), [índice de evidências](evidencias/README.md), rascunho da pesquisa (`docs/pesquisa-abnt-rascunho.pdf`), avaliação da clareza das explicações, conjunto de perguntas ambíguas (`eval/perguntas_ambiguas.jsonl`) e rodada de confirmação do conjunto de teste em 01/12 (33/50, 66%). Vídeo, logs e capturas de tela em `evidencias/` (02/12). Falta: tag `v1.0` com a execução da CI e revisão do rascunho pelo grupo ([situação de cada evidência](evidencias/README.md#situação-das-8-evidências))
 
 ## Integrantes e contribuição
 
