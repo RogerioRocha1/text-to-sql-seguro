@@ -6,12 +6,12 @@
 
 | # | Evidência | Obrigatória | Situação em 30/11/2026 | Onde fica |
 | --- | --- | --- | --- | --- |
-| 1 | Vídeo de 3 a 5 min subindo do zero e percorrendo o fluxo | Sim | **Pendente** (gravar na versão da tag `v1.0`) | `evidencias/video/` ou link no fim desta página · [roteiro](#1-vídeo) |
+| 1 | Vídeo de 3 a 5 min subindo do zero e percorrendo o fluxo | Sim | **Pronta**: [`video/demonstracao.mp4`](video/demonstracao.mp4), cerca de 3 min, gravado em 02/12/2026 com o código da `main` congelado (commit `747dd3c`), subindo do zero com `docker compose down -v` e `docker compose up -d` | `evidencias/video/` · [roteiro](#1-vídeo) |
 | 2 | Execução verde da CI na tag `v1.0`, com link e captura | Sim | **Pendente** (a tag ainda não existe; a CI está verde na `main`, execução #34 de `ceec71c`) | `evidencias/ci/` · [como fazer](#2-integração-contínua) |
 | 3 | Resultados da avaliação com o comando que os regera | Sim | **Pronta** | [tabela abaixo](#3-resultados-da-avaliação) |
-| 4 | Logs com data e hora de uma execução completa | Sim | **Pendente** (gravar junto com o vídeo) | `evidencias/logs/` · [como fazer](#4-logs) |
-| 5 | Pelo menos 5 capturas de tela, com uma falha tratada | Não | **Pendente** | `evidencias/capturas/` · [lista](#5-capturas-de-tela) |
-| 6 | Pelo menos 3 casos de falha com a causa | Sim | **Pronta**: 3 casos em [casos-de-falha.md](casos-de-falha.md) e 19 em [`eval/analise_erros.md`](../eval/analise_erros.md) | |
+| 4 | Logs com data e hora de uma execução completa | Sim | **Pronta**: [`logs/carga.log`](logs/carga.log) e [`logs/app.log`](logs/app.log), da mesma execução do vídeo (horários em UTC) | `evidencias/logs/` · [como fazer](#4-logs) |
+| 5 | Pelo menos 5 capturas de tela, com uma falha tratada | Não | **Pronta**: capturas da mesma sessão do vídeo, incluindo a consulta bloqueada (falha tratada) | `evidencias/capturas/` · [lista](#5-capturas-de-tela) |
+| 6 | Pelo menos 3 casos de falha com a causa | Sim | **Pronta**: 5 casos em [casos-de-falha.md](casos-de-falha.md) e 19 em [`eval/analise_erros.md`](../eval/analise_erros.md) | |
 | 7 | Commits de todos e pull requests revisados por outro membro | Sim | **Atenção**: commits de todos os integrantes existem; o PR #4 recebeu revisão posterior da Thallia, em 30/11/2026. | [abaixo](#7-histórico-do-git) |
 | 8 | Este índice | Sim | Pronto; atualizar quando as pendentes entrarem | |
 
@@ -111,5 +111,5 @@ Usadas também no [manual do usuário](../docs/manual-do-usuario.md). Salve em `
 
 ## Links
 
-- Vídeo: (pendente)
+- Vídeo: [`evidencias/video/demonstracao.mp4`](video/demonstracao.mp4)
 - Execução da CI na tag `v1.0`: (pendente)
