@@ -490,6 +490,18 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
 
 ---
 
+## 035 · Vídeo, logs e capturas de tela das evidências (02/12)
+
+- **Data:** 02/12/2026
+- **Integrante:** Thamiris de Oliveira e Silva
+- **Ferramenta:** Claude (claude.ai)
+- **Prompt (resumo):** pedi um roteiro passo a passo para gravar o vídeo, salvar os logs e tirar as capturas na versão final, e ajuda para atualizar o índice de evidências.
+- **Resposta (resumo):** a IA montou o roteiro (subida do zero com `docker compose down -v`, perguntas da barra lateral, falas sugeridas e a ordem vídeo, capturas e logs), explicou como salvar os logs em UTF-8 no PowerShell (`[Console]::OutputEncoding` e `Out-File -Encoding utf8`) e sugeriu remover do `app.log` a linha "External URL", que mostrava o IP público da rede. Também redigiu as atualizações do `evidencias/README.md`, do `eval/README.md` (falha da Q045 corrigida no PR #17) e do andamento no `README.md`.
+- **Decisão:** aceito, com correções.
+- **Motivo e revisão:** gravei o vídeo, tirei as capturas e gerei os logs na minha máquina, com o código da `main` no commit `747dd3c`. Na primeira gravação, digitei "Valor pago" no campo em vez de clicar no botão do esclarecimento; o modelo gerou um SQL inválido e o banco recusou a consulta. Mantive o trecho no vídeo com uma legenda explicando o que aconteceu e gravei um trecho extra com o fluxo certo, o ano indisponível, os testes e os resultados, porque a primeira versão tinha 2:17, abaixo dos 3 minutos pedidos. Conferi que o vídeo, as capturas e os logs não mostram senhas nem o `.env`.
+
+---
+
 ## Modelo para novos registros
 
 ```markdown
