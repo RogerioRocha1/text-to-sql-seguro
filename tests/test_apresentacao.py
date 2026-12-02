@@ -8,7 +8,16 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from assistente_sql.apresentacao import SUGESTOES, escolher_grafico, para_tabela
+from assistente_sql.apresentacao import (
+    ROTULO_NULO,
+    ROTULO_UF_NULA,
+    SUGESTOES,
+    Grafico,
+    colunas_decimais,
+    escolher_grafico,
+    montar_grafico,
+    para_tabela,
+)
 from assistente_sql.assistente import Resposta
 from conftest import URL_LEITOR, banco
 
@@ -35,6 +44,37 @@ def test_para_tabela_renomeia_colunas_repetidas():
 def test_para_tabela_mantem_nulos():
     tabela = _tabela(["total"], [(None,)])
     assert tabela["total"].isna().all()
+
+
+def test_para_tabela_rotula_uf_nula():
+    tabela = _tabela(["uf", "pago"], [(None, Decimal(9)), ("DF", Decimal(2))])
+    assert tabela["uf"].tolist() == [ROTULO_UF_NULA, "DF"]
+    assert escolher_grafico(tabela).eixo_x == "uf"  # continua sendo categoria
+
+
+def test_para_tabela_rotula_outra_categoria_nula():
+    tabela = _tabela(["municipio", "pago"], [("Campinas", Decimal(1)), (None, Decimal(2))])
+    assert tabela["municipio"].tolist() == ["Campinas", ROTULO_NULO]
+
+
+def test_colunas_decimais_deixa_inteiros_de_fora():
+    tabela = _tabela(["ano", "mes", "pago", "pct"], [(2025, 1, Decimal("10.5"), Decimal("1.25"))])
+    assert colunas_decimais(tabela) == ["pago", "pct"]
+
+
+def test_grafico_de_barras_segue_a_ordem_do_ranking():
+    tabela = _tabela(["uf", "pago"], [("SP", Decimal(3)), ("DF", Decimal(2)), ("AC", Decimal(1))])
+    spec = montar_grafico(tabela, escolher_grafico(tabela)).to_dict()
+    assert spec["mark"]["type"] == "bar"
+    assert spec["encoding"]["y"]["sort"] == ["SP", "DF", "AC"]
+    assert "labelExpr" in spec["encoding"]["x"]["axis"]
+
+
+def test_grafico_de_linha_por_mes():
+    tabela = _tabela(["mes", "pago"], [(1, Decimal(2)), (2, Decimal(3))])
+    spec = montar_grafico(tabela, Grafico("linha", "mes", "pago")).to_dict()
+    assert spec["mark"]["type"] == "line"
+    assert spec["encoding"]["x"]["field"] == "mes"
 
 
 @pytest.mark.parametrize(
