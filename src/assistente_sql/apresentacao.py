@@ -5,11 +5,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
+import altair as alt
 import pandas as pd
 
 from assistente_sql.assistente import Resposta
 
 MAX_BARRAS = 30
+
+# Rótulos para categorias nulas. Em execucao_mensal, uf é NULL quando o gasto é
+# nacional; sem rótulo, a tabela e o gráfico mostravam "None" (caso 5 de
+# evidencias/casos-de-falha.md).
+ROTULO_UF_NULA = "Sem UF (nacional)"
+ROTULO_NULO = "Não informado"
+_COLUNAS_UF = {"uf", "sigla_uf", "estado"}
 
 SITUACOES = {
     "ok": "Consulta executada",
@@ -65,7 +73,21 @@ def para_tabela(resposta: Resposta) -> pd.DataFrame:
     for coluna in tabela.columns:
         if tabela[coluna].map(lambda v: isinstance(v, Decimal)).any():
             tabela[coluna] = pd.to_numeric(tabela[coluna], errors="coerce")
+        elif tabela[coluna].isna().any() and tabela[coluna].map(lambda v: isinstance(v, str)).any():
+            # categoria de texto com nulos: rótulo legível no lugar de "None"
+            rotulo = ROTULO_UF_NULA if str(coluna).lower() in _COLUNAS_UF else ROTULO_NULO
+            tabela[coluna] = tabela[coluna].where(tabela[coluna].notna(), rotulo)
     return tabela
+
+
+def colunas_decimais(tabela: pd.DataFrame) -> list[str]:
+    """Colunas com casas decimais (valores em reais, percentuais).
+
+    A interface mostra essas colunas no formato do navegador (no Brasil,
+    1.234,56). Inteiros como ano, mês e contagens ficam como estão, para o ano
+    não virar "2.025".
+    """
+    return [c for c in tabela.columns if pd.api.types.is_float_dtype(tabela[c])]
 
 
 def _nomes_unicos(colunas: list[str]) -> list[str]:
@@ -98,3 +120,35 @@ def escolher_grafico(tabela: pd.DataFrame) -> Grafico | None:
     if len(categorias) == 1 and numericas and len(tabela) <= MAX_BARRAS:
         return Grafico("barras", categorias[0], numericas[0])
     return None
+
+
+def _formato_br(campo: str, casas: int) -> str:
+    """Expressão Vega que formata um número com milhar "." e decimal ","."""
+    return (
+        f"replace(replace(replace(format({campo}, ',.{casas}f'), "
+        "regexp(',', 'g'), '#'), regexp('[.]', 'g'), ','), regexp('#', 'g'), '.')"
+    )
+
+
+def montar_grafico(tabela: pd.DataFrame, grafico: Grafico) -> alt.Chart:
+    """Gráfico do resultado, com números no padrão brasileiro.
+
+    As barras seguem a ordem das linhas do resultado (a ordem do ranking), e
+    não a ordem alfabética das categorias.
+    """
+    x, y = grafico.eixo_x, grafico.eixo_y
+    eixo_valor = alt.Axis(labelExpr=_formato_br("datum.value", 0))
+    base = alt.Chart(tabela).transform_calculate(valor_formatado=_formato_br(f"datum[{y!r}]", 2))
+    dica = [alt.Tooltip(x, title=x), alt.Tooltip("valor_formatado:N", title=y)]
+    if grafico.tipo == "linha":
+        return base.mark_line(point=True).encode(
+            x=alt.X(f"{x}:O", title=x),
+            y=alt.Y(f"{y}:Q", title=y, axis=eixo_valor),
+            tooltip=dica,
+        )
+    ordem = list(dict.fromkeys(tabela[x].astype(str)))
+    return base.mark_bar().encode(
+        y=alt.Y(f"{x}:N", sort=ordem, title=x),
+        x=alt.X(f"{y}:Q", title=y, axis=eixo_valor),
+        tooltip=dica,
+    )

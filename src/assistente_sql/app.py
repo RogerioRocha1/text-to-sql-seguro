@@ -12,7 +12,9 @@ from assistente_sql.apresentacao import (
     NOTAS_RECURSOS,
     SITUACOES,
     SUGESTOES,
+    colunas_decimais,
     escolher_grafico,
+    montar_grafico,
     para_tabela,
 )
 from assistente_sql.assistente import Configuracao, responder
@@ -113,11 +115,13 @@ def mostrar_resposta(resposta) -> None:
             st.warning("A consulta não encontrou nenhum registro.")
         else:
             grafico = escolher_grafico(tabela)
-            if grafico and grafico.tipo == "linha":
-                st.line_chart(tabela, x=grafico.eixo_x, y=grafico.eixo_y)
-            elif grafico:
-                st.bar_chart(tabela, x=grafico.eixo_x, y=grafico.eixo_y, horizontal=True)
-            st.dataframe(tabela, hide_index=True, width="stretch")
+            if grafico:
+                st.altair_chart(montar_grafico(tabela, grafico), width="stretch")
+            formato = {
+                c: st.column_config.NumberColumn(format="localized")
+                for c in colunas_decimais(tabela)
+            }
+            st.dataframe(tabela, hide_index=True, width="stretch", column_config=formato)
 
     detalhes = {f"tempo de {etapa} (s)": round(t, 2) for etapa, t in resposta.tempos.items()}
     if resposta.custo_estimado is not None:

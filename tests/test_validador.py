@@ -241,3 +241,14 @@ def test_banco_reprova_coluna_inexistente(cursor_leitor):
     resultado = verificar_custo(cursor_leitor, _aprovada("SELECT valor FROM orcamento"))
     assert not resultado.aprovada
     assert "valor" in resultado.motivo
+
+
+def test_reprova_texto_entre_aspas_sem_fechar():
+    """Resposta do modelo cortada no meio de um texto (Q045 do baseline, 01/12/2026).
+
+    O sqlglot levanta TokenError, que não é ParseError; antes, o erro subia sem tratamento.
+    """
+    sql = "SELECT nome FROM orgao WHERE nome IN ('Ministério da Educação', 'Ministéri"
+    resultado = validar(sql, TABELAS)
+    assert not resultado.aprovada
+    assert resultado.motivo == "A consulta não é um SQL válido."

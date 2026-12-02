@@ -31,7 +31,7 @@ from dataclasses import dataclass
 import psycopg
 import sqlglot
 from sqlglot import exp
-from sqlglot.errors import ParseError
+from sqlglot.errors import ParseError, TokenError
 
 DIALETO = "postgres"
 LIMITE_PADRAO = 1000
@@ -195,7 +195,7 @@ def validar(
 
     try:
         comandos = sqlglot.parse(sql, read=DIALETO)
-    except ParseError:
+    except (ParseError, TokenError):  # TokenError: texto entre aspas sem fechar, por exemplo
         return _reprovar("A consulta não é um SQL válido.")
 
     semicolon = getattr(exp, "Semicolon", None)
