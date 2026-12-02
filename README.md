@@ -2,7 +2,7 @@ Disciplina - Projeto Integrador
 
 **Integrantes:**
 - Integrante 1: Rodrigo Santos - RA 2411288 - Curso - EAD_PROINT_100.DD-ADS-PI-10-74.2026.74
-- Integrante 2: Rogério Rocha - RA 2204760 - Curso - EAD_PROINT_100.DD-ESP-GTI-PI-73.2026.73
+- Integrante 2: Rogério dos Santos Rocha - RA 2204760 - Curso - EAD_PROINT_100.DD-ESP-GTI-PI-73.2026.73
 - Integrante 3: Thallia Silva de Oliveira - RA 2403084 - Curso - EAD_PROINT_100.DD-ESP-ADS-PI-73.2026.73
 - Integrante 4: Thamiris de Oliveira e Silva - RA 2410630 - Curso - EAD_PROINT_100.DD-ADS-PI-10-74.2026.74
 
