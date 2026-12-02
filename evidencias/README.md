@@ -17,7 +17,7 @@
 
 ## Afirmações da pesquisa e evidências
 
-Cada afirmação numérica do rascunho do trabalho de pesquisa (`docs/pesquisa-abnt-rascunho.pdf`) aparece aqui com o arquivo e o comando que a confere.
+Cada afirmação numérica do trabalho de pesquisa (`docs/pesquisa-abnt.pdf`) aparece aqui com o arquivo e o comando que a confere.
 
 | ID | Afirmação | Evidência | Como conferir |
 | --- | --- | --- | --- |
