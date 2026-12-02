@@ -16,7 +16,7 @@ O assistente conhece só as despesas do governo federal de **2025**: orçamento 
 
 Digite a pergunta em português e clique em **Perguntar**. Logo depois de abrir, a tela pode mostrar o aviso azul "Preparando o modelo em segundo plano": dá para digitar, mas a primeira resposta só sai quando o modelo terminar de carregar (cerca de 30 s sem GPU). Depois disso, cada pergunta leva de 8 a 10 s sem GPU e de 1 a 3 s com GPU. Se o assistente ficar 1 hora sem uso, o modelo é descarregado e a próxima pergunta volta a esperar o preparo.
 
-Exemplo: *Quais os 5 estados que mais receberam pagamentos em 2025?*
+Exemplo: *Quais os 5 estados que mais receberam pagamentos em 2025, considerando só registros com UF informada?*
 
 ![Pergunta respondida](../evidencias/capturas/02-pergunta-respondida.png)
 

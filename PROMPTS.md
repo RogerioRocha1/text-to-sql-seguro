@@ -466,6 +466,18 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
 
 ---
 
+## 033 · Execução do zero, erros no roteiro do vídeo e ajuste das perguntas
+
+- **Data:** 01/12/2026
+- **Integrante:** Rogério Rocha (conta do GitHub usada no navegador)
+- **Ferramenta:** Claude (Claude in Chrome e ambiente de nuvem)
+- **Prompt (resumo):** foi pedido à IA que concluísse as evidências pendentes que conseguisse fazer e, depois, que corrigisse os erros que encontrou, pela conta do GitHub aberta no navegador.
+- **Resposta (resumo):** a IA subiu o projeto do zero com `docker compose up` no commit `f9d4579`, num ambiente de nuvem (2 núcleos, 7 GB, sem GPU, modelo 3B), gerou logs e capturas e rodou os testes (259 passaram com o banco). Ao seguir o roteiro do vídeo, achou duas respostas erradas: a pergunta dos 5 estados pôs os registros sem UF em 1º lugar, e a pergunta da saúde, depois do esclarecimento, devolveu 83 somas sem rótulo. Neste PR, trocou a pergunta dos estados por uma versão testada (barra lateral, roteiro, manual e README), corrigiu o comentário que dizia que as sugestões tinham sido avaliadas e registrou os casos 4 e 5 em `evidencias/casos-de-falha.md`.
+- **Decisão:** aceito, pendente de revisão de outro integrante no PR.
+- **Motivo e revisão:** a IA não mudou prompt, gerador, validador nem esclarecimento, porque as funcionalidades estão congeladas e ajustar o sistema aos erros observados distorceria a avaliação. A troca da pergunta muda só o texto da sugestão; a avaliação das 50 perguntas não muda. Os logs e as capturas não entraram neste PR: o grupo decide se usa os da nuvem ou os da gravação do vídeo.
+
+---
+
 ## Modelo para novos registros
 
 ```markdown
