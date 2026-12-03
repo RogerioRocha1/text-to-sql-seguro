@@ -4,7 +4,7 @@
 
 ```bash
 pip install -e ".[dev]"
-pytest -v                                   # 256 testes; 15 pulados sem banco
+pytest -v                                   # 265 testes; 15 pulados sem banco
 pytest --cov=assistente_sql --cov-report=term-missing
 ruff check . && ruff format --check .       # lint e formatação, como na CI
 ```

@@ -1,6 +1,6 @@
 # Documentação técnica
 
-Documentação para instalar, usar, manter e reproduzir o assistente sem ajuda do grupo. O trabalho de pesquisa (ABNT) é um documento separado: o rascunho está em [`pesquisa-abnt-rascunho.docx`](pesquisa-abnt-rascunho.docx) e [`pesquisa-abnt-rascunho.pdf`](pesquisa-abnt-rascunho.pdf); a versão final será `pesquisa-abnt.pdf`.
+Documentação para instalar, usar, manter e reproduzir o assistente sem ajuda do grupo. O trabalho de pesquisa (ABNT) é um documento separado: a versão final está em [`pesquisa-abnt.pdf`](pesquisa-abnt.pdf) e [`pesquisa-abnt.docx`](pesquisa-abnt.docx); o rascunho de 25/11/2026 continua em [`pesquisa-abnt-rascunho.pdf`](pesquisa-abnt-rascunho.pdf).
 
 | # | Conteúdo mínimo (enunciado) | Documento |
 | --- | --- | --- |

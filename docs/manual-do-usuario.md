@@ -2,7 +2,7 @@
 
 Como fazer perguntas ao assistente e ler as respostas. Para instalar e subir o projeto, veja [instalacao.md](instalacao.md).
 
-> **Capturas de tela:** as imagens deste manual ficam em `evidencias/capturas/` e precisam sair de uma execução real do projeto (regra da disciplina). Os nomes esperados estão em cada passo e no [roteiro de capturas](../evidencias/README.md#5-capturas-de-tela). Enquanto não forem gravadas, as imagens aparecem quebradas no GitHub.
+> **Capturas de tela:** as imagens deste manual ficam em `evidencias/capturas/` e precisam sair de uma execução real do projeto (regra da disciplina). Os nomes esperados estão em cada passo e no [roteiro de capturas](../evidencias/README.md#5-capturas-de-tela). As capturas foram feitas em 02/12/2026, na mesma sessão do vídeo de demonstração.
 
 ## 1. Abrir o assistente
 

@@ -4,7 +4,7 @@
 
 ## Situação das 8 evidências
 
-| # | Evidência | Obrigatória | Situação em 30/11/2026 | Onde fica |
+| # | Evidência | Obrigatória | Situação em 02/12/2026 | Onde fica |
 | --- | --- | --- | --- | --- |
 | 1 | Vídeo de 3 a 5 min subindo do zero e percorrendo o fluxo | Sim | **Pronta**: [`video/demonstracao.mp4`](video/demonstracao.mp4), cerca de 3 min, gravado em 02/12/2026 com o código da `main` congelado (commit `747dd3c`), subindo do zero com `docker compose down -v` e `docker compose up -d` | `evidencias/video/` · [roteiro](#1-vídeo) |
 | 2 | Execução verde da CI na tag `v1.0`, com link e captura | Sim | **Pendente** (a tag ainda não existe; a CI está verde na `main`, execução #34 de `ceec71c`) | `evidencias/ci/` · [como fazer](#2-integração-contínua) |
@@ -17,7 +17,7 @@
 
 ## Afirmações da pesquisa e evidências
 
-Cada afirmação numérica do rascunho do trabalho de pesquisa (`docs/pesquisa-abnt-rascunho.pdf`) aparece aqui com o arquivo e o comando que a confere.
+Cada afirmação numérica do trabalho de pesquisa (`docs/pesquisa-abnt.pdf`) aparece aqui com o arquivo e o comando que a confere.
 
 | ID | Afirmação | Evidência | Como conferir |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Cada afirmação numérica do rascunho do trabalho de pesquisa (`docs/pesquisa-a
 | A13 | Cobertura do pedido de esclarecimento em perguntas ambíguas | 9 de 20 ambíguas (45%, abaixo da meta de 60%) e 0 de 65 claras com esclarecimento desnecessário: [`esclarecimento_20261129T200934Z.json`](../eval/resultados/esclarecimento_20261129T200934Z.json), a partir de `eval/perguntas_ambiguas.jsonl` | `python eval/avaliar_esclarecimento.py` |
 | A14 | 4/10 acertos no conjunto de desenvolvimento | [`dev_resumo_20261117T190413Z.json`](../eval/resultados/dev_resumo_20261117T190413Z.json) | `python eval/avaliar.py --conjunto dev --modo ambos` |
 | A15 | Limite de custo de 1.000.000 calibrado com consultas reais | Tabela em [`eval/README.md`](../eval/README.md#calibração-do-limite-de-custo-do-validador); testes com banco em `tests/test_validador.py` | `DATABASE_URL_LEITOR=... pytest tests/test_validador.py` |
-| A16 | 256 testes automatizados, 70% de cobertura, CI verde | Execução da CI na tag `v1.0` (evidência 2) | `pytest --cov=assistente_sql` |
+| A16 | 265 testes automatizados (250 rodam sem banco), 70% de cobertura, CI verde | Execução da CI na tag `v1.0` (evidência 2) | `pytest --cov=assistente_sql` |
 | A17 | O sistema funciona de ponta a ponta com `docker compose up` | Vídeo (evidência 1) e logs (evidência 4) | Seguir [docs/instalacao.md](../docs/instalacao.md) |
 
 ## 1. Vídeo

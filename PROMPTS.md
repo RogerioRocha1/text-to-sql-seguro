@@ -2,31 +2,31 @@
 
 Regras da disciplina: pelo menos 10 interações relevantes até a entrega final. Cada registro traz o prompt, um resumo da resposta e a decisão do grupo (aceito, corrigido ou descartado), com o motivo. Código gerado por IA só entra na `main` com teste passando na CI e revisão de outro integrante.
 
-**Ferramentas usadas:** Claude (chat), Claude Code (extensão do VS Code), ChatGPT (GPT-6), Claude (Cowork, agente com acesso ao navegador). _(acrescentar outras que o grupo usar)_
+**Ferramentas usadas:** Claude (chat), Claude Code (extensão do VS Code), ChatGPT (GPT-6), Claude (Cowork, agente com acesso ao navegador).
 
 ---
 
 ## 001 · Validador de SQL inicial
 
 - **Data:** 28/10/2026
-- **Integrante:** _(Rogério Rocha)_
+- **Integrante:** Rogério Rocha
 - **Ferramenta:** Claude
 - **Prompt (resumo):** pedido de um esqueleto de repositório para o Marco 1, com validador de SQL em SQLGlot, testes de ataques e CI no GitHub Actions.
 - **Resposta (resumo):** validador que aceita só um `SELECT`, bloqueia DDL, DML e comandos do DuckDB, restringe tabelas a uma lista, bloqueia funções de leitura de arquivo e injeta `LIMIT`; 37 casos de teste.
-- **Decisão:** _(aceito / corrigido / descartado)_
-- **Motivo e revisão:** _(o que o grupo conferiu, o que mudou e por quê)_
+- **Decisão:** aceito, com correções posteriores.
+- **Motivo e revisão:** o esqueleto e o validador entraram na `main` no commit `0153e86` (Marco 1), com a CI rodando os testes. O validador foi corrigido depois, em três momentos: troca do dialeto DuckDB pelo PostgreSQL e limite de custo pelo `EXPLAIN` (registro 008, commit `bf7bf90`); brecha de nome de `WITH` encontrada na revisão do PR #2 (commits `8e41610` e `dc05b79`); e 9 brechas achadas pelo catálogo de ataques (commit `434e7d3`).
 
 ---
 
 ## 002 · Revisão geral do projeto - Marco 1
 
-- **Data:*29/10/2026*
-- **Integrante:** _(Rogério Rocha)_
+- **Data:** 29/10/2026
+- **Integrante:** Rogério Rocha
 - **Ferramenta:** Claude
 - **Prompt (resumo):** Analise detalhada sobre toda a criação e edição dos arquivos PROMPTS.md e README.md 
 - **Resposta (resumo):** Alterado adicionando nome dos envolvidos e seus papeis, edição do documento "Proposta Técnica - Assistente de Dados com Text-to-SQL Seguro" 
-- **Decisão:** aceito / corrigido / descartado
-- **Motivo e revisão:** (Detalhar mapeando os papeis de cada integrante do projeto, e complementando o que o Claude não preencheu)
+- **Decisão:** corrigido.
+- **Motivo e revisão:** a resposta foi usada como base, mas os papéis de cada integrante e o que o Claude não preencheu foram completados à mão no README e no `PROMPTS.md` (commits de 29/10/2026, de `4b59ca3` a `871f08f`).
 
 ---
 
@@ -44,11 +44,12 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
   - 9 testes novos.
 
   Antes de carregar, a IA varreu os 13 arquivos e encontrou linhas sem órgão em junho e dezembro (cerca de R$ 155 milhões por mês) e o órgão `-3` sem nome. Ela propôs normalizar essas linhas para o código `-1` "Sem informação", em vez de descartá-las.
-- **Decisão:** _(aceito / corrigido / descartado)_
-- **Motivo e revisão:** _(o grupo deve conferir e decidir. Pontos a revisar:)_
-  - A troca de DuckDB por PostgreSQL exige adaptar o validador, que ainda usa dialeto `duckdb` e schema `main`.
-  - O nome do autor de emenda parlamentar foi descartado (LGPD) e virou só a coluna `com_emenda`.
-  - A normalização dos órgãos sem código é uma decisão de dados que precisa ser documentada no trabalho.
+- **Decisão:** aceito, com correções.
+- **Motivo e revisão:** a carga entrou na `main` no commit `b3fac88`. Os pontos levantados na entrega foram resolvidos assim:
+  - A troca de DuckDB por PostgreSQL exigia adaptar o validador, que ainda usava dialeto `duckdb` e schema `main`: feito no registro 008 (commit `bf7bf90`).
+  - O nome do autor de emenda parlamentar foi descartado (LGPD) e virou só a coluna `com_emenda`: mantido.
+  - A normalização dos órgãos sem código foi documentada em [`docs/decisoes-de-dados.md`](docs/decisoes-de-dados.md) (commit `c72b70a`) e está aplicada na carga (`esquema.py`).
+  - O erro da IA no schema das tabelas está no registro 004.
 
 ---
 
@@ -84,8 +85,8 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
   - tabela de problemas comuns.
 
   A IA conferiu no container que o UID do usuário da carga é 1000, valor citado na solução de permissão de `data/raw`.
-- **Decisão:** _(aceito / corrigido / descartado)_
-- **Motivo e revisão:** _(o caminho Windows foi executado nesta sessão; os comandos para Ubuntu vêm da documentação oficial do Docker e **não foram testados** numa VM. Um integrante deve testá-los antes da entrega.)_
+- **Decisão:** aceito.
+- **Motivo e revisão:** o caminho Windows foi executado nesta sessão. Os comandos para Ubuntu vêm da documentação oficial do Docker e **não foram testados** numa VM; o guia foi revisto depois nos registros 011 e 023.
 
 ---
 
@@ -96,8 +97,8 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
 - **Ferramenta:** Claude Code (extensão do VS Code)
 - **Prompt (resumo):** "Verifique no enunciado se não era necessário salvar a interação com a IA do chat em algum arquivo."
 - **Resposta (resumo):** a IA confirmou a regra do enunciado: registro em `PROMPTS.md` com pelo menos 10 interações (prompt, resumo, decisão e motivo), avaliado no critério 5 da rubrica. Ela registrou as interações 003 a 006 e preencheu a lista de ferramentas.
-- **Decisão:** _(aceito / corrigido / descartado)_
-- **Motivo e revisão:** _(conferir se os resumos refletem o que aconteceu)_
+- **Decisão:** aceito.
+- **Motivo e revisão:** a regra confere com o enunciado da disciplina ([`docs/Projetos-IA-Programacao-Enunciados-PRJ9.md`](docs/Projetos-IA-Programacao-Enunciados-PRJ9.md), seção Regras de uso de IA na programação). Os registros 003 a 006 ficaram neste arquivo.
 
 ---
 
@@ -124,11 +125,11 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
   - Trocou o dialeto para `postgres` e o schema para `public`, adicionou as funções perigosas e criou `verificar_custo`, que usa `EXPLAIN` sem executar a consulta.
   - Calibrou o limite de custo medindo 10 consultas no banco real (tabela em `eval/README.md`): legítimas até cerca de 47 mil, abusivas a partir de 31 milhões. O limite ficou em 1.000.000.
   - Os testes passaram de 46 para 88: o catálogo tem 54 casos bloqueados, há 4 testes de custo com cursor falso, para a CI, e 4 contra o banco real. A cobertura do validador é de 100%.
-- **Decisão:** _(aceito / corrigido / descartado)_
-- **Motivo e revisão:** _(o revisor do PR deve conferir:)_
+- **Decisão:** aceito, com correções.
+- **Motivo e revisão:** entrou na `main` pelo PR #2, com correções de Rogério Rocha antes do merge (brecha de nome de `WITH`, commits `8e41610` e `dc05b79`). Pontos conferidos:
   - A lista de funções proibidas é uma lista de bloqueio, incompleta por natureza; a proteção final continua sendo o usuário `leitor`.
   - `version()` e `current_user` foram bloqueadas por precaução, embora o risco seja baixo.
-  - O limite de 1.000.000 foi calibrado com poucas consultas; deve ser revisto com as 50 perguntas de referência.
+  - O limite de 1.000.000 foi calibrado com poucas consultas. Depois, nenhuma das 50 referências nem dos 43 SQLs executados na avaliação foi bloqueada por ele (`eval/README.md`).
   - **Erro da IA (corrigido):** na primeira versão, a mensagem para `outro_banco.public.orgao` dizia "schema 'public' não pode ser consultado". Ela foi trocada por uma mensagem que fala do banco externo.
 
 ---
@@ -145,7 +146,7 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
   - **`assistente.py`:** encadeia gerar → validar → custo → executar como `leitor`, em transação somente leitura sempre desfeita; inclui uma linha de comando.
   - **Carga:** passou a criar a extensão `unaccent`, porque 262 nomes têm acento e 2.807 não, e a rodar `ANALYZE`.
   - **Testes:** 21 novos (107 no total); o modelo é falso na CI.
-- **Decisão:** _(aceito / corrigido / descartado)_
+- **Decisão:** aceito, com correções (regra no prompt para o nome do órgão; erro da Fiocruz registrado como caso de falha).
 - **Motivo e revisão:**
   - **Bloqueio de ambiente:** a imagem do Ollama (8,5 GB) deixou só 5,1 GB livres no disco; o integrante liberou espaço antes de baixar o modelo de 7B.
   - **Erros do modelo encontrados no teste manual:** "Ministério da Saúde" e "Ministério da Educação" retornaram `NULL`, porque o modelo filtrou `orgao.nome` em vez de `nome_orgao_superior`. Uma regra no prompt corrigiu, e os valores passaram a bater com o SQL de referência.
@@ -166,7 +167,7 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
   - **Serviço `app` no compose:** espera a carga e o download do modelo.
   - **Carga com `--se-vazio`** e download do modelo só quando ele falta: o projeto sobe em segundos e sem internet depois da primeira vez.
   - **Testes:** 10 novos, incluindo a interface com o simulador do Streamlit (`AppTest`).
-- **Decisão:** _(aceito / corrigido / descartado)_
+- **Decisão:** aceito.
 - **Motivo e revisão:**
   - **Teste dentro do container `app`:** 3 perguntas pela interface.
     - "valor pago por mês na função Saúde": 12 linhas e gráfico de linha.
@@ -190,7 +191,7 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
     - a seção "Abrir o chat" (http://localhost:8501) e 7 problemas comuns novos;
     - `APP_PORTA` no `.env.example`.
   - **Git:** a IA verificou que os commits locais saíam com a conta pessoal (`RodrigoRibeiroSantos`, e-mail noreply). Ela configurou a identidade `rodrigo-santos-2411288` só neste repositório e reescreveu o autor dos 3 commits ainda não enviados, preservando datas e conteúdo. O `b3fac88`, já na `main`, ficou como estava, com uma nota no README.
-- **Decisão:** _(aceito / corrigido / descartado)_
+- **Decisão:** aceito, com correções (comando de checagem da GPU e tempo da 1ª pergunta).
 - **Motivo e revisão:**
   - **Erro da IA (corrigido):** o comando de checagem da GPU escrito no README (`docker run ... ollama/ollama nvidia-smi`) não funcionava, porque a imagem trata `nvidia-smi` como subcomando do `ollama`. A IA rodou o comando antes de entregar, viu o erro e corrigiu para `--entrypoint nvidia-smi`.
   - **Afirmação retirada:** o tempo da primeira pergunta na CPU ("alguns minutos") não tinha sido medido e passou a constar como não medido.
@@ -209,8 +210,8 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
   - **Exemplos:** a IA listou os 3 exemplos da interface e as perguntas já testadas, separando o que foi verificado das ideias não testadas. Também avisou que as perguntas usadas nos testes não podem entrar no conjunto de teste do Marco 3.
   - **Funcionamento:** explicou que nada é fixo além das 3 sugestões de texto e das regras gerais do prompt. O SQL é escrito pelo modelo a cada pergunta, a partir do esquema lido do banco. Citou como prova os erros do modelo (Fiocruz) e o `DROP TABLE` gerado por ele.
   - **PR:** conferiu que os registros 003 a 011 estavam no arquivo, criou este registro e enviou a branch `prototipo-ponta-a-ponta`, que já contém o commit do validador, para um PR único na `main`.
-- **Decisão:** _(aceito / corrigido / descartado)_
-- **Motivo e revisão:** _(o revisor do PR confere o conjunto; as decisões dos registros 003, 005, 006 e 008 a 012 ainda precisam ser preenchidas pelo grupo)_
+- **Decisão:** aceito.
+- **Motivo e revisão:** o PR #2 foi revisado por Rogério Rocha, que corrigiu a brecha de `WITH` no validador e as colunas repetidas na tabela de resultados antes do merge (03/11/2026). As decisões dos registros 003, 005, 006 e 008 a 012 foram preenchidas em 02/12/2026, a partir do histórico do Git.
 
 ---
 
@@ -346,7 +347,7 @@ Regras da disciplina: pelo menos 10 interações relevantes até a entrega final
   - **Opções do Ollama:** `keep_alive` de 1 h, contexto de 4096, limite de 512 tokens e um modelo por vez na memória.
   - **Dockerfile:** camada de dependências separada e uma imagem só.
   - **Resultado na CPU:** 1ª pergunta de 89 s (7B) → 7,6 s (3B aquecido). O rebuild depois de mudar o código caiu de 40 s para 5,7 s.
-- **Decisão:** _(aceito / corrigido / descartado)_
+- **Decisão:** aceito, com correções (nova tentativa no erro do Ollama e números conferidos por medição).
 - **Motivo e revisão:**
   - **Falha real encontrada no teste:** o 3B às vezes entra em laço de indentação e o Ollama aborta com erro 500 ("token repeat limit reached"). A IA isolou a causa: aparece com contexto 8192 e 4096, então não foi a otimização que a criou. Ela passou a ler a mensagem real do Ollama e a fazer uma nova tentativa só nesse caso; no estresse, 3 de 3 novas tentativas deram certo.
   - **Erros da IA corrigidos antes de entregar:**
