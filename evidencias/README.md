@@ -7,7 +7,7 @@
 | # | Evidência | Obrigatória | Situação em 02/12/2026 | Onde fica |
 | --- | --- | --- | --- | --- |
 | 1 | Vídeo de 3 a 5 min subindo do zero e percorrendo o fluxo | Sim | **Pronta**: [`video/demonstracao.mp4`](video/demonstracao.mp4), cerca de 3 min, gravado em 02/12/2026 com o código da `main` congelado (commit `747dd3c`), subindo do zero com `docker compose down -v` e `docker compose up -d` | `evidencias/video/` · [roteiro](#1-vídeo) |
-| 2 | Execução verde da CI na tag `v1.0`, com link e captura | Sim | **Pendente** (a tag ainda não existe; a CI está verde na `main`, execução #34 de `ceec71c`) | `evidencias/ci/` · [como fazer](#2-integração-contínua) |
+| 2 | Execução verde da CI na tag `v1.0`, com link e captura | Sim | **Pronta**: execução #83 verde no commit `8724ab4` (merge do PR #19), com [link e captura](ci/README.md); a tag `v1.0` fica sobre o commit que acrescenta esta evidência | `evidencias/ci/` · [como fazer](#2-integração-contínua) |
 | 3 | Resultados da avaliação com o comando que os regera | Sim | **Pronta** | [tabela abaixo](#3-resultados-da-avaliação) |
 | 4 | Logs com data e hora de uma execução completa | Sim | **Pronta**: [`logs/carga.log`](logs/carga.log) e [`logs/app.log`](logs/app.log), da mesma execução do vídeo (horários em UTC) | `evidencias/logs/` · [como fazer](#4-logs) |
 | 5 | Pelo menos 5 capturas de tela, com uma falha tratada | Não | **Pronta**: capturas da mesma sessão do vídeo, incluindo a consulta bloqueada (falha tratada) | `evidencias/capturas/` · [lista](#5-capturas-de-tela) |
@@ -112,4 +112,4 @@ Usadas também no [manual do usuário](../docs/manual-do-usuario.md). Salve em `
 ## Links
 
 - Vídeo: [`evidencias/video/demonstracao.mp4`](video/demonstracao.mp4)
-- Execução da CI na tag `v1.0`: (pendente)
+- Execução verde da CI (#83, commit `8724ab4`): <https://github.com/RogerioRocha1/text-to-sql-seguro/actions/runs/47004228556> · captura em [`ci/ci-v1.0.png`](ci/ci-v1.0.png)
